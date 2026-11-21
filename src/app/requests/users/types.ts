@@ -18,6 +18,4 @@ export interface IUserRow {
   tenant: string;
   tenantId: string;
   isActive: boolean;
-  /** URL de la firma; `null` si aún no firma. */
-  sign: string | null;
 }

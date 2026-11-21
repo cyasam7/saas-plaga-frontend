@@ -14,7 +14,18 @@ import {
 	FIELD_PASSWORD_SHORT,
 	FIELD_REQUIRED
 } from 'src/app/shared/constants/yupMessages';
-import { FormChangePassword, IChangePasswordDialog } from './IChangePasswordDialog';
+
+export interface ChangePasswordDialogProps {
+	onClose: () => void;
+	open: boolean;
+	/** Usuario cuya contraseña se cambia (`PATCH /user/change-password/:id`); también el usuario de un fumigador. */
+	userId: string;
+}
+
+interface FormChangePassword {
+	password: string;
+	confirmPassword: string;
+}
 
 const changePasswordSchema = yup.object().shape({
 	password: yup.string().required(FIELD_REQUIRED).min(8, FIELD_PASSWORD_SHORT),
@@ -26,7 +37,7 @@ const changePasswordSchema = yup.object().shape({
 
 const emptyPasswordForm: FormChangePassword = { password: '', confirmPassword: '' };
 
-function ChangePasswordDialog(props: IChangePasswordDialog) {
+function ChangePasswordDialog(props: ChangePasswordDialogProps) {
 	const { onClose, open, userId } = props;
 	const queryClient = useQueryClient();
 	const { mutateAsync: changeUserPassword, isLoading: isChangingPassword } = useMutationChangeUserPassword();

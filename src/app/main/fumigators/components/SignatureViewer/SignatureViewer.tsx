@@ -1,8 +1,12 @@
 import { Box, Button, Dialog, DialogActions, DialogContent, DialogTitle } from '@mui/material';
-import React from 'react';
-import { ISignViewerProps } from './ISignViewer';
 
-function SignViewer(props: ISignViewerProps) {
+export interface SignatureViewerProps {
+	open: boolean;
+	onClose: () => void;
+	url?: string;
+}
+
+function SignatureViewer(props: SignatureViewerProps) {
 	const { onClose, open, url } = props;
 	return (
 		<Dialog
@@ -26,7 +30,7 @@ function SignViewer(props: ISignViewerProps) {
 					>
 						<img
 							src={url}
-							alt="Firma del usuario"
+							alt="Firma del fumigador"
 							style={{ display: 'block', maxWidth: '100%', maxHeight: 240, margin: '0 auto' }}
 						/>
 					</Box>
@@ -45,4 +49,4 @@ function SignViewer(props: ISignViewerProps) {
 	);
 }
 
-export default SignViewer;
+export default SignatureViewer;

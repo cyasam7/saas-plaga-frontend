@@ -10,10 +10,6 @@ export const ROLE_CATALOG = [
 		value: ERoleCode.ADMIN_TENANT
 	},
 	{
-		name: 'Fumigador',
-		value: ERoleCode.FUMIGATOR_TENANT
-	},
-	{
 		name: 'Coordinador',
 		value: ERoleCode.COORDINATOR_TENANT
 	}
