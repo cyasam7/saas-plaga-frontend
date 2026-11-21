@@ -12,6 +12,7 @@ import ClientsAppConfig from 'src/app/main/clients/ClientsAppConfig';
 import AppConfigurationsConfig from 'src/app/main/app-config/AppConfig-Config';
 import UsersConfig from 'src/app/main/users/UsersConfig';
 import FumigatorsConfig from 'src/app/main/fumigators/FumigatorsConfig';
+import CoordinatorsConfig from 'src/app/main/coordinators/CoordinatorsConfig';
 import CompanyBranchesConfig from 'src/app/main/company-branches/CompanyBranchesConfig';
 import forgotPasswordPagesConfig from 'src/app/main/forgot-password/forgotPasswordPagesConfig';
 import InspectionConfig from 'src/app/main/inspection/InspectionConfig';
@@ -34,6 +35,7 @@ const routeConfigs: IRouteConfig[] = [
 	AppConfigurationsConfig,
 	UsersConfig,
 	FumigatorsConfig,
+	CoordinatorsConfig,
 	CompanyBranchesConfig,
 	InspectionConfig,
 	MembershipConfig,

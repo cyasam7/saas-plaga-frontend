@@ -1,6 +1,7 @@
 import CardMembershipOutlinedIcon from '@mui/icons-material/CardMembershipOutlined';
 import EngineeringOutlinedIcon from '@mui/icons-material/EngineeringOutlined';
 import PestControlOutlinedIcon from '@mui/icons-material/PestControlOutlined';
+import SupervisorAccountOutlinedIcon from '@mui/icons-material/SupervisorAccountOutlined';
 import ContactsOutlinedIcon from '@mui/icons-material/ContactsOutlined';
 import AssignmentOutlinedIcon from '@mui/icons-material/AssignmentOutlined';
 import HistoryOutlinedIcon from '@mui/icons-material/HistoryOutlined';
@@ -41,6 +42,14 @@ const navigationConfig: INavItem[] = [
 				icon: PestControlOutlinedIcon,
 				auth: ['staff'],
 				url: '/fumigators'
+			},
+			{
+				id: 'coordinators',
+				title: 'Coordinadores',
+				type: 'item',
+				icon: SupervisorAccountOutlinedIcon,
+				auth: ['staff'],
+				url: '/coordinators'
 			},
 			{
 				id: 'clients',

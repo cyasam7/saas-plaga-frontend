@@ -8,9 +8,5 @@ export const ROLE_CATALOG = [
 	{
 		name: 'Administrador',
 		value: ERoleCode.ADMIN_TENANT
-	},
-	{
-		name: 'Coordinador',
-		value: ERoleCode.COORDINATOR_TENANT
 	}
 ];
