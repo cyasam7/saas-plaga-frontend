@@ -9,9 +9,10 @@ import {
 import { Controller } from 'react-hook-form';
 import { NumericFormatAdapter } from 'app/shared/components/NumericFormatAdapter/NumericFormatAdapter';
 import { DateTimePickerField } from 'app/shared/components/DateTimePicker';
-import { EClientType, IFormOrderProps } from './FormOrderProps';
+import { EClientType, FormOrderProps } from './FormOrderProps';
 import FormOrderIndividual from './FormOrderIndividual';
 import FormOrderBusiness from './FormOrderBusiness';
+import FormOrderCompanyBranch from './FormOrderCompanyBranch';
 import SelectableCard from './SelectableCard';
 import FormSection from 'app/shared/components/FormSection/FormSection';
 import { defaultValuesOrder } from './defaultValues';
@@ -33,15 +34,17 @@ const clientTypeOptions = [
 	}
 ] as const;
 
-function FormOrder(props: IFormOrderProps) {
-	const { formHandler, disabled } = props;
+function FormOrder(props: FormOrderProps) {
+	const { formHandler, disabled, canSelectCompanyBranch } = props;
 
 	const clientType = formHandler.watch('clientType');
 
 	function handleClientTypeChange(type: EClientType) {
 		formHandler.reset({
 			...defaultValuesOrder,
-			clientType: type
+			clientType: type,
+			// La sucursal no depende del tipo de cliente.
+			companyBranchId: formHandler.getValues('companyBranchId')
 		});
 	}
 
@@ -50,6 +53,17 @@ function FormOrder(props: IFormOrderProps) {
 			container
 			spacing={2.5}
 		>
+			{canSelectCompanyBranch ? (
+				<Grid
+					item
+					xs={12}
+				>
+					<FormOrderCompanyBranch
+						formHandler={formHandler}
+						disabled={disabled}
+					/>
+				</Grid>
+			) : null}
 			<Grid
 				item
 				xs={12}

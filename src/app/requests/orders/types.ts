@@ -30,4 +30,6 @@ export interface ICreateOrderPayload {
   date: string;
   /** El DTO lo valida con `@IsNumberString`: viaja como texto (p. ej. `'700'`). */
   price: string;
+  /** Sucursal de la empresa: obligatoria para un admin; a un coordinador el API le pone la suya. */
+  companyBranchId?: string;
 }

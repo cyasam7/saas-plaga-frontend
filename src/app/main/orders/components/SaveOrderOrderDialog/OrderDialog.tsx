@@ -11,13 +11,18 @@ import { useMutationCreateBusinessOrder } from 'src/app/requests/orders/useMutat
 import { createOrderSchema } from '../FormOrder/schema';
 import { defaultValuesOrder } from '../FormOrder/defaultValues';
 import FormDialog from 'app/shared/components/FormDialog/FormDialog';
+import { useAuth } from 'src/app/core/auth/AuthRouteProvider';
 
 function OrderDialog(props: OrderDialogProps) {
 	const { onCancel, onSubmit, open, shouldOpenDialogAssign } = props;
 
+	// Un coordinador crea en su propia sucursal (la pone el API); cualquier otro rol la elige.
+	const canSelectCompanyBranch = useAuth().user.role !== 'coordinator';
+
 	const formHandler = useForm<IFormCreatePest>({
 		resolver: yupResolver<IFormCreatePest>(createOrderSchema as any),
-		defaultValues: defaultValuesOrder
+		defaultValues: defaultValuesOrder,
+		context: { canSelectCompanyBranch }
 	});
 	const { mutateAsync: createIndividualOrder } = useMutationCreateIndividualOrder();
 	const { mutateAsync: createBusinessOrder } = useMutationCreateBusinessOrder();
@@ -31,7 +36,8 @@ function OrderDialog(props: OrderDialogProps) {
 				clientAddress: formValues.clientAddress,
 				notes: formValues.notes,
 				date: formValues.date.utc().toISOString(),
-				price: formValues.price
+				price: formValues.price,
+				companyBranchId: canSelectCompanyBranch ? formValues.companyBranchId : undefined
 			};
 
 			let orderIdSaved: { id: string };
@@ -86,6 +92,7 @@ function OrderDialog(props: OrderDialogProps) {
 			<FormOrder
 				formHandler={formHandler}
 				disabled={isSubmitting}
+				canSelectCompanyBranch={canSelectCompanyBranch}
 			/>
 		</FormDialog>
 	);

@@ -14,6 +14,12 @@ export const createOrderSchema = yup.object().shape({
 		.test('min-price', 'Valor mínimo de 1 peso', (value) => Number(value) >= 1)
 		.test('whole-pesos', 'El precio debe ser en pesos enteros, sin centavos', (value) => /^\d+$/.test(value ?? '')),
 	clientType: yup.string().required(FIELD_REQUIRED),
+	// `$canSelectCompanyBranch` llega por el `context` del formulario: solo un admin la elige.
+	companyBranchId: yup.string().when('$canSelectCompanyBranch', {
+		is: true,
+		then: (s) => s.required(FIELD_REQUIRED),
+		otherwise: (s) => s.optional()
+	}),
 	businessMode: yup.string(),
 	// For an existing business client the id is required (the client + location are selected).
 	clientId: yup.string().when(['clientType', 'businessMode'], {

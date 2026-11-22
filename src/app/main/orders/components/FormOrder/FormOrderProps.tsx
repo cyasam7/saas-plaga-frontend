@@ -14,6 +14,13 @@ export interface IFormOrderProps {
 	disabled?: boolean;
 }
 
+export interface FormOrderProps {
+	formHandler: UseFormReturn<IFormCreatePest>;
+	disabled?: boolean;
+	/** Solo un admin elige la sucursal; la de un coordinador la pone el API. */
+	canSelectCompanyBranch?: boolean;
+}
+
 export interface IFormCreatePest {
 	date: Dayjs | null;
 	price: string;
@@ -25,4 +32,6 @@ export interface IFormCreatePest {
 	/** Only relevant when clientType === BUSINESS: pick an existing client or create a new one. */
 	businessMode: EBusinessMode;
 	notes: string;
+	/** Sucursal de la empresa; solo se envía cuando la elige un admin. */
+	companyBranchId: string;
 }

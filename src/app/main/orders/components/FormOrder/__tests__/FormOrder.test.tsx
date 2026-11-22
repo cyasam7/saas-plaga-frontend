@@ -30,6 +30,14 @@ vi.mock('app/shared/components/GlobalDialog/GlobalDialogContext', () => ({
 vi.mock('src/app/requests/clients/useQueryClients', () => ({
 	useQueryClients: () => ({ data: [], isLoading: false })
 }));
+vi.mock('src/app/requests/company-branches/useQueryCompanyBranches', () => ({
+	useQueryCompanyBranches: () => ({
+		data: [
+			{ id: 'branch-north', name: 'Norte', address: 'Calle 1', isMain: false },
+			{ id: 'branch-main', name: 'Matriz', address: 'Calle 2', isMain: true }
+		]
+	})
+}));
 vi.mock('src/app/requests/branches/useQueryBranches', () => ({
 	useQueryBranches: () => ({ data: [], isLoading: false, refetch: vi.fn() })
 }));
@@ -41,7 +49,7 @@ const CLIENT_FOUND = {
 	clientType: EClientType.INDIVIDUAL
 };
 
-function Harness({ clientType }: { clientType: EClientType }) {
+function Harness({ clientType, canSelectCompanyBranch }: { clientType: EClientType; canSelectCompanyBranch?: boolean }) {
 	const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });
 	const formHandler = useForm<IFormCreatePest>({
 		defaultValues: {
@@ -53,7 +61,10 @@ function Harness({ clientType }: { clientType: EClientType }) {
 	return (
 		<QueryClientProvider client={queryClient}>
 			<LocalizationProvider dateAdapter={AdapterDayjs} adapterLocale="es">
-				<FormOrder formHandler={formHandler} />
+				<FormOrder
+					formHandler={formHandler}
+					canSelectCompanyBranch={canSelectCompanyBranch}
+				/>
 			</LocalizationProvider>
 		</QueryClientProvider>
 	);
@@ -126,5 +137,22 @@ describe('FormOrder', () => {
 		await new Promise((r) => setTimeout(r, 0));
 		expect(getClientInfoByPhone).not.toHaveBeenCalled();
 		expect(openDialog).not.toHaveBeenCalled();
+	});
+
+	it('hides the company branch picker unless the user can select it', () => {
+		render(<Harness clientType={EClientType.INDIVIDUAL} />);
+
+		expect(screen.queryByLabelText(/Sucursal/)).not.toBeInTheDocument();
+	});
+
+	it('shows the company branch picker preselecting the main branch', async () => {
+		render(
+			<Harness
+				clientType={EClientType.INDIVIDUAL}
+				canSelectCompanyBranch
+			/>
+		);
+
+		await waitFor(() => expect(screen.getByLabelText(/Sucursal/)).toHaveTextContent('Matriz'));
 	});
 });
