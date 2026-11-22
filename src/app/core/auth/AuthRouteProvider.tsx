@@ -75,14 +75,9 @@ function formatUserResponse(response: ISignInResponse | IGetCurrentUserResponse)
 }
 
 /** El token de sesión viaja solo en su cookie; aquí solo quedan los headers que el API pide aparte. */
-function setSession(tenant?: string) {
-	axios.defaults.headers.common['x-tenant'] = tenant;
+function setSession() {
 	axios.defaults.headers.common['x-timezone'] = TIMEZONE;
 	axios.defaults.headers.common['Content-Type'] = 'application/json';
-}
-
-function resetSession() {
-	delete axios.defaults.headers.common['x-tenant'];
 }
 
 type AuthContextValue = {
@@ -112,13 +107,12 @@ function AuthRouteProvider({ children }: AuthRouteProviderProps) {
 	 * Starts the session and replaces the user.
 	 */
 	const handleSignInSuccess = useCallback((signedInUser: User) => {
-		setSession(signedInUser.data.tenant);
+		setSession();
 		setIsAuthenticated(true);
 		setUser(signedInUser);
 	}, []);
 
 	const handleSignInFailure = useCallback((error: AxiosError) => {
-		resetSession();
 		setIsAuthenticated(false);
 		// eslint-disable-next-line no-console
 		console.warn(error);
@@ -146,7 +140,6 @@ function AuthRouteProvider({ children }: AuthRouteProviderProps) {
 	const signOut = useCallback(() => {
 		// El API cierra la sesión y borra la cookie httpOnly. Si falla, la sesión local se cierra igual.
 		axios.post<void>(SIGN_OUT_URL).catch(() => undefined);
-		resetSession();
 		setIsAuthenticated(false);
 		queryClient.removeQueries();
 		setUser(createGuestUser());
