@@ -9,7 +9,6 @@ export type IPestTypesPayload = void;
 /** Espejo de `IGetPlagueTypesByQueryResponse[]` (api/.../type-plague/application/GetByQueryTypePlague.ts). */
 export type IPestTypesResponse = INamedCatalogItem[];
 
-/** `GET /plague-type`: tipos de plaga del tenant. */
 export const useQueryPestTypes = (_payload?: IPestTypesPayload, enabled?: boolean) => {
   return useQuery<IPestTypesResponse>({
     queryKey: catalogKeys.pestTypes(),

@@ -6,10 +6,8 @@ export interface IDeleteInsecticideTypePayload {
   id: string;
 }
 
-/** `DELETE /insecticide-type/:id` no devuelve cuerpo. */
 export type IDeleteInsecticideTypeResponse = void;
 
-/** `DELETE /insecticide-type/:id`: elimina un producto. */
 export const useMutationDeleteInsecticideType = () => {
   return useMutation<IDeleteInsecticideTypeResponse, unknown, IDeleteInsecticideTypePayload>({
     mutationFn: async (payload: IDeleteInsecticideTypePayload): Promise<IDeleteInsecticideTypeResponse> => {

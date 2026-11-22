@@ -18,7 +18,6 @@ export type IInsecticideTypesResponse = {
   tenantId: string;
 }[];
 
-/** `GET /insecticide-type`: productos (insecticidas) del tenant con sus dosis. */
 export const useQueryInsecticideTypes = (_payload?: IInsecticideTypesPayload, enabled?: boolean) => {
   return useQuery<IInsecticideTypesResponse>({
     queryKey: catalogKeys.insecticideTypes(),

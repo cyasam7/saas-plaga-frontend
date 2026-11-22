@@ -14,7 +14,6 @@ dayjs.extend(timezone);
 import { EClientType, IFormCreatePest } from '../FormOrderProps';
 import { defaultValuesOrder } from '../defaultValues';
 
-// Mocks
 // La búsqueda por teléfono se dispara con `refetch` del hook al salir del campo.
 const getClientInfoByPhone = vi.fn();
 vi.mock('src/app/requests/orders/useQueryClientDataByPhone', () => ({
@@ -28,7 +27,6 @@ vi.mock('app/shared/components/GlobalDialog/GlobalDialogContext', () => ({
 	useGlobalDialog: () => ({ openDialog: (...args: unknown[]) => openDialog(...args) })
 }));
 
-// Business form data (request hooks)
 vi.mock('src/app/requests/clients/useQueryClients', () => ({
 	useQueryClients: () => ({ data: [], isLoading: false })
 }));

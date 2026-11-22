@@ -60,7 +60,6 @@ export interface IGetOrderDetailResponse {
   } | null;
 }
 
-/** `GET /order/:id`: detalle completo de una orden. */
 export const useQueryGetOrderDetail = (payload: IGetOrderDetailPayload, enabled?: boolean) => {
   return useQuery<IGetOrderDetailResponse>({
     queryKey: orderKeys.detail(payload.orderId),

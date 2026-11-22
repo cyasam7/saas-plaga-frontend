@@ -8,7 +8,6 @@ export interface IRescheduleOrderPayload {
   date: string;
 }
 
-/** `PATCH /order/reschedule/:id` no devuelve cuerpo. */
 export type IRescheduleOrderResponse = void;
 
 /** `PATCH /order/reschedule/:id`: cambia la fecha de una orden creada, asignada o no realizada. */

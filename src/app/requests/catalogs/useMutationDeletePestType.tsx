@@ -6,10 +6,8 @@ export interface IDeletePestTypePayload {
   id: string;
 }
 
-/** `DELETE /plague-type/:id` no devuelve cuerpo. */
 export type IDeletePestTypeResponse = void;
 
-/** `DELETE /plague-type/:id`: elimina un elemento de tipos de plaga. */
 export const useMutationDeletePestType = () => {
   return useMutation<IDeletePestTypeResponse, unknown, IDeletePestTypePayload>({
     mutationFn: async (payload: IDeletePestTypePayload): Promise<IDeletePestTypeResponse> => {

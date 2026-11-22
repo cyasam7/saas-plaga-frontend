@@ -11,7 +11,6 @@ export interface IGetUserPayload {
 /** Espejo de `IGetUserByIdResponse` (api/.../user/application/FindByIdUser.ts). */
 export type IGetUserResponse = IUserRow;
 
-/** `GET /user/:id`: un usuario del tenant. */
 export const useQueryGetUser = (payload: IGetUserPayload, enabled?: boolean) => {
   return useQuery<IGetUserResponse>({
     queryKey: userKeys.detail(payload.userId),

@@ -19,7 +19,6 @@ export interface IGetAccountConfigResponse {
   secondaryColor: string;
 }
 
-/** `GET /app-config/account`: datos de la empresa y colores de los reportes. */
 export const useQueryGetAccountConfig = (payload: IGetAccountConfigPayload, enabled?: boolean) => {
   return useQuery<IGetAccountConfigResponse>({
     queryKey: appConfigKeys.account(payload.tenantId),

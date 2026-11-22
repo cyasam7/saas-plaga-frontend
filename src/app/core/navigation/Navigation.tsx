@@ -72,9 +72,6 @@ type NavigationProps = {
 	onItemClick: () => void;
 };
 
-/**
- * Sidebar menu built from navigationConfig, showing only what the current user can access.
- */
 function Navigation(props: NavigationProps) {
 	const { onItemClick } = props;
 	const userRole = useAuth().user.role;

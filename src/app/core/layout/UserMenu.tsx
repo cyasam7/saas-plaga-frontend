@@ -10,9 +10,6 @@ import { darken } from '@mui/material/styles';
 import LogoutIcon from '@mui/icons-material/Logout';
 import { useAuth } from 'src/app/core/auth/AuthRouteProvider';
 
-/**
- * Toolbar button with the signed-in user's name/role and a sign-out menu.
- */
 /** Nombre visible de cada rol de plantilla (`toTemplateRole` en AuthRouteProvider). */
 const ROLE_LABEL_BY_TEMPLATE_ROLE: Record<string, string> = {
 	admin: 'Super Admin',

@@ -21,7 +21,6 @@ export type ICoordinatorsResponse = {
   };
 }[];
 
-/** `GET /coordinator`: coordinadores del tenant, filtrados por nombre, correo o teléfono. */
 export const useQueryCoordinators = (payload: ICoordinatorsPayload, enabled?: boolean) => {
   return useQuery<ICoordinatorsResponse>({
     queryKey: coordinatorKeys.list(payload.search),

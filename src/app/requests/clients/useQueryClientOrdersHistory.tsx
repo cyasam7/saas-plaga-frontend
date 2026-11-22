@@ -54,7 +54,6 @@ export type IClientOrdersHistoryResponse = {
   } | null;
 }[];
 
-/** `GET /clients/:id/orders`: historial completo de órdenes del cliente. */
 export const useQueryClientOrdersHistory = (payload: IClientOrdersHistoryPayload, enabled?: boolean) => {
   return useQuery<IClientOrdersHistoryResponse>({
     queryKey: clientKeys.ordersHistory(payload.clientId),

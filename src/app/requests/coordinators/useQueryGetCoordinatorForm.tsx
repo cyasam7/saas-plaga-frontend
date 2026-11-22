@@ -13,7 +13,6 @@ export interface IGetCoordinatorFormResponse {
   form: ICoordinatorForm;
 }
 
-/** `GET /coordinator/:id/form`: valores editables de un coordinador. */
 export const useQueryGetCoordinatorForm = (payload: IGetCoordinatorFormPayload, enabled?: boolean) => {
   return useQuery<IGetCoordinatorFormResponse>({
     queryKey: coordinatorKeys.form(payload.coordinatorId),

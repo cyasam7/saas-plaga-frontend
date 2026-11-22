@@ -16,7 +16,6 @@ export interface ICreateMembershipPayload {
   dueDate: string;
 }
 
-/** `POST /membership` no devuelve cuerpo. */
 export type ICreateMembershipResponse = void;
 
 /** `POST /membership`: crea el tenant, su usuario dueño y la membresía. */

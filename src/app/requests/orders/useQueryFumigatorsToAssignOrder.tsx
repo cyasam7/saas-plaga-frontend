@@ -12,7 +12,6 @@ export type IFumigatorsToAssignOrderResponse = {
   disabled: boolean;
 }[];
 
-/** `GET /order/fumigators-to-assign-order`: fumigadores del tenant a los que se puede asignar una orden. */
 export const useQueryFumigatorsToAssignOrder = (_payload?: IFumigatorsToAssignOrderPayload, enabled?: boolean) => {
   return useQuery<IFumigatorsToAssignOrderResponse>({
     queryKey: orderKeys.fumigatorsToAssign(),

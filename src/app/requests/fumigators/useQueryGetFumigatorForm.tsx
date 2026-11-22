@@ -13,7 +13,6 @@ export interface IGetFumigatorFormResponse {
   form: IFumigatorForm;
 }
 
-/** `GET /fumigator/:id/form`: valores editables de un fumigador. */
 export const useQueryGetFumigatorForm = (payload: IGetFumigatorFormPayload, enabled?: boolean) => {
   return useQuery<IGetFumigatorFormResponse>({
     queryKey: fumigatorKeys.form(payload.fumigatorId),

@@ -10,7 +10,6 @@ export interface ISaveFumigatorResponse {
   id: string;
 }
 
-/** `PUT /fumigator`: crea (con su usuario) o, con `id`, actualiza un fumigador. */
 export const useMutationSaveFumigator = () => {
   return useMutation<ISaveFumigatorResponse, unknown, ISaveFumigatorPayload>({
     mutationFn: (payload: ISaveFumigatorPayload) =>

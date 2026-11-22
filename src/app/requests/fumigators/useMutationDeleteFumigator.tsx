@@ -6,10 +6,8 @@ export interface IDeleteFumigatorPayload {
   fumigatorId: string;
 }
 
-/** `DELETE /fumigator/:id` no devuelve cuerpo. */
 export type IDeleteFumigatorResponse = void;
 
-/** `DELETE /fumigator/:id`: elimina el fumigador y su usuario. */
 export const useMutationDeleteFumigator = () => {
   return useMutation<IDeleteFumigatorResponse, unknown, IDeleteFumigatorPayload>({
     mutationFn: async (payload: IDeleteFumigatorPayload): Promise<IDeleteFumigatorResponse> => {

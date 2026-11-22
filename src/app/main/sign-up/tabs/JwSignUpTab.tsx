@@ -20,9 +20,6 @@ import { ISignUpPayload } from 'src/app/requests/auth/types';
 import { TextFieldPasswordForm } from 'app/shared/components/Form/TextFieldForm/PasswordInputForm';
 import PhoneInputForm from 'app/shared/components/Form/PhoneInputForm/PhoneInputForm';
 
-/**
- * Form Validation Schema
- */
 const schema = z
 	.object({
 		name: z.string().nonempty(FIELD_REQUIRED),
@@ -66,7 +63,6 @@ function JwtSignUpTab() {
 			...formData
 		})
 			.then(() => {
-				//
 			})
 			.catch((_errors: AxiosError<{ message: string }>) => {
 				const { message } = _errors.response.data;
@@ -135,7 +131,6 @@ function JwtSignUpTab() {
 				required
 				fullWidth
 			/>
-
 
 			<TextFieldPasswordForm
 				control={control}

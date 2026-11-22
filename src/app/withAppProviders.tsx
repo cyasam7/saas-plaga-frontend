@@ -6,9 +6,6 @@ type ComponentProps = {
 	name?: string;
 };
 
-/**
- * A Higher Order Component that provides the necessary context providers for the app.
- */
 function withAppProviders(Component: ComponentType<ComponentProps>) {
 	function WithAppProviders(props: PropsWithChildren<ComponentProps>) {
 		return (

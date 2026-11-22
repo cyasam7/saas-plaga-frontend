@@ -15,7 +15,6 @@ export interface IGetBranchFormResponse {
   form: IBranchForm;
 }
 
-/** `GET /branch/:id/form`: valores editables de la sucursal y sus áreas. */
 export const useQueryGetBranchForm = (payload: IGetBranchFormPayload, enabled?: boolean) => {
   return useQuery<IGetBranchFormResponse>({
     queryKey: branchKeys.form(payload.branchId),

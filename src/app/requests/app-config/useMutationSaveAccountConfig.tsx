@@ -10,10 +10,8 @@ export interface ISaveAccountConfigPayload {
   formData: FormData;
 }
 
-/** `POST /app-config/account` no devuelve cuerpo. */
 export type ISaveAccountConfigResponse = void;
 
-/** `POST /app-config/account`: guarda los datos de la empresa y el logo. */
 export const useMutationSaveAccountConfig = () => {
   return useMutation<ISaveAccountConfigResponse, unknown, ISaveAccountConfigPayload>({
     mutationFn: async (payload: ISaveAccountConfigPayload): Promise<ISaveAccountConfigResponse> => {

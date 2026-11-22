@@ -4,9 +4,6 @@ import Paper from '@mui/material/Paper';
 import LoginInformation from 'app/shared/components/LoginInformation/LoginInformation';
 import JwtSignUpTab from './tabs/JwSignUpTab';
 
-/**
- * The sign up page.
- */
 function SignUpPage() {
 	return (
 		<div className="flex min-w-0 flex-1 flex-col items-center sm:flex-row sm:justify-center md:items-start md:justify-start">

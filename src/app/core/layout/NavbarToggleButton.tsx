@@ -8,9 +8,6 @@ type NavbarToggleButtonProps = {
 	className?: string;
 };
 
-/**
- * Toggles the sidebar: the drawer on mobile, the docked navbar on desktop.
- */
 function NavbarToggleButton(props: NavbarToggleButtonProps) {
 	const { className } = props;
 	const { isNavbarOpen, isMobileNavbarOpen, setIsNavbarOpen, setIsMobileNavbarOpen } = useLayout();

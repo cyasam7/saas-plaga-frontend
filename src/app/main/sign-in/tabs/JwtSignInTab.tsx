@@ -12,9 +12,6 @@ import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { FIELD_REQUIRED } from 'src/app/shared/constants/yupMessages';
 
-/**
- * Form Validation Schema
- */
 const schema = z.object({
 	email: z.string().email('Coloca un email valido').nonempty(FIELD_REQUIRED),
 	password: z.string().min(4, 'Contraseña muy corta, al menos 4 caracteres').nonempty(FIELD_REQUIRED)

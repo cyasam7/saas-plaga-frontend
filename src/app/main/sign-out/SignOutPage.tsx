@@ -1,9 +1,6 @@
 import Typography from '@mui/material/Typography';
 import Paper from '@mui/material/Paper';
 
-/**
- * The sign out page.
- */
 function SignOutPage() {
 	return (
 		<div className="flex min-w-0 flex-auto flex-col items-center sm:justify-center">

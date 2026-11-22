@@ -34,7 +34,6 @@ function CompanyBranches() {
 	// Vacío = alta de sucursal; con id = edición.
 	const [editingCompanyBranchId, setEditingCompanyBranchId] = useState('');
 
-	// La búsqueda espera a que se deje de escribir para no pedir al API en cada tecla.
 	const { debounceValue: debouncedSearch } = useDebounce(filters.search, SEARCH_DEBOUNCE_MS);
 	const search = (debouncedSearch ?? filters.search).trim();
 

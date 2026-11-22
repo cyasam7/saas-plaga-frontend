@@ -148,7 +148,6 @@ function FormOrderBusiness(props: IFormOrderBusinessProps) {
 			container
 			spacing={2}
 		>
-			{/* Business mode selector */}
 			<Grid
 				item
 				xs={12}

@@ -65,7 +65,6 @@ export function ClientDetail() {
   const [editingBranchId, setEditingBranchId] = useState("")
   const [menuAnchorEl, setMenuAnchorEl] = useState<null | HTMLElement>(null)
 
-  // Las pestañas disponibles dependen del tipo de cliente.
   const tabKeys = isBusiness ? BUSINESS_CLIENT_TABS : INDIVIDUAL_CLIENT_TABS
   const [resolvedTab, setResolvedTab] = useTabParam(tabKeys)
   const activeTab = tabKeys.indexOf(resolvedTab)

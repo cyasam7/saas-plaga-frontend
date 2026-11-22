@@ -10,7 +10,6 @@ export interface ISaveCoordinatorResponse {
   id: string;
 }
 
-/** `PUT /coordinator`: crea (con su usuario) o, con `id`, actualiza un coordinador. */
 export const useMutationSaveCoordinator = () => {
   return useMutation<ISaveCoordinatorResponse, unknown, ISaveCoordinatorPayload>({
     mutationFn: (payload: ISaveCoordinatorPayload) =>

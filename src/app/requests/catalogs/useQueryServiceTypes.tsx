@@ -9,7 +9,6 @@ export type IServiceTypesPayload = void;
 /** Espejo de `IGetServiceTypesByQueryResponse[]` (api/.../type-service/application/GetByQueryTypeService.ts). */
 export type IServiceTypesResponse = INamedCatalogItem[];
 
-/** `GET /service-type`: tipos de servicio del tenant. */
 export const useQueryServiceTypes = (_payload?: IServiceTypesPayload, enabled?: boolean) => {
   return useQuery<IServiceTypesResponse>({
     queryKey: catalogKeys.serviceTypes(),

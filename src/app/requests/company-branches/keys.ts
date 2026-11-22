@@ -1,4 +1,3 @@
-/** Query keys del dominio de sucursales del tenant. Todas cuelgan de `companyBranchKeys.all`. */
 export const companyBranchKeys = {
   all: ['company-branches'] as const,
   lists: () => [...companyBranchKeys.all, 'list'] as const,

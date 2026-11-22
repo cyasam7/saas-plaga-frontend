@@ -49,7 +49,6 @@ export function ClientList({ clients, onSaveClient, onDeleteClient }: ClientList
   );
   const isLoadingEditingClient = Boolean(editingClientId) && !editingClient;
 
-  // Filtrar clientes según búsqueda y tipo
   const filteredClients = clients.filter((client) => {
     const term = searchTerm.toLowerCase();
     const matchesSearch =
@@ -221,10 +220,6 @@ export function ClientList({ clients, onSaveClient, onDeleteClient }: ClientList
           <Edit fontSize="small" sx={{ mr: 1 }} />
           Editar
         </MenuItem>
-        {/* <MenuItem onClick={handleMenuClose}>
-          <Schedule fontSize="small" sx={{ mr: 1 }} />
-          Programar servicio
-        </MenuItem> */}
         <Divider />
         <MenuItem onClick={handleDelete} sx={{ color: 'error.main' }}>
           <Delete fontSize="small" sx={{ mr: 1 }} />
@@ -232,7 +227,6 @@ export function ClientList({ clients, onSaveClient, onDeleteClient }: ClientList
         </MenuItem>
       </Menu>
 
-      {/* Form unificado para crear/editar cliente */}
       <NewClientForm
         open={showSaveClientForm && !isLoadingEditingClient}
         onClose={handleFormClose}
@@ -240,7 +234,6 @@ export function ClientList({ clients, onSaveClient, onDeleteClient }: ClientList
         defaultValues={editingClientFormValues}
       />
 
-      {/* Dialog de confirmación para eliminar */}
       <Dialog
         open={showDeleteDialog}
         onClose={() => setShowDeleteDialog(false)}

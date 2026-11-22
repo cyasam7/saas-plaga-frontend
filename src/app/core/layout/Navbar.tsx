@@ -37,9 +37,6 @@ function NavbarContent(props: NavbarContentProps) {
 	);
 }
 
-/**
- * Sidebar: docked (collapsible) on desktop, swipeable drawer on mobile. Uses the dark navbar theme.
- */
 function Navbar() {
 	const { isNavbarOpen, isMobileNavbarOpen, setIsMobileNavbarOpen } = useLayout();
 	const isMobile = useMediaQuery((theme: Theme) => theme.breakpoints.down('lg'));

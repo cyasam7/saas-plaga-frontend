@@ -19,7 +19,6 @@ export interface ISaveUserResponse {
   id: string;
 }
 
-/** `PUT /user`: crea o (con `id`) actualiza un usuario. */
 export const useMutationSaveUser = () => {
   return useMutation<ISaveUserResponse, unknown, ISaveUserPayload>({
     mutationFn: (payload: ISaveUserPayload) =>

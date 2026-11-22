@@ -6,7 +6,6 @@ export interface ICancelOrderPayload {
   orderId: string;
 }
 
-/** `PATCH /order/cancel/:id` no devuelve cuerpo. */
 export type ICancelOrderResponse = void;
 
 /** `PATCH /order/cancel/:id`: cancela una orden creada, asignada o no realizada. */

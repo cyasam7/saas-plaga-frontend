@@ -6,7 +6,6 @@ export interface IDownloadFumigationReportPayload {
   orderId: string;
 }
 
-/** PDF de la orden de servicio. */
 export type IDownloadFumigationReportResponse = Blob;
 
 /** `GET /order/fumigation-report/:orderId`: genera la orden de servicio en PDF (bajo demanda, por eso es mutación). */

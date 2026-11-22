@@ -26,7 +26,6 @@ export interface IGetClientResponse extends IClient {
   }[];
 }
 
-/** `GET /clients/:id`: el cliente con sus ubicaciones y áreas. */
 export const useQueryGetClient = (payload: IGetClientPayload, enabled?: boolean) => {
   return useQuery<IGetClientResponse>({
     queryKey: clientKeys.detail(payload.clientId),

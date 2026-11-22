@@ -10,9 +10,6 @@ import Box from '@mui/material/Box';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 
-/**
- * Form Validation Schema
- */
 const schema = z.object({
 	email: z.string().email('You must enter a valid email').nonempty('You must enter an email')
 });
@@ -21,9 +18,6 @@ const defaultValues = {
 	email: ''
 };
 
-/**
- * The modern forgot password page.
- */
 function ModernForgotPasswordPage() {
 	const { control, formState, handleSubmit, reset } = useForm({
 		mode: 'onChange',

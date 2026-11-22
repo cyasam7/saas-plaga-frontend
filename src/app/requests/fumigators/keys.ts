@@ -1,4 +1,3 @@
-/** Query keys del dominio de fumigadores. Todas cuelgan de `fumigatorKeys.all`. */
 export const fumigatorKeys = {
   all: ['fumigators'] as const,
   lists: () => [...fumigatorKeys.all, 'list'] as const,

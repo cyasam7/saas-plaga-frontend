@@ -11,10 +11,8 @@ export interface ICreateFollowUpOrderPayload {
   date: string;
 }
 
-/** `POST /order/followUp` no devuelve cuerpo. */
 export type ICreateFollowUpOrderResponse = void;
 
-/** `POST /order/followUp`: programa una orden de seguimiento a partir de otra. */
 export const useMutationCreateFollowUpOrder = () => {
   return useMutation<ICreateFollowUpOrderResponse, unknown, ICreateFollowUpOrderPayload>({
     mutationFn: async (payload: ICreateFollowUpOrderPayload): Promise<ICreateFollowUpOrderResponse> => {

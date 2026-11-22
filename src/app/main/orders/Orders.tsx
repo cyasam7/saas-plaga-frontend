@@ -67,7 +67,6 @@ function Order() {
 		});
 	};
 
-	// Todos los filtros se resuelven en el API (`useOrdersFilters` arma el query).
 	const orders = data.orders;
 	const { data: clients = [] } = useQueryClients({});
 

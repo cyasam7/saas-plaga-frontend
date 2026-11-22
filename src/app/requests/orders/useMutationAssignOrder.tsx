@@ -8,10 +8,8 @@ export interface IAssignOrderPayload {
   userId: string;
 }
 
-/** `PATCH /order/assign-user/:id` no devuelve cuerpo. */
 export type IAssignOrderResponse = void;
 
-/** `PATCH /order/assign-user/:id`: asigna (o reasigna) la orden a un fumigador. */
 export const useMutationAssignOrder = () => {
   return useMutation<IAssignOrderResponse, unknown, IAssignOrderPayload>({
     mutationFn: async (payload: IAssignOrderPayload): Promise<IAssignOrderResponse> => {

@@ -10,7 +10,6 @@ export interface ISaveCompanyBranchResponse {
   id: string;
 }
 
-/** `PUT /company-branch`: crea o (con `id`) actualiza una sucursal. */
 export const useMutationSaveCompanyBranch = () => {
   return useMutation<ISaveCompanyBranchResponse, unknown, ISaveCompanyBranchPayload>({
     mutationFn: (payload: ISaveCompanyBranchPayload) =>

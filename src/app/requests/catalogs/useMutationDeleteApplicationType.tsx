@@ -6,10 +6,8 @@ export interface IDeleteApplicationTypePayload {
   id: string;
 }
 
-/** `DELETE /application-type/:id` no devuelve cuerpo. */
 export type IDeleteApplicationTypeResponse = void;
 
-/** `DELETE /application-type/:id`: elimina un elemento de tipos de aplicación. */
 export const useMutationDeleteApplicationType = () => {
   return useMutation<IDeleteApplicationTypeResponse, unknown, IDeleteApplicationTypePayload>({
     mutationFn: async (payload: IDeleteApplicationTypePayload): Promise<IDeleteApplicationTypeResponse> => {

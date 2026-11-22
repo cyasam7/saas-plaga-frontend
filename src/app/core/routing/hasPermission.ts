@@ -1,8 +1,5 @@
 import { RouteAuth, UserRole } from './types';
 
-/**
- * Whether a user with `userRole` can open a route protected by `routeAuth` (see RouteAuth).
- */
 export function hasPermission(routeAuth: RouteAuth | undefined, userRole: UserRole): boolean {
 	if (routeAuth === null || routeAuth === undefined) {
 		return true;

@@ -37,10 +37,8 @@ export interface ISaveClientPayload {
   businessDetails?: IBusinessDetails;
 }
 
-/** `POST /clients` no devuelve cuerpo. */
 export type ISaveClientResponse = void;
 
-/** `POST /clients`: crea o actualiza (con `id`) un cliente. */
 export const useMutationSaveClient = () => {
   return useMutation<ISaveClientResponse, unknown, ISaveClientPayload>({
     mutationFn: async (payload: ISaveClientPayload): Promise<ISaveClientResponse> => {

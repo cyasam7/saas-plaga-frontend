@@ -16,7 +16,6 @@ export type ICompanyBranchesResponse = {
   isMain: boolean;
 }[];
 
-/** `GET /company-branch`: sucursales del tenant, filtradas por nombre o dirección. */
 export const useQueryCompanyBranches = (payload: ICompanyBranchesPayload, enabled?: boolean) => {
   return useQuery<ICompanyBranchesResponse>({
     queryKey: companyBranchKeys.list(payload.search),

@@ -8,10 +8,8 @@ export interface IUpdateBranchFormPayload {
   form: IBranchForm;
 }
 
-/** `PUT /branch/:id` no devuelve cuerpo. */
 export type IUpdateBranchFormResponse = void;
 
-/** `PUT /branch/:id`: reemplaza la sucursal y sus áreas con el `form` completo. */
 export const useMutationUpdateBranchForm = () => {
   return useMutation<IUpdateBranchFormResponse, unknown, IUpdateBranchFormPayload>({
     mutationFn: async (payload: IUpdateBranchFormPayload): Promise<IUpdateBranchFormResponse> => {

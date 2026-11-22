@@ -13,7 +13,6 @@ export interface IGetCompanyBranchFormResponse {
   form: ICompanyBranchForm;
 }
 
-/** `GET /company-branch/:id/form`: valores editables de una sucursal. */
 export const useQueryGetCompanyBranchForm = (payload: IGetCompanyBranchFormPayload, enabled?: boolean) => {
   return useQuery<IGetCompanyBranchFormResponse>({
     queryKey: companyBranchKeys.form(payload.companyBranchId),

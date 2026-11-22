@@ -3,11 +3,6 @@
 // eslint-disable-next-line import/no-extraneous-dependencies
 const plugin = require('tailwindcss/plugin');
 
-/**
- * The iconSize function is a Tailwind CSS plugin that generates utility classes for setting the size of icons.
- * It takes in an object with addUtilities, theme, e, and variants properties as parameters.
- * It returns nothing.
- */
 const iconSize = plugin(
 	({ addUtilities, theme, e, variants }) => {
 		const values = theme('iconSize');

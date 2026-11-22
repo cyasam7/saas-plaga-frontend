@@ -13,7 +13,6 @@ export interface IClientsPayload {
 /** Espejo de `IGetClientsByQueryResponse[]` (api/.../client/application/GetByQueryClient.ts). */
 export type IClientsResponse = IClient[];
 
-/** `GET /clients`: clientes del tenant, filtrables por nombre, tipo o teléfono. */
 export const useQueryClients = (payload: IClientsPayload, enabled?: boolean) => {
   return useQuery<IClientsResponse>({
     queryKey: clientKeys.list(payload),

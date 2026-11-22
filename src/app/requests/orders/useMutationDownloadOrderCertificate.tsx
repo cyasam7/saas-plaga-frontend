@@ -8,7 +8,6 @@ export interface IDownloadOrderCertificatePayload {
   daysValid: number;
 }
 
-/** PDF del certificado. */
 export type IDownloadOrderCertificateResponse = Blob;
 
 /** `GET /order/certificate/:id`: genera el certificado PDF (se pide bajo demanda, por eso es mutación). */

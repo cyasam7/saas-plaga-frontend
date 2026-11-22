@@ -23,7 +23,6 @@ export type IFumigatorsResponse = {
   signature: string | null;
 }[];
 
-/** `GET /fumigator`: fumigadores del tenant, filtrados por nombre, correo o teléfono. */
 export const useQueryFumigators = (payload: IFumigatorsPayload, enabled?: boolean) => {
   return useQuery<IFumigatorsResponse>({
     queryKey: fumigatorKeys.list(payload.search),

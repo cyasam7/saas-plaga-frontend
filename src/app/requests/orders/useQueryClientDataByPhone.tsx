@@ -16,7 +16,6 @@ export type IClientDataByPhoneResponse = {
   clientType: EClientType;
 } | null;
 
-/** `GET /order/get-client-data/:phone`: datos del cliente registrado con ese teléfono, si existe. */
 export const useQueryClientDataByPhone = (payload: IClientDataByPhonePayload, enabled?: boolean) => {
   return useQuery<IClientDataByPhoneResponse>({
     queryKey: orderKeys.clientDataByPhone(payload.phone),

@@ -9,10 +9,8 @@ export interface IChangeMembershipIsActivePayload {
   tenantId: string;
 }
 
-/** `PATCH /membership/is-active/:id` no devuelve cuerpo. */
 export type IChangeMembershipIsActiveResponse = void;
 
-/** `PATCH /membership/is-active/:id`: activa o desactiva la membresía. */
 export const useMutationChangeMembershipIsActive = () => {
   return useMutation<IChangeMembershipIsActiveResponse, unknown, IChangeMembershipIsActivePayload>({
     mutationFn: async (payload: IChangeMembershipIsActivePayload): Promise<IChangeMembershipIsActiveResponse> => {

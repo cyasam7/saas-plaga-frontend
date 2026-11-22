@@ -39,10 +39,6 @@ function parseHistoryFilters(filterParams: HistoryFilterParams): OrdersHistoryFi
 	};
 }
 
-/**
- * Los filtros viven en los query params: la vista es enlazable, sobrevive el refresh
- * y el back/forward navega entre estados de filtro.
- */
 export function useOrdersHistoryFilters(): IUseOrdersHistoryFilters {
 	const { filters: filterParams, setFilters, clearFilters, hasActiveFilters } = useFilterParams(HISTORY_FILTER_KEYS);
 
@@ -56,7 +52,6 @@ export function useOrdersHistoryFilters(): IUseOrdersHistoryFilters {
 		[setFilters]
 	);
 
-	// La búsqueda espera a que se deje de escribir para no pedir al API en cada tecla.
 	const { debounceValue: debouncedSearch } = useDebounce(filters.search, SEARCH_DEBOUNCE_MS);
 	const search = (debouncedSearch ?? filters.search).trim();
 

@@ -14,7 +14,6 @@ export interface ICreateBranchFormResponse {
   id: string;
 }
 
-/** `POST /branch/form`: crea una sucursal con sus áreas. */
 export const useMutationCreateBranchForm = () => {
   return useMutation<ICreateBranchFormResponse, unknown, ICreateBranchFormPayload>({
     mutationFn: (payload: ICreateBranchFormPayload) =>

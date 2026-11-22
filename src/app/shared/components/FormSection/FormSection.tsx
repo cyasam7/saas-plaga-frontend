@@ -10,11 +10,6 @@ interface FormSectionProps {
 	children: ReactNode;
 }
 
-/**
- * Grouped form section (orders, users): a branded teal icon tile plus a
- * title/description header over an outlined card. Keeps every section on the same
- * visual rhythm.
- */
 function FormSection(props: FormSectionProps) {
 	const { icon, title, description, children } = props;
 

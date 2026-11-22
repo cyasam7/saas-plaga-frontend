@@ -12,7 +12,6 @@ export interface IUsersDatagridPayload {
 /** Espejo de `IGetUsersDatagridResponse[]` (api/.../user/application/GetDatagrid.ts). */
 export type IUsersDatagridResponse = IUserRow[];
 
-/** `GET /user/datagrid`: usuarios del tenant. */
 export const useQueryUsersDatagrid = (payload: IUsersDatagridPayload, enabled?: boolean) => {
   return useQuery<IUsersDatagridResponse>({
     queryKey: userKeys.datagrid(payload.userId),

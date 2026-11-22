@@ -5,9 +5,6 @@ import CardContent from '@mui/material/CardContent';
 import LoginInformation from 'app/shared/components/LoginInformation/LoginInformation';
 import JwtLoginTab from './tabs/JwtSignInTab';
 
-/**
- * The sign in page.
- */
 function SignInPage() {
 	return (
 		<div className="flex min-w-0 flex-1 flex-col items-center sm:flex-row sm:justify-center md:items-start md:justify-start">
@@ -22,64 +19,9 @@ function SignInPage() {
 					<Typography className="mt-32 text-4xl font-extrabold leading-tight tracking-tight">
 						Iniciar sesión
 					</Typography>
-					{/* <div className="mt-2 flex items-baseline font-medium">
-						<Typography>¿Aun no tienes cuenta?</Typography>
-						<Link
-							className="ml-4"
-							to="/sign-up"
-						>
-							Regístrate
-						</Link>
-					</div> */}
 
 					<JwtLoginTab />
 
-					{/* <div className="mt-32 flex items-center">
-						<div className="mt-px flex-auto border-t" />
-						<Typography
-							className="mx-8"
-							color="text.secondary"
-						>
-							Or continue with
-						</Typography>
-						<div className="mt-px flex-auto border-t" />
-					</div> */}
-
-					{/* 	<div className="mt-32 flex items-center space-x-16">
-						<Button
-							variant="outlined"
-							className="flex-auto"
-						>
-							<FuseSvgIcon
-								size={20}
-								color="action"
-							>
-								feather:facebook
-							</FuseSvgIcon>
-						</Button>
-						<Button
-							variant="outlined"
-							className="flex-auto"
-						>
-							<FuseSvgIcon
-								size={20}
-								color="action"
-							>
-								feather:twitter
-							</FuseSvgIcon>
-						</Button>
-						<Button
-							variant="outlined"
-							className="flex-auto"
-						>
-							<FuseSvgIcon
-								size={20}
-								color="action"
-							>
-								feather:github
-							</FuseSvgIcon>
-						</Button>
-					</div> */}
 				</CardContent>
 			</Paper>
 

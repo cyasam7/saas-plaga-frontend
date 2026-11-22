@@ -14,7 +14,6 @@ export type ITenantsByUserResponse = {
   companyName: string;
 }[];
 
-/** `GET /tenant/user/:id`: tenants a los que pertenece el usuario. */
 export const useQueryTenantsByUser = (payload: ITenantsByUserPayload, enabled?: boolean) => {
   return useQuery<ITenantsByUserResponse>({
     queryKey: tenantKeys.byUser(payload.userId),

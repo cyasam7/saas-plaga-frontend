@@ -8,10 +8,8 @@ export interface IChangeUserPasswordPayload {
   password: string;
 }
 
-/** `PATCH /user/change-password/:id` no devuelve cuerpo. */
 export type IChangeUserPasswordResponse = void;
 
-/** `PATCH /user/change-password/:id`: asigna una nueva contraseña al usuario. */
 export const useMutationChangeUserPassword = () => {
   return useMutation<IChangeUserPasswordResponse, unknown, IChangeUserPasswordPayload>({
     mutationFn: async (payload: IChangeUserPasswordPayload): Promise<IChangeUserPasswordResponse> => {

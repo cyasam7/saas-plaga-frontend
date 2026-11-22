@@ -13,7 +13,6 @@ export interface ISaveBranchPayload {
   notes?: string;
 }
 
-/** `POST /branch` no devuelve cuerpo. */
 export type ISaveBranchResponse = void;
 
 /** `POST /branch`: crea (o con `id` actualiza) una sucursal sin tocar sus áreas. */

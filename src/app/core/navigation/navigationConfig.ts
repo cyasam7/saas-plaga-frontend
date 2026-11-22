@@ -10,9 +10,6 @@ import CategoryOutlinedIcon from '@mui/icons-material/CategoryOutlined';
 import DescriptionOutlinedIcon from '@mui/icons-material/DescriptionOutlined';
 import { INavItem } from './types';
 
-/**
- * Sidebar navigation, filtered per user role by `auth`.
- */
 const navigationConfig: INavItem[] = [
 	{
 		id: 'modules-app',

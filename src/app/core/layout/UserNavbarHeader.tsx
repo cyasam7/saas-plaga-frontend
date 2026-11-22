@@ -2,9 +2,6 @@ import Avatar from '@mui/material/Avatar';
 import { useAuth } from 'src/app/core/auth/AuthRouteProvider';
 import Typography from '@mui/material/Typography';
 
-/**
- * Signed-in user's avatar, name and email at the top of the sidebar.
- */
 function UserNavbarHeader() {
 	const { user } = useAuth();
 

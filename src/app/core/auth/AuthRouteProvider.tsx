@@ -20,9 +20,6 @@ const SIGN_OUT_URL = '/auth/web/sign-out';
 const SIGN_UP_URL = '/auth/sign-up';
 const CURRENT_USER_URL = '/auth/user';
 
-/**
- * The signed-in user, in the shape the layout, navigation and route guards read.
- */
 type User = {
 	uid: string;
 	role: string[] | string | null;
@@ -35,7 +32,6 @@ type User = {
 	};
 };
 
-/** The user held while nobody is signed in. */
 function createGuestUser(): User {
 	return {
 		uid: '',
@@ -103,9 +99,6 @@ function AuthRouteProvider({ children }: AuthRouteProviderProps) {
 	const [isLoading, setIsLoading] = useState(true);
 	const [isAuthenticated, setIsAuthenticated] = useState(false);
 
-	/**
-	 * Starts the session and replaces the user.
-	 */
 	const handleSignInSuccess = useCallback((signedInUser: User) => {
 		setSession();
 		setIsAuthenticated(true);
@@ -186,7 +179,6 @@ function AuthRouteProvider({ children }: AuthRouteProviderProps) {
 				const { data: currentUserResponse } = await axios.get<IGetCurrentUserResponse>(CURRENT_USER_URL);
 				handleSignInSuccess(formatUserResponse(currentUserResponse));
 			} catch {
-				// No valid session: stay signed out.
 			}
 		};
 

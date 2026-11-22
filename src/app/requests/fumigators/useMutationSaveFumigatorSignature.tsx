@@ -8,10 +8,8 @@ export interface ISaveFumigatorSignaturePayload {
   formData: FormData;
 }
 
-/** `POST /fumigator/:id/signature` no devuelve cuerpo. */
 export type ISaveFumigatorSignatureResponse = void;
 
-/** `POST /fumigator/:id/signature`: guarda (o reemplaza) la firma del fumigador. */
 export const useMutationSaveFumigatorSignature = () => {
   return useMutation<ISaveFumigatorSignatureResponse, unknown, ISaveFumigatorSignaturePayload>({
     mutationFn: async (payload: ISaveFumigatorSignaturePayload): Promise<ISaveFumigatorSignatureResponse> => {

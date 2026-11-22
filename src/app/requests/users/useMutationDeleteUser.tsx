@@ -6,10 +6,8 @@ export interface IDeleteUserPayload {
   userId: string;
 }
 
-/** `DELETE /user/:id` no devuelve cuerpo. */
 export type IDeleteUserResponse = void;
 
-/** `DELETE /user/:id`: elimina un usuario. */
 export const useMutationDeleteUser = () => {
   return useMutation<IDeleteUserResponse, unknown, IDeleteUserPayload>({
     mutationFn: async (payload: IDeleteUserPayload): Promise<IDeleteUserResponse> => {

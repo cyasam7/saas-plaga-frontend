@@ -15,11 +15,8 @@ import { GlobalDialogProvider } from './shared/components/GlobalDialog/GlobalDia
 import Toaster from './core/feedback/Toaster';
 import AppThemeProvider from './core/theme/AppThemeProvider';
 import AppLayout from './core/layout/AppLayout';
-import 'dayjs/locale/es'; // import locale
+import 'dayjs/locale/es';
 
-/**
- * Axios HTTP Request defaults
- */
 axios.defaults.baseURL = import.meta.env.VITE_API_BASE_URL;
 // La sesión viaja en cookies httpOnly del API (ver core/auth/AuthRouteProvider.tsx).
 axios.defaults.withCredentials = true;
@@ -36,9 +33,6 @@ const emotionCache = createCache({
 
 const queryClient = new QueryClient();
 
-/**
- * The main App component.
- */
 function App() {
 	return (
 		<QueryClientProvider client={queryClient}>

@@ -14,10 +14,8 @@ export interface ISaveInsecticideTypePayload {
   }[];
 }
 
-/** `POST /insecticide-type` no devuelve cuerpo. */
 export type ISaveInsecticideTypeResponse = void;
 
-/** `POST /insecticide-type`: crea o (con `id`) actualiza un producto. */
 export const useMutationSaveInsecticideType = () => {
   return useMutation<ISaveInsecticideTypeResponse, unknown, ISaveInsecticideTypePayload>({
     mutationFn: async (payload: ISaveInsecticideTypePayload): Promise<ISaveInsecticideTypeResponse> => {

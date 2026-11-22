@@ -38,10 +38,6 @@ function parseStatus(value: string): EStatusOrder | '' {
 	return Object.values(EStatusOrder).includes(value as EStatusOrder) ? (value as EStatusOrder) : '';
 }
 
-/**
- * Los filtros viven en los query params: la vista es enlazable, sobrevive el refresh
- * y el back/forward navega entre estados de filtro.
- */
 export function useOrdersFilters(): IUseOrdersFilters {
 	const [dayFilter, setDayFilter] = useTabParam(DAY_FILTER_TABS);
 	const { filters: filterParams, setFilters, clearFilters } = useFilterParams(ORDER_FILTER_KEYS);
@@ -59,7 +55,6 @@ export function useOrdersFilters(): IUseOrdersFilters {
 		[setDayFilter, setFilters]
 	);
 
-	// La búsqueda espera a que se deje de escribir para no pedir al API en cada tecla.
 	const { debounceValue: debouncedSearch } = useDebounce(filters.search, SEARCH_DEBOUNCE_MS);
 	const search = (debouncedSearch ?? filters.search).trim();
 

@@ -1,4 +1,3 @@
-/** Query keys del dominio de catálogos. Todas cuelgan de `catalogKeys.all`. */
 export const catalogKeys = {
   all: ['catalogs'] as const,
   pestTypes: () => [...catalogKeys.all, 'pest-types'] as const,

@@ -8,9 +8,6 @@ import { ClientList } from './ClientDetail/ClientList';
 import { FormClientValues } from './Forms/NewClientForm/types';
 import SimpleHeader from 'app/shared/components/SimpleHeader';
 
-/**
- * The ContactsApp page.
- */
 export function ClientsApp() {
 	const queryClient = useQueryClient();
 	const { data: clients = [] } = useQueryClients({});

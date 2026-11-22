@@ -9,10 +9,8 @@ export interface IExtendMembershipDueDatePayload {
   tenantId: string;
 }
 
-/** `PATCH /membership/extend-due-date/:id` no devuelve cuerpo. */
 export type IExtendMembershipDueDateResponse = void;
 
-/** `PATCH /membership/extend-due-date/:id`: cambia la fecha de vencimiento de la membresía. */
 export const useMutationExtendMembershipDueDate = () => {
   return useMutation<IExtendMembershipDueDateResponse, unknown, IExtendMembershipDueDatePayload>({
     mutationFn: async (payload: IExtendMembershipDueDatePayload): Promise<IExtendMembershipDueDateResponse> => {

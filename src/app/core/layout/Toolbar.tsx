@@ -6,9 +6,6 @@ import { useLayout } from './LayoutContext';
 import NavbarToggleButton from './NavbarToggleButton';
 import UserMenu from './UserMenu';
 
-/**
- * Top bar: sidebar toggle (when the sidebar is hidden or on mobile) and the user menu.
- */
 function Toolbar() {
 	const { isNavbarOpen } = useLayout();
 	const isMobile = useMediaQuery((theme: Theme) => theme.breakpoints.down('lg'));

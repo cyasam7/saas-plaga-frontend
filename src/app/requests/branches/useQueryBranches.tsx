@@ -25,7 +25,6 @@ export type IBranchesResponse = {
   }[];
 }[];
 
-/** `GET /branch`: sucursales del tenant con sus áreas, filtrables por cliente o nombre. */
 export const useQueryBranches = (payload: IBranchesPayload, enabled?: boolean) => {
   return useQuery<IBranchesResponse>({
     queryKey: branchKeys.list(payload),

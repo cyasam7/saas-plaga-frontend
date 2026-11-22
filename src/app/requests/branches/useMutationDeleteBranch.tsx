@@ -6,10 +6,8 @@ export interface IDeleteBranchPayload {
   branchId: string;
 }
 
-/** `DELETE /branch/:id` no devuelve cuerpo. */
 export type IDeleteBranchResponse = void;
 
-/** `DELETE /branch/:id`: elimina una sucursal. */
 export const useMutationDeleteBranch = () => {
   return useMutation<IDeleteBranchResponse, unknown, IDeleteBranchPayload>({
     mutationFn: async (payload: IDeleteBranchPayload): Promise<IDeleteBranchResponse> => {

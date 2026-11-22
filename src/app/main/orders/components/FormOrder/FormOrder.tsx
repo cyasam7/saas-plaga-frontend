@@ -50,7 +50,6 @@ function FormOrder(props: IFormOrderProps) {
 			container
 			spacing={2.5}
 		>
-			{/* Sección: Tipo de cliente */}
 			<Grid
 				item
 				xs={12}
@@ -81,7 +80,6 @@ function FormOrder(props: IFormOrderProps) {
 				</FormSection>
 			</Grid>
 
-			{/* Sección: Datos del cliente */}
 			<Grid
 				item
 				xs={12}
@@ -112,7 +110,6 @@ function FormOrder(props: IFormOrderProps) {
 				</FormSection>
 			</Grid>
 
-			{/* Sección: Fecha y costo */}
 			<Grid
 				item
 				xs={12}
