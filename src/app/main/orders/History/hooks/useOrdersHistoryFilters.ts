@@ -8,7 +8,7 @@ import { EStatusOrder } from 'src/app/requests/orders/types';
 import { HISTORY_STATUSES, OrdersHistoryFilters } from '../helpers';
 
 const SEARCH_DEBOUNCE_MS = 400;
-const HISTORY_FILTER_KEYS = ['dateFrom', 'dateTo', 'status', 'clientType', 'fumigatorId', 'search'] as const;
+const HISTORY_FILTER_KEYS = ['dateFrom', 'dateTo', 'status', 'clientType', 'fumigatorId', 'companyBranchId', 'search'] as const;
 
 type HistoryFilterParams = Record<(typeof HISTORY_FILTER_KEYS)[number], string>;
 
@@ -35,6 +35,7 @@ function parseHistoryFilters(filterParams: HistoryFilterParams): OrdersHistoryFi
 		status,
 		clientType: isValidClientType ? (filterParams.clientType as EClientType) : null,
 		fumigatorId: filterParams.fumigatorId,
+		companyBranchId: filterParams.companyBranchId,
 		search: filterParams.search
 	};
 }

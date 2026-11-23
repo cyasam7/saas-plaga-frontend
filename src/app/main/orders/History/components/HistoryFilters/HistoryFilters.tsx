@@ -6,6 +6,7 @@ import dayjs, { Dayjs } from 'dayjs';
 import { EClientType } from 'src/app/requests/clients/types';
 import { EStatusOrder } from 'src/app/requests/orders/types';
 
+import CompanyBranchFilter from '../../../components/HeaderFilters/CompanyBranchFilter';
 import FumigatorFilter from '../../../components/HeaderFilters/FumigatorFilter';
 import { HISTORY_STATUSES, OrdersHistoryFilters } from '../../helpers';
 import { translateOrderStatus } from '../../../utils';
@@ -101,6 +102,11 @@ function HistoryFilters({
 			<FumigatorFilter
 				value={filters.fumigatorId}
 				onChange={(fumigatorId) => onFilterChange('fumigatorId', fumigatorId)}
+			/>
+
+			<CompanyBranchFilter
+				value={filters.companyBranchId}
+				onChange={(companyBranchId) => onFilterChange('companyBranchId', companyBranchId)}
 			/>
 
 			<Button

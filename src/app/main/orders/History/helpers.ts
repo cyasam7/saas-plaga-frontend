@@ -18,5 +18,7 @@ export interface OrdersHistoryFilters {
 	clientType: EClientType | null;
 	/** Cadena vacía = todos los fumigadores. */
 	fumigatorId: string;
+	/** Cadena vacía = todas las sucursales. */
+	companyBranchId: string;
 	search: string;
 }

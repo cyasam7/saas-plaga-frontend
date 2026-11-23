@@ -11,7 +11,7 @@ const SEARCH_DEBOUNCE_MS = 400;
 
 /** Pestañas de día; la primera (ALL) es la de por defecto. */
 const DAY_FILTER_TABS = Object.values(EOrdersDayFilter);
-const ORDER_FILTER_KEYS = ['fumigatorId', 'search', 'status', 'clientId'] as const;
+const ORDER_FILTER_KEYS = ['fumigatorId', 'search', 'status', 'clientId', 'companyBranchId'] as const;
 
 export interface OrdersFilters {
 	dayFilter: EOrdersDayFilter;
@@ -23,6 +23,8 @@ export interface OrdersFilters {
 	status: EStatusOrder | '';
 	/** Cadena vacía = todos los clientes. */
 	clientId: string;
+	/** Cadena vacía = todas las sucursales. */
+	companyBranchId: string;
 }
 
 interface IUseOrdersFilters {
@@ -30,7 +32,7 @@ interface IUseOrdersFilters {
 	/** Lo que se manda al API: se omiten los valores neutros. */
 	query: IOrdersDatagridPayload;
 	setFilter: <K extends keyof OrdersFilters>(key: K, value: OrdersFilters[K]) => void;
-	/** Limpia búsqueda, estatus, fumigador y cliente; conserva la pestaña de día. */
+	/** Limpia búsqueda, estatus, fumigador, cliente y sucursal; conserva la pestaña de día. */
 	clearFilters: () => void;
 }
 
@@ -64,9 +66,10 @@ export function useOrdersFilters(): IUseOrdersFilters {
 			...(filters.fumigatorId ? { fumigatorId: filters.fumigatorId } : {}),
 			...(search ? { search } : {}),
 			...(filters.status ? { status: filters.status } : {}),
-			...(filters.clientId ? { clientId: filters.clientId } : {})
+			...(filters.clientId ? { clientId: filters.clientId } : {}),
+			...(filters.companyBranchId ? { companyBranchId: filters.companyBranchId } : {})
 		}),
-		[filters.dayFilter, filters.fumigatorId, filters.status, filters.clientId, search]
+		[filters.dayFilter, filters.fumigatorId, filters.status, filters.clientId, filters.companyBranchId, search]
 	);
 
 	return { filters, query, setFilter, clearFilters };

@@ -16,6 +16,8 @@ export interface IOrdersHistoryPayload {
   dateTo?: string;
   search?: string;
   fumigatorId?: string;
+  /** El API lo ignora para un coordinador (solo ve su sucursal). */
+  companyBranchId?: string;
 }
 
 /** Espejo de `Paginated<OrderHistoryRowResponse>` (api/.../orders/application/GetOrdersHistory.ts). */

@@ -25,6 +25,7 @@ export function useOrdersHistory(filters: OrdersHistoryFilters): IUseOrdersHisto
 		dateFrom: filters.dateFrom ?? undefined,
 		dateTo: filters.dateTo ?? undefined,
 		fumigatorId: filters.fumigatorId || undefined,
+		companyBranchId: filters.companyBranchId || undefined,
 		search: filters.search || undefined
 	});
 

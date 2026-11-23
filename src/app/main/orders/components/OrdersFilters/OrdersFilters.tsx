@@ -3,6 +3,7 @@ import SearchField from 'app/shared/components/SearchField/SearchField';
 
 import { EStatusOrder } from 'src/app/requests/orders/types';
 import { IClientsResponse } from 'src/app/requests/clients/useQueryClients';
+import CompanyBranchFilter from '../HeaderFilters/CompanyBranchFilter';
 import FumigatorFilter from '../HeaderFilters/FumigatorFilter';
 import { OrdersFilters as IOrdersFilters } from '../../hooks/useOrdersFilters';
 import { DATAGRID_STATUSES, statusLabel } from '../../utils';
@@ -17,7 +18,7 @@ interface OrdersFiltersProps {
 }
 
 function OrdersFilters({ filters, onFilterChange, onClearFilters, clients, isStacked }: OrdersFiltersProps) {
-	const hasActiveFilters = Boolean(filters.search || filters.status || filters.fumigatorId || filters.clientId);
+	const hasActiveFilters = Boolean(filters.search || filters.status || filters.fumigatorId || filters.clientId || filters.companyBranchId);
 
 	return (
 		<Stack
@@ -52,6 +53,11 @@ function OrdersFilters({ filters, onFilterChange, onClearFilters, clients, isSta
 			<FumigatorFilter
 				value={filters.fumigatorId}
 				onChange={(fumigatorId) => onFilterChange('fumigatorId', fumigatorId)}
+				fullWidth={isStacked}
+			/>
+			<CompanyBranchFilter
+				value={filters.companyBranchId}
+				onChange={(companyBranchId) => onFilterChange('companyBranchId', companyBranchId)}
 				fullWidth={isStacked}
 			/>
 			<Autocomplete

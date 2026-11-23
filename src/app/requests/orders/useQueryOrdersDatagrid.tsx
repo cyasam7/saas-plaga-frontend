@@ -12,6 +12,8 @@ export interface IOrdersDatagridPayload {
   search?: string;
   status?: EStatusOrder;
   clientId?: string;
+  /** El API lo ignora para un coordinador (solo ve su sucursal). */
+  companyBranchId?: string;
 }
 
 /** Espejo de `GetDatagridOrdersResponse` (api/.../orders/application/GetDatagridOrders.ts). */
