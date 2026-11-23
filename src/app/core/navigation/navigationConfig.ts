@@ -1,5 +1,5 @@
 import CardMembershipOutlinedIcon from '@mui/icons-material/CardMembershipOutlined';
-import EngineeringOutlinedIcon from '@mui/icons-material/EngineeringOutlined';
+import AdminPanelSettingsOutlinedIcon from '@mui/icons-material/AdminPanelSettingsOutlined';
 import PestControlOutlinedIcon from '@mui/icons-material/PestControlOutlined';
 import SupervisorAccountOutlinedIcon from '@mui/icons-material/SupervisorAccountOutlined';
 import ContactsOutlinedIcon from '@mui/icons-material/ContactsOutlined';
@@ -26,9 +26,9 @@ const navigationConfig: INavItem[] = [
 			},
 			{
 				id: 'users',
-				title: 'Trabajadores',
+				title: 'Administradores',
 				type: 'item',
-				icon: EngineeringOutlinedIcon,
+				icon: AdminPanelSettingsOutlinedIcon,
 				auth: ['staff'],
 				url: '/users'
 			},

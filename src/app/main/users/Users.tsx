@@ -1,224 +1,259 @@
+import { useState } from 'react';
+import { Button, Chip, Stack, Typography } from '@mui/material';
+import { Add, AdminPanelSettings, NoteAlt, RemoveCircleOutline } from '@mui/icons-material';
+import SyncLockIcon from '@mui/icons-material/SyncLock';
+import { DataGrid, GridActionsCellItem, GridColDef } from '@mui/x-data-grid';
+
 import PageLayout from 'app/core/page/PageLayout';
-import { useAuth } from 'src/app/core/auth/AuthRouteProvider';
-import { Button, Typography } from '@mui/material';
+import SimpleHeader from 'app/shared/components/SimpleHeader';
 import PageContentCard from 'app/shared/components/PageContentCard/PageContentCard';
 import EmptyState from 'app/shared/components/EmptyState/EmptyState';
-import { DataGrid, GridActionsCellItem, GridColDef } from '@mui/x-data-grid';
-import { useQueryUsersDatagrid, IUsersDatagridResponse } from 'src/app/requests/users/useQueryUsersDatagrid';
-import { useMutationDeleteUser } from 'src/app/requests/users/useMutationDeleteUser';
-import { userKeys } from 'src/app/requests/users/keys';
-import { Add, Group, NoteAlt, RemoveCircleOutline } from '@mui/icons-material';
-import { useMemo, useState } from 'react';
-import { useGlobalDialog } from 'app/shared/components/GlobalDialog/GlobalDialogContext';
-import useQueryInvalidator from 'src/app/shared/hooks/useQueryInvalidator';
-import useFilterParams from 'src/app/shared/hooks/useFilterParams';
-import useTabParam from 'src/app/shared/hooks/useTabParam';
-import { displayToast } from 'app/core/feedback/toast';
-import { columnsUsers } from './columns';
-import { USER_ROLE_TAB_KEYS, USER_ROLE_TABS } from './utils';
-import UsersFilters from './components/UsersFilters/UsersFilters';
-import DialogUser from './components/DialogUser/DialogUser';
-import SimpleHeader from 'app/shared/components/SimpleHeader';
+import SearchField from 'app/shared/components/SearchField/SearchField';
+import InitialsAvatar from 'app/shared/components/InitialsAvatar/InitialsAvatar';
 import ChangePasswordDialog from 'app/shared/components/ChangePasswordDialog/ChangePasswordDialog';
-import SyncLockIcon from '@mui/icons-material/SyncLock';
+import { useGlobalDialog } from 'app/shared/components/GlobalDialog/GlobalDialogContext';
+import { displayToast } from 'app/core/feedback/toast';
 import { LIST_DATA_GRID_SX } from 'src/app/shared/constants/dataGrid';
+import useDebounce from 'src/app/shared/hooks/useDebounce';
+import useFilterParams from 'src/app/shared/hooks/useFilterParams';
+import useQueryInvalidator from 'src/app/shared/hooks/useQueryInvalidator';
+import { administratorKeys } from 'src/app/requests/administrators/keys';
+import {
+	IAdministratorsResponse,
+	useQueryAdministrators
+} from 'src/app/requests/administrators/useQueryAdministrators';
+import { useMutationDeleteAdministrator } from 'src/app/requests/administrators/useMutationDeleteAdministrator';
 
-const USER_FILTER_KEYS = ['search', 'isActive'] as const;
+import AdministratorDialog from './components/AdministratorDialog/AdministratorDialog';
+
+const ADMINISTRATOR_FILTER_KEYS = ['search'] as const;
+const SEARCH_DEBOUNCE_MS = 400;
 
 function Users() {
 	const { openDialog } = useGlobalDialog();
-	const [userId, setUserId] = useState('');
-	const { filters, setFilters, clearFilters } = useFilterParams(USER_FILTER_KEYS);
-	const { search } = filters;
-	const [roleTab, setRoleTab] = useTabParam(USER_ROLE_TAB_KEYS);
-	const roleCode = USER_ROLE_TABS.find((userRoleTab) => userRoleTab.value === roleTab)?.roleCode ?? '';
-	// En la URL: 'true' | 'false'; ausente = todos.
-	const isActive = filters.isActive === '' ? null : filters.isActive === 'true';
 	const { invalidate } = useQueryInvalidator();
-	const [openUserDialog, setOpenUserDialog] = useState(false);
-	const [openChangePassword, setOpenChangePassword] = useState(false);
-	const { user: userLogged } = useAuth();
+	const { filters, setFilters } = useFilterParams(ADMINISTRATOR_FILTER_KEYS);
+	const [isAdministratorDialogOpen, setIsAdministratorDialogOpen] = useState(false);
+	// Vacío = alta de administrador; con id = edición.
+	const [editingAdministratorId, setEditingAdministratorId] = useState('');
+	// El id del administrador es el de su usuario (`PATCH /user/change-password/:id`).
+	const [passwordUserId, setPasswordUserId] = useState('');
 
-	const { data: users = [], isLoading } = useQueryUsersDatagrid({ userId: userLogged.uid }, !!userLogged.uid);
-	const { mutateAsync: deleteUser } = useMutationDeleteUser();
+	const { debounceValue: debouncedSearch } = useDebounce(filters.search, SEARCH_DEBOUNCE_MS);
+	const search = (debouncedSearch ?? filters.search).trim();
 
-	const columns: GridColDef<IUsersDatagridResponse[number]>[] = [
-		...columnsUsers,
+	const { data: administrators = [], isLoading } = useQueryAdministrators({ search });
+	const { mutateAsync: deleteAdministrator } = useMutationDeleteAdministrator();
+
+	function handleOpenAdministratorDialog(administratorId: string) {
+		setEditingAdministratorId(administratorId);
+		setIsAdministratorDialogOpen(true);
+	}
+
+	function handleCloseAdministratorDialog() {
+		setIsAdministratorDialogOpen(false);
+		setEditingAdministratorId('');
+	}
+
+	function handleDeleteAdministrator(administrator: IAdministratorsResponse[number]) {
+		openDialog({
+			title: 'Eliminar administrador',
+			text: `¿Seguro que deseas eliminar a ${administrator.name}? Esta acción no se puede deshacer.`,
+			onAccept: async () => {
+				await deleteAdministrator({ administratorId: administrator.id });
+				invalidate(administratorKeys.lists());
+				displayToast({
+					message: 'Administrador eliminado correctamente',
+					anchorOrigin: { horizontal: 'right', vertical: 'top' },
+					variant: 'success'
+				});
+			}
+		});
+	}
+
+	const columns: GridColDef<IAdministratorsResponse[number]>[] = [
+		{
+			field: 'name',
+			headerName: 'Nombre',
+			flex: 1.2,
+			minWidth: 180,
+			disableColumnMenu: true,
+			renderCell: ({ row: administrator }) => (
+				<Stack
+					direction="row"
+					alignItems="center"
+					spacing={1.5}
+					sx={{ minWidth: 0 }}
+				>
+					<InitialsAvatar name={administrator.name} />
+					<Typography
+						variant="body2"
+						fontWeight="medium"
+						noWrap
+					>
+						{administrator.name}
+					</Typography>
+				</Stack>
+			)
+		},
+		{
+			field: 'phone',
+			headerName: 'Teléfono',
+			flex: 1,
+			minWidth: 130,
+			disableColumnMenu: true,
+			renderCell: ({ value }) => (
+				<Typography
+					variant="body2"
+					color="text.secondary"
+					sx={{ fontVariantNumeric: 'tabular-nums' }}
+				>
+					{value}
+				</Typography>
+			)
+		},
+		{
+			field: 'email',
+			headerName: 'Correo',
+			flex: 1.2,
+			minWidth: 180,
+			disableColumnMenu: true,
+			renderCell: ({ value }) => (
+				<Typography
+					variant="body2"
+					color="text.secondary"
+					noWrap
+				>
+					{value}
+				</Typography>
+			)
+		},
+		{
+			field: 'isActive',
+			headerName: 'Estado',
+			width: 120,
+			disableColumnMenu: true,
+			renderCell: ({ value }) => (
+				<Chip
+					label={value ? 'Activo' : 'Inactivo'}
+					color={value ? 'success' : 'default'}
+					variant={value ? 'filled' : 'outlined'}
+					size="small"
+					sx={{ fontWeight: 500 }}
+				/>
+			)
+		},
 		{
 			field: 'actions',
 			headerName: 'Acciones',
 			width: 100,
 			disableColumnMenu: true,
 			type: 'actions',
-			getActions: (params) => {
-				return [
-					<GridActionsCellItem
-						key="edit"
-						label="Editar"
-						icon={<NoteAlt />}
-						showInMenu
-						onClick={() => {
-							setUserId(params.row.userId);
-							setOpenUserDialog(true);
-						}}
-					/>,
-					<GridActionsCellItem
-						key="change-password"
-						label="Cambiar contraseña"
-						icon={<SyncLockIcon />}
-						showInMenu
-						onClick={() => {
-							setUserId(params.row.userId);
-							setOpenChangePassword(true);
-						}}
-					/>,
-					<GridActionsCellItem
-						key="delete"
-						label="Eliminar"
-						icon={<RemoveCircleOutline color="error" />}
-						sx={{ color: 'error.main' }}
-						showInMenu
-						onClick={() => {
-							openDialog({
-								title: 'Eliminar usuario',
-								text: `¿Seguro que deseas eliminar a ${params.row.name}? Esta acción no se puede deshacer.`,
-								onAccept: async () => {
-									await deleteUser({ userId: params.row.userId });
-									displayToast({
-										message: 'Usuario eliminado correctamente',
-										anchorOrigin: {
-											horizontal: 'right',
-											vertical: 'top'
-										},
-										variant: 'success'
-									});
-									invalidate(userKeys.lists());
-								}
-							});
-						}}
-					/>
-				];
-			}
+			getActions: ({ row: administrator }) => [
+				<GridActionsCellItem
+					key="edit"
+					label="Editar"
+					icon={<NoteAlt />}
+					showInMenu
+					onClick={() => handleOpenAdministratorDialog(administrator.id)}
+				/>,
+				<GridActionsCellItem
+					key="change-password"
+					label="Cambiar contraseña"
+					icon={<SyncLockIcon />}
+					showInMenu
+					onClick={() => setPasswordUserId(administrator.id)}
+				/>,
+				<GridActionsCellItem
+					key="delete"
+					label="Eliminar"
+					icon={<RemoveCircleOutline color="error" />}
+					sx={{ color: 'error.main' }}
+					showInMenu
+					onClick={() => handleDeleteAdministrator(administrator)}
+				/>
+			]
 		}
 	];
 
-	const filteredUsers = useMemo(() => {
-		const searchLowerCase = search.toLowerCase();
-
-		let matchingUsers = [...users];
-
-		if (search) {
-			matchingUsers = matchingUsers.filter((user) => {
-				return (
-					user.email.toLowerCase().includes(searchLowerCase) ||
-					user.name.toLowerCase().includes(searchLowerCase) ||
-					user.phone.toLowerCase().includes(searchLowerCase)
-				);
-			});
-		}
-
-		if (isActive !== null) {
-			matchingUsers = matchingUsers.filter((user) => user.isActive === isActive);
-		}
-
-		if (roleCode) {
-			matchingUsers = matchingUsers.filter((user) => user.roleCode === roleCode);
-		}
-
-		return matchingUsers;
-	}, [search, isActive, roleCode, users]);
+	const isEmpty = !isLoading && administrators.length === 0;
 
 	return (
 		<PageLayout
 			scroll="content"
 			header={
 				<SimpleHeader
-					title="Usuarios"
-					subtitle={
-						isLoading
-							? 'Gestiona los usuarios dentro de tu organización'
-							: `${users.length} ${users.length === 1 ? 'usuario' : 'usuarios'} en tu organización`
-					}
+					title="Administradores"
+					subtitle="Gestiona los administradores de tu organización"
 					actions={
 						<Button
 							variant="contained"
 							color="primary"
 							size="large"
 							startIcon={<Add />}
-							onClick={() => setOpenUserDialog(true)}
+							onClick={() => handleOpenAdministratorDialog('')}
 							sx={{ fontWeight: 600 }}
 						>
-							Nuevo usuario
+							Nuevo administrador
 						</Button>
 					}
 				/>
 			}
 			content={
 				<div className="p-16 sm:p-24 w-full flex flex-col flex-1 min-h-0">
-					<DialogUser
-						userId={userId}
-						open={openUserDialog}
-						onClose={() => {
-							setUserId('');
-							setOpenUserDialog(false);
-						}}
+					<AdministratorDialog
+						open={isAdministratorDialogOpen}
+						administratorId={editingAdministratorId}
+						onClose={handleCloseAdministratorDialog}
 					/>
 					<ChangePasswordDialog
-						open={openChangePassword}
-						onClose={() => {
-							setUserId('');
-							setOpenChangePassword(false);
-						}}
-						userId={userId}
+						open={Boolean(passwordUserId)}
+						userId={passwordUserId}
+						onClose={() => setPasswordUserId('')}
 					/>
-					<PageContentCard sx={{ height: 'calc(100vh - 240px)' }}
+					<PageContentCard
 						filters={
-							<UsersFilters
-								search={search}
-								isActive={isActive}
-								roleTab={roleTab}
-								onChangeSearch={(nextSearch) => setFilters({ search: nextSearch })}
-								onChangeIsActive={(nextIsActive) =>
-									setFilters({ isActive: nextIsActive === null ? '' : String(nextIsActive) })
-								}
-								onChangeRoleTab={setRoleTab}
-								onClearFilters={clearFilters}
+							<SearchField
+								placeholder="Buscar por nombre, correo o teléfono"
+								ariaLabel="Buscar administradores"
+								value={filters.search}
+								onChange={(nextSearch) => setFilters({ search: nextSearch })}
+								sx={{ width: { xs: '100%', sm: 300 } }}
 							/>
 						}
 						footer={
-							users.length > 0 && (
+							administrators.length > 0 && (
 								<Typography
 									variant="caption"
 									color="text.secondary"
 								>
-									Mostrando {filteredUsers.length} de {users.length} usuarios
+									{administrators.length} {administrators.length === 1 ? 'administrador' : 'administradores'}
 								</Typography>
 							)
 						}
+						sx={{ flex: 1, minHeight: 0 }}
 					>
-						{filteredUsers.length === 0 && !isLoading ? (
+						{isEmpty ? (
 							<EmptyState
-								icon={Group}
-								title="Sin usuarios"
+								icon={AdminPanelSettings}
+								title="Sin administradores"
 								description={
-									users.length === 0
-										? 'Aún no hay usuarios en tu organización. Crea el primero con "Nuevo usuario".'
-										: 'No hay usuarios que coincidan con la búsqueda o los filtros seleccionados.'
+									search
+										? 'No hay administradores que coincidan con la búsqueda.'
+										: 'Aún no hay otros administradores. Crea uno con "Nuevo administrador".'
 								}
 							/>
 						) : (
 							<DataGrid
+								autoHeight
 								hideFooter
-								getRowId={(user) => user.userId}
-								rows={filteredUsers}
+								rows={administrators}
 								loading={isLoading}
 								columns={columns}
 								density="comfortable"
 								disableRowSelectionOnClick
-								pageSizeOptions={[5, 10, 25]}
 								getRowHeight={() => 'auto'}
-								sx={{ ...LIST_DATA_GRID_SX, flex: 1, minHeight: 0 }}
-
+								sx={LIST_DATA_GRID_SX}
 							/>
 						)}
 					</PageContentCard>

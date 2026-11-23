@@ -5,17 +5,3 @@ export enum ERoleCode {
   FUMIGATOR_TENANT = 'RL002',
   COORDINATOR_TENANT = 'RL003'
 }
-
-/** Usuario del tenant. Espejo de `IGetUsersDatagridResponse` e `IGetUserByIdResponse`. */
-export interface IUserRow {
-  userId: string;
-  name: string;
-  email: string;
-  phone: string;
-  rol: string;
-  rolId: string;
-  roleCode: string;
-  tenant: string;
-  tenantId: string;
-  isActive: boolean;
-}
