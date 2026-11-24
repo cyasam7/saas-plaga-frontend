@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import Box from '@mui/material/Box';
 import SwipeableDrawer from '@mui/material/SwipeableDrawer';
+import Typography from '@mui/material/Typography';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import { Theme, ThemeProvider } from '@mui/material/styles';
 import Navigation from 'app/core/navigation/Navigation';
@@ -25,7 +26,14 @@ function NavbarContent(props: NavbarContentProps) {
 			sx={{ backgroundColor: 'background.default', color: 'text.primary' }}
 		>
 			<div className="flex h-48 shrink-0 flex-row items-center px-20 md:h-72">
-				<div className="mx-4 flex flex-1" />
+				<div className="mx-4 flex flex-1 items-center gap-10">
+					<img
+						className="h-32 w-32"
+						src="assets/images/logo/logo.svg"
+						alt="Fumigation Hub"
+					/>
+					<Typography className="whitespace-nowrap text-16 font-semibold">Fumigation Hub</Typography>
+				</div>
 				<NavbarToggleButton className="h-40 w-40 p-0" />
 			</div>
 

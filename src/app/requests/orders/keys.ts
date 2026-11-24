@@ -1,3 +1,4 @@
+import { IOrdersCalendarPayload } from 'src/app/requests/orders/useQueryOrdersCalendar';
 import { IOrdersDatagridPayload } from 'src/app/requests/orders/useQueryOrdersDatagrid';
 import { IOrdersHistoryPayload } from 'src/app/requests/orders/useQueryOrdersHistory';
 
@@ -9,6 +10,7 @@ export const orderKeys = {
   all: ['orders'] as const,
   datagrid: (payload: IOrdersDatagridPayload) => [...orderKeys.all, 'datagrid', payload] as const,
   datagridStats: () => [...orderKeys.all, 'datagrid-stats'] as const,
+  calendar: (payload: IOrdersCalendarPayload) => [...orderKeys.all, 'calendar', payload] as const,
   history: (payload: IOrdersHistoryPayload) => [...orderKeys.all, 'history', payload] as const,
   detail: (orderId: string) => [...orderKeys.all, 'detail', orderId] as const,
   fumigatorsToAssign: () => [...orderKeys.all, 'fumigators-to-assign'] as const,

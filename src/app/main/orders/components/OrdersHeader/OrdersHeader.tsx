@@ -1,7 +1,8 @@
 import { Box, Button, Stack, Tab, Tabs } from '@mui/material';
 import SimpleHeader from 'app/shared/components/SimpleHeader';
 import { alpha } from '@mui/material/styles';
-import { Add } from '@mui/icons-material';
+import { Add, CalendarMonth } from '@mui/icons-material';
+import { Link } from 'react-router-dom';
 import dayjs from 'dayjs';
 
 import { EOrdersDayFilter } from 'src/app/requests/orders/types';
@@ -30,16 +31,30 @@ function OrdersHeader({ stats, selectedDayFilter, onDayFilterChange, onCreateOrd
 			title="Órdenes"
 			subtitle={`${todayLabel.charAt(0).toUpperCase()}${todayLabel.slice(1)} · ${stats.total} órdenes en el sistema`}
 			actions={
-				<Button
-					variant="contained"
-					color="primary"
-					size="large"
-					startIcon={<Add />}
-					onClick={onCreateOrder}
-					sx={{ fontWeight: 600 }}
+				<Stack
+					direction="row"
+					spacing={1.5}
 				>
-					Nueva orden
-				</Button>
+					<Button
+						component={Link}
+						to="/orders/calendar"
+						variant="outlined"
+						size="large"
+						startIcon={<CalendarMonth />}
+					>
+						Calendario
+					</Button>
+					<Button
+						variant="contained"
+						color="primary"
+						size="large"
+						startIcon={<Add />}
+						onClick={onCreateOrder}
+						sx={{ fontWeight: 600 }}
+					>
+						Nueva orden
+					</Button>
+				</Stack>
 			}
 		>
 			{/* Control segmentado: Tabs de MUI sin indicador, la pestaña activa se "levanta" sobre el fondo. */}
@@ -68,7 +83,11 @@ function OrdersHeader({ stats, selectedDayFilter, onDayFilterChange, onCreateOrd
 							value={tab.dayFilter}
 							disableRipple
 							label={
-								<Stack direction="row" alignItems="center" spacing={1}>
+								<Stack
+									direction="row"
+									alignItems="center"
+									spacing={1}
+								>
 									<span>{tab.label}</span>
 									<Box
 										component="span"
@@ -90,7 +109,7 @@ function OrdersHeader({ stats, selectedDayFilter, onDayFilterChange, onCreateOrd
 								minWidth: 0,
 								px: 1.75,
 								py: 0,
-								my: .25,
+								my: 0.25,
 								borderRadius: 1.5,
 								textTransform: 'none',
 								fontSize: 14,

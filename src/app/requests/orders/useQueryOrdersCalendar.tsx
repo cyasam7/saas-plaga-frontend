@@ -1,0 +1,38 @@
+import { useQuery } from 'react-query';
+
+import { AxiosFetcher } from 'src/app/shared/fetcher';
+import { EStatusOrder } from 'src/app/requests/orders/types';
+import { orderKeys } from 'src/app/requests/orders/keys';
+
+/** Espejo de `QueryOrdersCalendarDTO` (api/.../orders/infrastructure/OrderDTO.ts). */
+export interface IOrdersCalendarPayload {
+  /** Primer día de la semana, `YYYY-MM-DD`. */
+  weekStart: string;
+  fumigatorId?: string;
+}
+
+/** Espejo de `GetOrdersCalendarResponse` (api/.../orders/application/GetOrdersCalendar.ts). */
+export interface IOrdersCalendarResponse {
+  orders: {
+    id: string;
+    /** ISO. */
+    date: string;
+    folio: string;
+    clientName: string;
+    clientAddress: string;
+    status: EStatusOrder;
+    assignedId?: string;
+    assignedName?: string;
+  }[];
+}
+
+/** `GET /order/calendar`: órdenes no canceladas de una semana, ordenadas por fecha. */
+export const useQueryOrdersCalendar = (payload: IOrdersCalendarPayload, enabled?: boolean) => {
+  return useQuery<IOrdersCalendarResponse>({
+    queryKey: orderKeys.calendar(payload),
+    queryFn: () => AxiosFetcher<IOrdersCalendarResponse>({ url: '/order/calendar', method: 'GET', params: payload }),
+    // Al cambiar de semana o fumigador se sigue mostrando la anterior hasta que llega la nueva.
+    keepPreviousData: true,
+    enabled
+  });
+};
