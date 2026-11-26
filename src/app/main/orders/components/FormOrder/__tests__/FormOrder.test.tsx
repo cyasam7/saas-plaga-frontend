@@ -49,7 +49,15 @@ const CLIENT_FOUND = {
 	clientType: EClientType.INDIVIDUAL
 };
 
-function Harness({ clientType, canSelectCompanyBranch }: { clientType: EClientType; canSelectCompanyBranch?: boolean }) {
+function Harness({
+	clientType,
+	canSelectCompanyBranch,
+	activeStep = 0
+}: {
+	clientType: EClientType;
+	canSelectCompanyBranch?: boolean;
+	activeStep?: number;
+}) {
 	const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });
 	const formHandler = useForm<IFormCreatePest>({
 		defaultValues: {
@@ -60,10 +68,14 @@ function Harness({ clientType, canSelectCompanyBranch }: { clientType: EClientTy
 	});
 	return (
 		<QueryClientProvider client={queryClient}>
-			<LocalizationProvider dateAdapter={AdapterDayjs} adapterLocale="es">
+			<LocalizationProvider
+				dateAdapter={AdapterDayjs}
+				adapterLocale="es"
+			>
 				<FormOrder
 					formHandler={formHandler}
 					canSelectCompanyBranch={canSelectCompanyBranch}
+					activeStep={activeStep}
 				/>
 			</LocalizationProvider>
 		</QueryClientProvider>
@@ -122,9 +134,7 @@ describe('FormOrder', () => {
 		const dialogArgs = openDialog.mock.calls[0][0];
 		dialogArgs.onAccept();
 
-		await waitFor(() =>
-			expect((screen.getByLabelText(/Nombre completo/i) as HTMLInputElement).value).toBe('Jane Doe')
-		);
+		await waitFor(() => expect((screen.getByLabelText(/Nombre completo/i) as HTMLInputElement).value).toBe('Jane Doe'));
 	});
 
 	it('renders the business flow (existing/new toggle) instead of the phone autocomplete', async () => {
@@ -154,5 +164,36 @@ describe('FormOrder', () => {
 		);
 
 		await waitFor(() => expect(screen.getByLabelText(/Sucursal/)).toHaveTextContent('Matriz'));
+	});
+
+	it('shows the client step first and the date and price on the second step', () => {
+		const { rerender } = render(<Harness clientType={EClientType.INDIVIDUAL} />);
+
+		expect(screen.getByText('Tipo de cliente')).toBeVisible();
+		expect(screen.getByText('Fecha y hora')).not.toBeVisible();
+
+		rerender(
+			<Harness
+				clientType={EClientType.INDIVIDUAL}
+				activeStep={1}
+			/>
+		);
+
+		expect(screen.getByText('Fecha y hora')).toBeVisible();
+		expect(screen.getByText('Tipo de cliente')).not.toBeVisible();
+	});
+
+	it('opens the time picker', async () => {
+		render(
+			<Harness
+				clientType={EClientType.INDIVIDUAL}
+				activeStep={1}
+			/>
+		);
+
+		fireEvent.click(screen.getByLabelText(/Hora/));
+
+		expect(await screen.findByRole('dialog')).toBeInTheDocument();
+		expect(screen.getByRole('listbox')).toBeInTheDocument();
 	});
 });

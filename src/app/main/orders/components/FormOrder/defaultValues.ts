@@ -10,5 +10,6 @@ export const defaultValuesOrder = {
   price: '',
   date: null,
   notes: '',
-  companyBranchId: ''
+  companyBranchId: '',
+  fumigatorId: ''
 };

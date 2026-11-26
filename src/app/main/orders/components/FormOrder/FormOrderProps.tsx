@@ -19,6 +19,8 @@ export interface FormOrderProps {
 	disabled?: boolean;
 	/** Solo un admin elige la sucursal; la de un coordinador la pone el API. */
 	canSelectCompanyBranch?: boolean;
+	/** 0: tipo y datos del cliente; 1: fecha y costo. */
+	activeStep: number;
 }
 
 export interface IFormCreatePest {
@@ -34,4 +36,6 @@ export interface IFormCreatePest {
 	notes: string;
 	/** Sucursal de la empresa; solo se envía cuando la elige un admin. */
 	companyBranchId: string;
+	/** Fumigador al que se asigna la orden al crearla; cadena vacía = sin asignar. */
+	fumigatorId: string;
 }

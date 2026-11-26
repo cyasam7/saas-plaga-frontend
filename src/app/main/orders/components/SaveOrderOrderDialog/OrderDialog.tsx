@@ -1,4 +1,5 @@
-import React from 'react';
+import React, { useState } from 'react';
+import { Button, Step, StepLabel, Stepper } from '@mui/material';
 import { useForm } from 'react-hook-form';
 import { displayToast } from 'app/core/feedback/toast';
 import { yupResolver } from '@hookform/resolvers/yup';
@@ -8,10 +9,25 @@ import { OrderDialogProps } from './OrderDialogProps';
 import { ICreateOrderPayload } from 'src/app/requests/orders/types';
 import { useMutationCreateIndividualOrder } from 'src/app/requests/orders/useMutationCreateIndividualOrder';
 import { useMutationCreateBusinessOrder } from 'src/app/requests/orders/useMutationCreateBusinessOrder';
+import { useMutationAssignOrder } from 'src/app/requests/orders/useMutationAssignOrder';
 import { createOrderSchema } from '../FormOrder/schema';
 import { defaultValuesOrder } from '../FormOrder/defaultValues';
 import FormDialog from 'app/shared/components/FormDialog/FormDialog';
 import { useAuth } from 'src/app/core/auth/AuthRouteProvider';
+
+const ORDER_STEP_LABELS = ['Cliente', 'Fecha y costo'] as const;
+
+// Fields of the first step, validated before moving on to "Fecha y costo".
+const CLIENT_STEP_FIELDS: (keyof IFormCreatePest)[] = [
+	'companyBranchId',
+	'clientType',
+	'businessMode',
+	'clientId',
+	'clientName',
+	'clientPhone',
+	'clientAddress',
+	'notes'
+];
 
 function OrderDialog(props: OrderDialogProps) {
 	const { onCancel, onSubmit, open, shouldOpenDialogAssign } = props;
@@ -24,8 +40,11 @@ function OrderDialog(props: OrderDialogProps) {
 		defaultValues: defaultValuesOrder,
 		context: { canSelectCompanyBranch }
 	});
+	const [activeStep, setActiveStep] = useState(0);
+	const isClientStep = activeStep === 0;
 	const { mutateAsync: createIndividualOrder } = useMutationCreateIndividualOrder();
 	const { mutateAsync: createBusinessOrder } = useMutationCreateBusinessOrder();
+	const { mutateAsync: assignOrder } = useMutationAssignOrder();
 
 	async function handleSubmit(formValues: IFormCreatePest): Promise<void> {
 		try {
@@ -47,17 +66,31 @@ function OrderDialog(props: OrderDialogProps) {
 				orderIdSaved = await createIndividualOrder(createOrderPayload);
 			}
 
+			// La creación no recibe fumigador: se asigna aparte, con el mismo endpoint que el diálogo de asignar.
+			const hasSelectedFumigator = Boolean(formValues.fumigatorId);
+			let isAssignFailed = false;
+			if (hasSelectedFumigator) {
+				try {
+					await assignOrder({ orderId: orderIdSaved.id, userId: formValues.fumigatorId });
+				} catch (assignError) {
+					isAssignFailed = true;
+				}
+			}
+
 			handleCancel();
 			displayToast({
-				message: 'Se ha guardado correctamente',
+				message: isAssignFailed
+					? 'La orden se creó, pero no se pudo asignar al fumigador. Asígnala desde la lista.'
+					: 'Se ha guardado correctamente',
 				autoHideDuration: 4000,
-				variant: 'success',
+				variant: isAssignFailed ? 'warning' : 'success',
 				anchorOrigin: {
 					horizontal: 'right',
 					vertical: 'top'
 				}
 			});
-			await onSubmit?.(orderIdSaved.id, shouldOpenDialogAssign);
+			// Si ya se eligió fumigador, no hace falta abrir el diálogo de asignar.
+			await onSubmit?.(orderIdSaved.id, Boolean(shouldOpenDialogAssign) && !hasSelectedFumigator);
 		} catch (error) {
 			displayToast({
 				anchorOrigin: {
@@ -73,7 +106,13 @@ function OrderDialog(props: OrderDialogProps) {
 
 	function handleCancel(): void {
 		formHandler.reset(defaultValuesOrder);
+		setActiveStep(0);
 		onCancel();
+	}
+
+	async function handleNextStep(): Promise<void> {
+		const isClientStepValid = await formHandler.trigger(CLIENT_STEP_FIELDS);
+		if (isClientStepValid) setActiveStep(1);
 	}
 
 	const isSubmitting = formHandler.formState.isSubmitting;
@@ -84,15 +123,36 @@ function OrderDialog(props: OrderDialogProps) {
 			onClose={handleCancel}
 			maxWidth="md"
 			title="Nueva orden"
-			subtitle="Registra el cliente y los detalles del servicio."
-			onSubmit={formHandler.handleSubmit(handleSubmit)}
-			submitLabel="Crear orden"
+			subtitle={isClientStep ? 'Paso 1 de 2: registra el cliente.' : 'Paso 2 de 2: agenda el servicio y su costo.'}
+			onSubmit={isClientStep ? () => void handleNextStep() : formHandler.handleSubmit(handleSubmit)}
+			submitLabel={isClientStep ? 'Siguiente' : 'Crear orden'}
 			isSubmitting={isSubmitting}
+			secondaryAction={
+				isClientStep ? null : (
+					<Button
+						onClick={() => setActiveStep(0)}
+						disabled={isSubmitting}
+					>
+						Atrás
+					</Button>
+				)
+			}
 		>
+			<Stepper
+				activeStep={activeStep}
+				sx={{ mb: 3 }}
+			>
+				{ORDER_STEP_LABELS.map((stepLabel) => (
+					<Step key={stepLabel}>
+						<StepLabel>{stepLabel}</StepLabel>
+					</Step>
+				))}
+			</Stepper>
 			<FormOrder
 				formHandler={formHandler}
 				disabled={isSubmitting}
 				canSelectCompanyBranch={canSelectCompanyBranch}
+				activeStep={activeStep}
 			/>
 		</FormDialog>
 	);
