@@ -1,5 +1,4 @@
 import Typography from '@mui/material/Typography';
-import { Link } from 'react-router-dom';
 import Paper from '@mui/material/Paper';
 import CardContent from '@mui/material/CardContent';
 import LoginInformation from 'app/shared/components/LoginInformation/LoginInformation';
@@ -13,10 +12,13 @@ function SignInPage() {
 					<img
 						className="w-48"
 						src="assets/images/logo/logo.svg"
-						alt="logo"
+						alt="Fumigation Hub"
 					/>
 
-					<Typography className="mt-32 text-4xl font-extrabold leading-tight tracking-tight">
+					<Typography
+						component="h1"
+						className="mt-32 text-4xl font-extrabold leading-tight tracking-tight"
+					>
 						Iniciar sesión
 					</Typography>
 

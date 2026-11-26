@@ -14,6 +14,7 @@ import UsersConfig from 'src/app/main/users/UsersConfig';
 import FumigatorsConfig from 'src/app/main/fumigators/FumigatorsConfig';
 import CoordinatorsConfig from 'src/app/main/coordinators/CoordinatorsConfig';
 import CompanyBranchesConfig from 'src/app/main/company-branches/CompanyBranchesConfig';
+import ProfileConfig from 'src/app/main/profile/ProfileConfig';
 import InspectionConfig from 'src/app/main/inspection/InspectionConfig';
 import MembershipConfig from 'src/app/main/memberships/MembershipConfig';
 import RedirectionConfig from 'src/app/main/_redirect/RedirectionConfig';
@@ -36,6 +37,7 @@ const routeConfigs: IRouteConfig[] = [
 	CoordinatorsConfig,
 	CompanyBranchesConfig,
 	InspectionConfig,
+	ProfileConfig,
 	MembershipConfig,
 	RedirectionConfig
 ];

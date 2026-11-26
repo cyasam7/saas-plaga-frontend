@@ -1,9 +1,13 @@
 import TextField from '@mui/material/TextField';
 import Button from '@mui/material/Button';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { AxiosError } from 'axios';
 import Alert from '@mui/material/Alert';
+import CircularProgress from '@mui/material/CircularProgress';
+import IconButton from '@mui/material/IconButton';
+import InputAdornment from '@mui/material/InputAdornment';
+import { Visibility, VisibilityOff } from '@mui/icons-material';
 import { useAuth } from 'src/app/core/auth/AuthRouteProvider';
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -26,6 +30,7 @@ const defaultValues = {
 
 function jwtSignInTab() {
 	const { signIn } = useAuth();
+	const [isPasswordVisible, setIsPasswordVisible] = useState(false);
 
 	// Se valida al enviar y luego en cada cambio (reValidateMode por defecto): el botón nunca queda bloqueado por un error.
 	const { control, formState, handleSubmit, setValue, setError } = useForm<FormType>({
@@ -75,9 +80,12 @@ function jwtSignInTab() {
 						<TextField
 							{...field}
 							className="mb-24"
-							label="Email"
+							label="Correo electrónico"
 							autoFocus
 							type="email"
+							autoComplete="email"
+							// Primary (#094a43) en lugar del teal secondary: la etiqueta enfocada alcanza 4.5:1 de contraste.
+							color="primary"
 							error={!!errors.email}
 							helperText={errors?.email?.message}
 							variant="outlined"
@@ -94,8 +102,23 @@ function jwtSignInTab() {
 						<TextField
 							{...field}
 							className="mb-24"
-							label="Password"
-							type="password"
+							label="Contraseña"
+							type={isPasswordVisible ? 'text' : 'password'}
+							autoComplete="current-password"
+							color="primary"
+							InputProps={{
+								endAdornment: (
+									<InputAdornment position="end">
+										<IconButton
+											aria-label={isPasswordVisible ? 'Ocultar contraseña' : 'Mostrar contraseña'}
+											onClick={() => setIsPasswordVisible((isVisible) => !isVisible)}
+											edge="end"
+										>
+											{isPasswordVisible ? <VisibilityOff /> : <Visibility />}
+										</IconButton>
+									</InputAdornment>
+								)
+							}}
 							error={!!errors.password}
 							helperText={errors?.password?.message}
 							variant="outlined"
@@ -116,14 +139,16 @@ function jwtSignInTab() {
 
 				<Button
 					variant="contained"
-					color="secondary"
+					// Primary como "Nueva orden": texto blanco con contraste alto (el teal secondary queda en 3.7:1).
+					color="primary"
 					className="w-full"
-					aria-label="Sign in"
 					disabled={isSubmitting}
 					type="submit"
 					size="large"
+					startIcon={isSubmitting ? <CircularProgress size={18} color="inherit" /> : undefined}
+					sx={{ minHeight: 48, fontWeight: 600 }}
 				>
-					INICIAR
+					{isSubmitting ? 'Iniciando sesión…' : 'Iniciar sesión'}
 				</Button>
 			</form>
 		</div>

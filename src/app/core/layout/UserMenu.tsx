@@ -8,6 +8,8 @@ import Popover from '@mui/material/Popover';
 import Typography from '@mui/material/Typography';
 import { darken } from '@mui/material/styles';
 import LogoutIcon from '@mui/icons-material/Logout';
+import PersonOutlineIcon from '@mui/icons-material/PersonOutline';
+import { Link } from 'react-router-dom';
 import { useAuth } from 'src/app/core/auth/AuthRouteProvider';
 
 /** Nombre visible de cada rol de plantilla (`toTemplateRole` en AuthRouteProvider). */
@@ -78,6 +80,16 @@ function UserMenu() {
 				transformOrigin={{ vertical: 'top', horizontal: 'center' }}
 				classes={{ paper: 'py-8' }}
 			>
+				<MenuItem
+					component={Link}
+					to="/profile"
+					onClick={handleCloseUserMenu}
+				>
+					<ListItemIcon className="min-w-40">
+						<PersonOutlineIcon />
+					</ListItemIcon>
+					<ListItemText primary="Mi perfil" />
+				</MenuItem>
 				<MenuItem onClick={() => signOut()}>
 					<ListItemIcon className="min-w-40">
 						<LogoutIcon />

@@ -83,6 +83,8 @@ type AuthContextValue = {
 	/** Registers the tenant and its admin. The API returns no session, so the user still has to sign in. */
 	signUp: (signUpPayload: ISignUpPayload) => Promise<AxiosResponse<void>>;
 	signOut: () => void;
+	/** Refleja en la sesión local (menú de usuario) el nombre y correo recién guardados en "Mi perfil". */
+	updateSignedInUser: (profile: { name: string; email: string }) => void;
 };
 
 const AuthContext = createContext<AuthContextValue | null>(null);
@@ -138,6 +140,13 @@ function AuthRouteProvider({ children }: AuthRouteProviderProps) {
 		setUser(createGuestUser());
 	}, [queryClient]);
 
+	const updateSignedInUser = useCallback((profile: { name: string; email: string }) => {
+		setUser((signedInUser) => ({
+			...signedInUser,
+			data: { ...signedInUser.data, displayName: profile.name, photoURL: profile.name, email: profile.email }
+		}));
+	}, []);
+
 	/**
 	 * The server validates the session on every request, so a 401 means it ended (expired, signed out
 	 * elsewhere, password changed): sign out locally. Registered once; the cleanup ejects it.
@@ -188,8 +197,8 @@ function AuthRouteProvider({ children }: AuthRouteProviderProps) {
 	}, [handleSignInSuccess]);
 
 	const authContextValue = useMemo<AuthContextValue>(
-		() => ({ user, isAuthenticated, signIn, signUp, signOut }),
-		[user, isAuthenticated, signIn, signUp, signOut]
+		() => ({ user, isAuthenticated, signIn, signUp, signOut, updateSignedInUser }),
+		[user, isAuthenticated, signIn, signUp, signOut, updateSignedInUser]
 	);
 
 	if (isLoading) {

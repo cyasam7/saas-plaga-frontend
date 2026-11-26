@@ -5,3 +5,10 @@ export enum ERoleCode {
   FUMIGATOR_TENANT = 'RL002',
   COORDINATOR_TENANT = 'RL003'
 }
+
+/** `form` de GET /user/me/form y cuerpo de PUT /user/me (`SaveMyProfileDTO`): misma estructura en ambos. */
+export interface IMyProfileForm {
+  name: string;
+  email: string;
+  phone: string;
+}
