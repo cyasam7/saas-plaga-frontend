@@ -3,10 +3,7 @@ import Button from '@mui/material/Button';
 import { useEffect } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { AxiosError } from 'axios';
-import FormControl from '@mui/material/FormControl';
-import FormControlLabel from '@mui/material/FormControlLabel';
-import Checkbox from '@mui/material/Checkbox';
-import { Link } from 'react-router-dom';
+import Alert from '@mui/material/Alert';
 import { useAuth } from 'src/app/core/auth/AuthRouteProvider';
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -20,25 +17,23 @@ const schema = z.object({
 type FormType = {
 	email: string;
 	password: string;
-	remember?: boolean;
 };
 
 const defaultValues = {
 	email: '',
-	password: '',
-	remember: true
+	password: ''
 };
 
 function jwtSignInTab() {
 	const { signIn } = useAuth();
 
+	// Se valida al enviar y luego en cada cambio (reValidateMode por defecto): el botón nunca queda bloqueado por un error.
 	const { control, formState, handleSubmit, setValue, setError } = useForm<FormType>({
-		mode: 'onChange',
 		defaultValues,
 		resolver: zodResolver(schema)
 	});
 
-	const { isValid, dirtyFields, errors } = formState;
+	const { isSubmitting, errors } = formState;
 
 	useEffect(() => {
 		setValue('email', '');
@@ -48,27 +43,21 @@ function jwtSignInTab() {
 	function onSubmit(formData: FormType) {
 		const { email, password } = formData;
 
-		signIn({
+		// Se regresa la promesa para que `isSubmitting` cubra la petición y no se envíe dos veces.
+		return signIn({
 			email,
 			password
 		})
-			.catch(
-				(
-					error: AxiosError<
-						{
-
-							message: string,
-							name: string,
-							response: string,
-							status: number
-						}
-					>
-				) => {
-					setError('password', {
-						message: error?.response?.data?.message ?? 'Error en el login'
-					});
-				}
-			);
+			.catch((error: AxiosError<{ message?: string }>) => {
+				// Error del formulario completo, no de un campo: puede ser el email, la contraseña o la conexión.
+				// Se borra solo en el siguiente envío.
+				const serverMessage = error.response?.data?.message;
+				setError('root.serverError', {
+					message: error.response
+						? (serverMessage ?? 'No se pudo iniciar sesión. Intenta de nuevo.')
+						: 'No se pudo conectar con el servidor. Revisa tu conexión e intenta de nuevo.'
+				});
+			});
 	}
 
 	return (
@@ -116,39 +105,21 @@ function jwtSignInTab() {
 					)}
 				/>
 
-				<div className="flex flex-col items-center justify-center sm:flex-row sm:justify-between">
-					<Controller
-						name="remember"
-						control={control}
-						render={({ field }) => (
-							<FormControl>
-								<FormControlLabel
-									label="Recordar sesión"
-									control={
-										<Checkbox
-											size="small"
-											{...field}
-										/>
-									}
-								/>
-							</FormControl>
-						)}
-					/>
-
-					<Link
-						className="text-md font-medium"
-						to="/pages/auth/forgot-password"
+				{errors.root?.serverError && (
+					<Alert
+						severity="error"
+						className="mb-16"
 					>
-						¿Olvidaste contraseña?
-					</Link>
-				</div>
+						{errors.root.serverError.message}
+					</Alert>
+				)}
 
 				<Button
 					variant="contained"
 					color="secondary"
-					className=" mt-16 w-full"
+					className="w-full"
 					aria-label="Sign in"
-					disabled={Object.keys(dirtyFields).length === 0 || !isValid}
+					disabled={isSubmitting}
 					type="submit"
 					size="large"
 				>
