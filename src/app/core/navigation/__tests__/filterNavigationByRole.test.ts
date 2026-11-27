@@ -38,11 +38,11 @@ describe('filterNavigationByRole', () => {
 
 	it('shows the coordinator the clients and orders of the real sidebar, not users or settings', () => {
 		expect(getVisibleIds(filterNavigationByRole(navigationConfig, ['coordinator']))).toEqual([
-			'modules-app',
-			'clients',
-			'orders-app',
-			'orders-created',
-			'orders-history'
+			'operations',
+			'orders-panel',
+			'orders-calendar',
+			'orders-history',
+			'clients'
 		]);
 	});
 
