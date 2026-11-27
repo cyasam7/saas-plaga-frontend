@@ -34,6 +34,7 @@ function FormOrderScheduleStep(props: FormOrderScheduleStepProps) {
 	const { formHandler, disabled } = props;
 
 	const selectedDate = formHandler.watch('date');
+	const selectedCompanyBranchId = formHandler.watch('companyBranchId');
 
 	return (
 		<Stack spacing={2.5}>
@@ -139,6 +140,7 @@ function FormOrderScheduleStep(props: FormOrderScheduleStepProps) {
 								selectedDate={selectedDate}
 								selectedFumigatorId={field.value}
 								onSelectedFumigatorIdChange={field.onChange}
+								companyBranchId={selectedCompanyBranchId}
 								disabled={disabled}
 							/>
 							{fieldState.error?.message ? (

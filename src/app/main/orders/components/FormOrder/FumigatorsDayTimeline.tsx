@@ -16,6 +16,8 @@ interface FumigatorsDayTimelineProps {
 	/** Fumigador elegido para la orden; cadena vacía = ninguno. */
 	selectedFumigatorId: string;
 	onSelectedFumigatorIdChange: (fumigatorId: string) => void;
+	/** Sucursal elegida por un admin en el paso 1; solo se muestran sus fumigadores. Vacía = todos los que mande el API. */
+	companyBranchId: string;
 	disabled?: boolean;
 }
 
@@ -310,16 +312,21 @@ function FumigatorTimelineRow(props: FumigatorTimelineRowProps) {
 
 /** Línea de tiempo del día elegido: una fila por fumigador con sus órdenes, para ver quién está libre. */
 function FumigatorsDayTimeline(props: FumigatorsDayTimelineProps) {
-	const { selectedDate, selectedFumigatorId, onSelectedFumigatorIdChange, disabled } = props;
+	const { selectedDate, selectedFumigatorId, onSelectedFumigatorIdChange, companyBranchId, disabled } = props;
 
 	const timelineScrollRef = useRef<HTMLDivElement>(null);
 	const selectedTimeLineRef = useRef<HTMLDivElement>(null);
 
 	const hasSelectedDate = Boolean(selectedDate?.isValid());
-	const { data: fumigators = [], isLoading: isLoadingFumigators } = useQueryFumigatorsToAssignOrder(
+	const { data: allFumigators = [], isLoading: isLoadingFumigators } = useQueryFumigatorsToAssignOrder(
 		undefined,
 		hasSelectedDate
 	);
+	// Un admin recibe los de todas las sucursales: se dejan solo los de la sucursal elegida. Un coordinador no la
+	// elige (queda vacía) y el API ya le manda solo los de la suya.
+	const fumigators = companyBranchId
+		? allFumigators.filter((fumigator) => fumigator.companyBranchId === companyBranchId)
+		: allFumigators;
 	// Trae también el día anterior: una orden de las 23:30 sigue ocupando al fumigador pasada la medianoche.
 	const { data: daySchedule, isLoading: isLoadingOrders } = useQueryFumigatorsDaySchedule(
 		{ date: (selectedDate ?? dayjs()).format('YYYY-MM-DD') },
@@ -350,9 +357,16 @@ function FumigatorsDayTimeline(props: FumigatorsDayTimelineProps) {
 			selectedDayOrders.filter((order) => order.assignedId === selectedFumigatorId),
 			selectedDate
 		);
+	// Igual si al cambiar de sucursal el fumigador elegido ya no está en la lista.
+	const isSelectedFumigatorOutOfList =
+		Boolean(selectedFumigatorId) &&
+		!isLoadingFumigators &&
+		hasSelectedDate &&
+		!fumigators.some((fumigator) => fumigator.userId === selectedFumigatorId);
+	const isSelectedFumigatorUnavailable = isSelectedFumigatorBusy || isSelectedFumigatorOutOfList;
 	useEffect(() => {
-		if (isSelectedFumigatorBusy) onSelectedFumigatorIdChange('');
-	}, [isSelectedFumigatorBusy, onSelectedFumigatorIdChange]);
+		if (isSelectedFumigatorUnavailable) onSelectedFumigatorIdChange('');
+	}, [isSelectedFumigatorUnavailable, onSelectedFumigatorIdChange]);
 
 	// Al cambiar la fecha u hora, centra la línea de la hora elegida en el área visible.
 	const selectedTimestamp = hasSelectedDate ? selectedDate.valueOf() : null;
@@ -388,7 +402,7 @@ function FumigatorsDayTimeline(props: FumigatorsDayTimelineProps) {
 				variant="body2"
 				color="text.secondary"
 			>
-				No hay fumigadores registrados.
+				{companyBranchId ? 'No hay fumigadores en esta sucursal.' : 'No hay fumigadores registrados.'}
 			</Typography>
 		);
 	}

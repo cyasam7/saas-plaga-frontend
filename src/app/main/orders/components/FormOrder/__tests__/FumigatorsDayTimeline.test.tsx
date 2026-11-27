@@ -9,10 +9,10 @@ const SELECTED_DATE = dayjs('2026-12-02T10:00:00');
 vi.mock('src/app/requests/orders/useQueryFumigatorsToAssignOrder', () => ({
 	useQueryFumigatorsToAssignOrder: () => ({
 		data: [
-			{ userId: 'fumigator-busy', name: 'Ana Ocupada', companyBranchName: 'Matriz', disabled: false },
-			{ userId: 'fumigator-free', name: 'Luis Libre', companyBranchName: 'Matriz', disabled: false },
-			{ userId: 'fumigator-no-signature', name: 'Eva Sinfirma', companyBranchName: 'Matriz', disabled: true },
-			{ userId: 'fumigator-night', name: 'Noé Nocturno', companyBranchName: 'Matriz', disabled: false }
+			{ userId: 'fumigator-busy', name: 'Ana Ocupada', companyBranchId: 'branch-main', companyBranchName: 'Matriz', disabled: false },
+			{ userId: 'fumigator-free', name: 'Luis Libre', companyBranchId: 'branch-north', companyBranchName: 'Norte', disabled: false },
+			{ userId: 'fumigator-no-signature', name: 'Eva Sinfirma', companyBranchId: 'branch-main', companyBranchName: 'Matriz', disabled: true },
+			{ userId: 'fumigator-night', name: 'Noé Nocturno', companyBranchId: 'branch-main', companyBranchName: 'Matriz', disabled: false }
 		],
 		isLoading: false
 	})
@@ -64,6 +64,7 @@ describe('FumigatorsDayTimeline', () => {
 				selectedDate={null}
 				selectedFumigatorId=""
 				onSelectedFumigatorIdChange={vi.fn()}
+				companyBranchId=""
 			/>);
 
 		expect(screen.getByText(/Elige una fecha/)).toBeInTheDocument();
@@ -75,6 +76,7 @@ describe('FumigatorsDayTimeline', () => {
 				selectedDate={SELECTED_DATE}
 				selectedFumigatorId=""
 				onSelectedFumigatorIdChange={vi.fn()}
+				companyBranchId=""
 			/>
 		);
 
@@ -94,6 +96,7 @@ describe('FumigatorsDayTimeline', () => {
 				selectedDate={SELECTED_DATE}
 				selectedFumigatorId=""
 				onSelectedFumigatorIdChange={handleSelectedFumigatorIdChange}
+				companyBranchId=""
 			/>
 		);
 
@@ -105,6 +108,7 @@ describe('FumigatorsDayTimeline', () => {
 				selectedDate={SELECTED_DATE}
 				selectedFumigatorId="fumigator-free"
 				onSelectedFumigatorIdChange={handleSelectedFumigatorIdChange}
+				companyBranchId=""
 			/>
 		);
 		expect(screen.getByLabelText('Asignar a Luis Libre')).toBeChecked();
@@ -120,6 +124,7 @@ describe('FumigatorsDayTimeline', () => {
 				selectedDate={SELECTED_DATE}
 				selectedFumigatorId=""
 				onSelectedFumigatorIdChange={vi.fn()}
+				companyBranchId=""
 			/>
 		);
 
@@ -133,6 +138,7 @@ describe('FumigatorsDayTimeline', () => {
 				selectedDate={SELECTED_DATE}
 				selectedFumigatorId=""
 				onSelectedFumigatorIdChange={vi.fn()}
+				companyBranchId=""
 			/>
 		);
 
@@ -148,6 +154,7 @@ describe('FumigatorsDayTimeline', () => {
 				selectedDate={SELECTED_DATE}
 				selectedFumigatorId="fumigator-busy"
 				onSelectedFumigatorIdChange={handleSelectedFumigatorIdChange}
+				companyBranchId=""
 			/>
 		);
 
@@ -160,10 +167,28 @@ describe('FumigatorsDayTimeline', () => {
 				selectedDate={dayjs('2026-12-02T00:00:00')}
 				selectedFumigatorId=""
 				onSelectedFumigatorIdChange={vi.fn()}
+				companyBranchId=""
 			/>
 		);
 
 		expect(screen.getByLabelText('Asignar a Noé Nocturno')).toBeDisabled();
 		expect(screen.getByText('01/12 23:30')).toBeInTheDocument();
+	});
+
+	it('shows only the fumigators of the company branch picked by an administrator', () => {
+		const handleSelectedFumigatorIdChange = vi.fn();
+		render(
+			<FumigatorsDayTimeline
+				selectedDate={SELECTED_DATE}
+				selectedFumigatorId="fumigator-free"
+				onSelectedFumigatorIdChange={handleSelectedFumigatorIdChange}
+				companyBranchId="branch-main"
+			/>
+		);
+
+		expect(screen.getByText('Ana Ocupada')).toBeInTheDocument();
+		expect(screen.queryByText('Luis Libre')).not.toBeInTheDocument();
+		// Luis was selected but belongs to another branch, so the selection is cleared.
+		expect(handleSelectedFumigatorIdChange).toHaveBeenCalledWith('');
 	});
 });

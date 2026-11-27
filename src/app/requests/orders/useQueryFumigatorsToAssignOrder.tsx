@@ -9,6 +9,8 @@ export type IFumigatorsToAssignOrderPayload = void;
 export type IFumigatorsToAssignOrderResponse = {
   userId: string;
   name: string;
+  /** Sucursal de la empresa a la que pertenece el fumigador. */
+  companyBranchId: string;
   companyBranchName: string;
   disabled: boolean;
 }[];
