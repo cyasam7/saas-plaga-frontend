@@ -85,6 +85,23 @@ export const columnsOrdersHistory: GridColDef<IOrdersHistoryResponse['data'][num
 		renderCell: ({ row }) => <ChipOrder status={row.status} />
 	},
 	{
+		// Solo la ven los administradores: `OrdersHistory.tsx` la oculta para un coordinador (solo ve su sucursal).
+		headerName: 'Sucursal',
+		field: 'companyBranchName',
+		sortable: false,
+		flex: 1,
+		minWidth: 140,
+		disableColumnMenu: true,
+		renderCell: ({ value }) => (
+			<Typography
+				variant="body2"
+				sx={{ wordBreak: 'break-word' }}
+			>
+				{value}
+			</Typography>
+		)
+	},
+	{
 		headerName: 'Fumigador',
 		field: 'fumigatorName',
 		sortable: false,

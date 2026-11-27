@@ -9,6 +9,8 @@ export interface IOrdersCalendarPayload {
   /** Primer día de la semana, `YYYY-MM-DD`. */
   weekStart: string;
   fumigatorId?: string;
+  /** El API lo ignora para un coordinador (solo ve su sucursal). */
+  companyBranchId?: string;
   /** Solo aplican CREATED, ASSIGNED y PASSED; sin ninguno el API devuelve esos tres. */
   status?: EStatusOrder[];
 }
@@ -25,6 +27,8 @@ export interface IOrdersCalendarResponse {
     status: EStatusOrder;
     assignedId?: string;
     assignedName?: string;
+    /** Sucursal de la empresa que atiende la orden. */
+    companyBranchName: string;
   }[];
 }
 

@@ -19,10 +19,12 @@ interface WeekCalendarProps {
 	weekStart: Dayjs;
 	orders: IOrdersCalendarResponse['orders'];
 	onOrderClick: (orderId: string) => void;
+	/** Solo los administradores ven la sucursal de cada orden. */
+	showCompanyBranch: boolean;
 }
 
 /** Cuadrícula semanal (lunes a domingo) con un eje de horas; cada orden se coloca a su hora. */
-function WeekCalendar({ weekStart, orders, onOrderClick }: WeekCalendarProps) {
+function WeekCalendar({ weekStart, orders, onOrderClick, showCompanyBranch }: WeekCalendarProps) {
 	// Se refresca cada minuto para que la línea de la hora actual avance.
 	const [now, setNow] = useState(() => dayjs());
 	useEffect(() => {
@@ -173,7 +175,9 @@ function WeekCalendar({ weekStart, orders, onOrderClick }: WeekCalendarProps) {
 										component="button"
 										type="button"
 										elevation={0}
-										title={`${statusLabel[order.status]} · ${order.clientAddress}`}
+										title={[statusLabel[order.status], showCompanyBranch ? order.companyBranchName : null, order.clientAddress]
+											.filter(Boolean)
+											.join(' · ')}
 										onClick={() => onOrderClick(order.id)}
 										sx={{
 											display: 'block',
@@ -219,6 +223,7 @@ function WeekCalendar({ weekStart, orders, onOrderClick }: WeekCalendarProps) {
 											noWrap
 										>
 											{order.assignedName ?? 'Sin asignar'}
+											{showCompanyBranch && ` · ${order.companyBranchName}`}
 										</Typography>
 									</Paper>
 								);

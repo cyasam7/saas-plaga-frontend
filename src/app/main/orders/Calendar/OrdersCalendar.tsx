@@ -11,15 +11,29 @@ import { useQueryOrdersCalendar } from 'src/app/requests/orders/useQueryOrdersCa
 
 import { EStatusOrder } from 'src/app/requests/orders/types';
 
+import { useAuth } from 'src/app/core/auth/AuthRouteProvider';
+
+import CompanyBranchFilter from '../components/HeaderFilters/CompanyBranchFilter';
 import FumigatorFilter from '../components/HeaderFilters/FumigatorFilter';
 import OrderDetailDialog from '../components/OrderDetailDialog/OrderDetailDialog';
-import { OPERATIONAL_STATUSES, translateOrderStatus } from '../utils';
+import { OPERATIONAL_STATUSES, ROLES_FILTERING_BY_COMPANY_BRANCH, translateOrderStatus } from '../utils';
 import WeekCalendar from './components/WeekCalendar/WeekCalendar';
 import useOrdersCalendarFilters from './hooks/useOrdersCalendarFilters';
 
 function OrdersCalendar() {
-	const { weekStart, fumigatorId, statuses, query, setWeekStart, setFumigatorId, setStatuses } =
-		useOrdersCalendarFilters();
+	const {
+		weekStart,
+		fumigatorId,
+		statuses,
+		companyBranchId,
+		query,
+		setWeekStart,
+		setFumigatorId,
+		setStatuses,
+		setCompanyBranchId
+	} = useOrdersCalendarFilters();
+	// Un coordinador solo ve su sucursal: no hace falta mostrarla en cada orden.
+	const canSeeCompanyBranch = ROLES_FILTERING_BY_COMPANY_BRANCH.includes(useAuth().user.role as string);
 	const { data: calendar = { orders: [] }, isLoading } = useQueryOrdersCalendar(query);
 	// Cadena vacía = ningún detalle abierto.
 	const [selectedOrderId, setSelectedOrderId] = useState('');
@@ -114,6 +128,10 @@ function OrdersCalendar() {
 										value={fumigatorId}
 										onChange={setFumigatorId}
 									/>
+									<CompanyBranchFilter
+										value={companyBranchId}
+										onChange={setCompanyBranchId}
+									/>
 								</Stack>
 							</Stack>
 						}
@@ -123,6 +141,7 @@ function OrdersCalendar() {
 							weekStart={weekStart}
 							orders={calendar.orders}
 							onOrderClick={setSelectedOrderId}
+							showCompanyBranch={canSeeCompanyBranch}
 						/>
 					</PageContentCard>
 					<OrderDetailDialog

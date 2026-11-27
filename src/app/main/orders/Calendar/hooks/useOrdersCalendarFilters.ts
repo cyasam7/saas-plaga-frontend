@@ -7,7 +7,7 @@ import { EStatusOrder } from 'src/app/requests/orders/types';
 
 import { OPERATIONAL_STATUSES } from '../../utils';
 
-const CALENDAR_FILTER_KEYS = ['week', 'fumigatorId', 'status'] as const;
+const CALENDAR_FILTER_KEYS = ['week', 'fumigatorId', 'status', 'companyBranchId'] as const;
 const WEEK_PARAM_FORMAT = 'YYYY-MM-DD';
 const WEEK_PARAM_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -18,11 +18,14 @@ interface IUseOrdersCalendarFilters {
 	fumigatorId: string;
 	/** Vacío = todos los estatus del calendario (creada, asignada y pasada). */
 	statuses: EStatusOrder[];
+	/** Cadena vacía = todas las sucursales. */
+	companyBranchId: string;
 	query: IOrdersCalendarPayload;
 	/** Mueve la semana visible; la semana actual no se escribe en la URL. */
 	setWeekStart: (weekStart: Dayjs) => void;
 	setFumigatorId: (fumigatorId: string) => void;
 	setStatuses: (statuses: EStatusOrder[]) => void;
+	setCompanyBranchId: (companyBranchId: string) => void;
 }
 
 /** `?week=` ausente o inválido cae en la semana actual. */
@@ -52,6 +55,10 @@ export function useOrdersCalendarFilters(): IUseOrdersCalendarFilters {
 	);
 
 	const setFumigatorId = useCallback((fumigatorId: string) => setFilters({ fumigatorId }), [setFilters]);
+	const setCompanyBranchId = useCallback(
+		(companyBranchId: string) => setFilters({ companyBranchId }),
+		[setFilters]
+	);
 	const setStatuses = useCallback(
 		(nextStatuses: EStatusOrder[]) => setFilters({ status: nextStatuses.join(',') }),
 		[setFilters]
@@ -61,12 +68,23 @@ export function useOrdersCalendarFilters(): IUseOrdersCalendarFilters {
 		() => ({
 			weekStart: weekStart.format(WEEK_PARAM_FORMAT),
 			...(filters.fumigatorId ? { fumigatorId: filters.fumigatorId } : {}),
-			...(statuses.length ? { status: statuses } : {})
+			...(statuses.length ? { status: statuses } : {}),
+			...(filters.companyBranchId ? { companyBranchId: filters.companyBranchId } : {})
 		}),
-		[weekStart, filters.fumigatorId, statuses]
+		[weekStart, filters.fumigatorId, statuses, filters.companyBranchId]
 	);
 
-	return { weekStart, fumigatorId: filters.fumigatorId, statuses, query, setWeekStart, setFumigatorId, setStatuses };
+	return {
+		weekStart,
+		fumigatorId: filters.fumigatorId,
+		statuses,
+		companyBranchId: filters.companyBranchId,
+		query,
+		setWeekStart,
+		setFumigatorId,
+		setStatuses,
+		setCompanyBranchId
+	};
 }
 
 export default useOrdersCalendarFilters;

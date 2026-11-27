@@ -10,6 +10,7 @@ import EmptyState from 'app/shared/components/EmptyState/EmptyState';
 import { LIST_DATA_GRID_SX } from 'src/app/shared/constants/dataGrid';
 import { EStatusOrder } from 'src/app/requests/orders/types';
 import { IOrdersHistoryResponse } from 'src/app/requests/orders/useQueryOrdersHistory';
+import { useAuth } from 'src/app/core/auth/AuthRouteProvider';
 
 import { columnsOrdersHistory } from './columns';
 import GenerateReportDialog from '../components/GenerateReportDialog/GenerateReportDialog';
@@ -17,6 +18,7 @@ import OrderDetailDialog from '../components/OrderDetailDialog/OrderDetailDialog
 import HistoryFilters from './components/HistoryFilters/HistoryFilters';
 import useOrdersHistory from './hooks/useOrdersHistory';
 import useOrdersHistoryFilters from './hooks/useOrdersHistoryFilters';
+import { ROLES_FILTERING_BY_COMPANY_BRANCH } from '../utils';
 
 const CAN_GENERATE_REPORT_STATUSES = [EStatusOrder.DONE, EStatusOrder.FINISHED];
 
@@ -28,6 +30,8 @@ function OrdersHistory() {
 	const [openDetail, setOpenDetail] = useState<boolean>(false);
 
 	const isEmpty = !isLoading && rows.length === 0;
+	// Un coordinador solo ve su sucursal: la columna no le aporta nada.
+	const canSeeCompanyBranch = ROLES_FILTERING_BY_COMPANY_BRANCH.includes(useAuth().user.role as string);
 
 	const columns: GridColDef<IOrdersHistoryResponse['data'][number]>[] = [
 		...columnsOrdersHistory,
@@ -130,6 +134,7 @@ function OrdersHistory() {
 								loading={isLoading}
 								rows={rows}
 								columns={columns}
+								columnVisibilityModel={{ companyBranchName: canSeeCompanyBranch }}
 								density="comfortable"
 								getRowHeight={() => 'auto'}
 								sx={{

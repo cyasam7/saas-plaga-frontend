@@ -12,7 +12,8 @@ function buildOrder(id: string, localTime: string): IOrdersCalendarResponse['ord
 		folio: id,
 		clientName: 'Cliente',
 		clientAddress: 'Calle 1',
-		status: EStatusOrder.ASSIGNED
+		status: EStatusOrder.ASSIGNED,
+		companyBranchName: 'Sucursal Centro'
 	};
 }
 

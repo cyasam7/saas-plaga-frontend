@@ -33,6 +33,8 @@ export interface IOrdersHistoryResponse {
     clientName: string;
     clientType: EClientType | null;
     fumigatorName: string | null;
+    /** Sucursal de la empresa que atendió la orden. */
+    companyBranchName: string;
   }[];
   meta: {
     page: number;
