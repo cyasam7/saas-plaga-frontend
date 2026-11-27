@@ -36,6 +36,6 @@ export interface IFormCreatePest {
 	notes: string;
 	/** Sucursal de la empresa; solo se envía cuando la elige un admin. */
 	companyBranchId: string;
-	/** Fumigador al que se asigna la orden al crearla; cadena vacía = sin asignar. */
+	/** Fumigador al que se asigna la orden al crearla (obligatorio); cadena vacía = aún sin elegir. */
 	fumigatorId: string;
 }

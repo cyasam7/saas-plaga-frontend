@@ -37,6 +37,7 @@ export const createOrderSchema = yup.object().shape({
 		then: (s) => s.optional(),
 		otherwise: () => yupPhoneProperty(FIELD_PHONE_ERROR_MESSAGE)
 	}),
+	fumigatorId: yup.string().required('Elige al fumigador que hará la orden'),
 	date: yup
 		.mixed<Dayjs>()
 		.nonNullable(FIELD_REQUIRED)

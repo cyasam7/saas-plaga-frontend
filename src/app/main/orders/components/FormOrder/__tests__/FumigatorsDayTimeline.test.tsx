@@ -9,10 +9,10 @@ const SELECTED_DATE = dayjs('2026-12-02T10:00:00');
 vi.mock('src/app/requests/orders/useQueryFumigatorsToAssignOrder', () => ({
 	useQueryFumigatorsToAssignOrder: () => ({
 		data: [
-			{ userId: 'fumigator-busy', name: 'Ana Ocupada', disabled: false },
-			{ userId: 'fumigator-free', name: 'Luis Libre', disabled: false },
-			{ userId: 'fumigator-no-signature', name: 'Eva Sinfirma', disabled: true },
-			{ userId: 'fumigator-night', name: 'Noé Nocturno', disabled: false }
+			{ userId: 'fumigator-busy', name: 'Ana Ocupada', companyBranchName: 'Matriz', disabled: false },
+			{ userId: 'fumigator-free', name: 'Luis Libre', companyBranchName: 'Matriz', disabled: false },
+			{ userId: 'fumigator-no-signature', name: 'Eva Sinfirma', companyBranchName: 'Matriz', disabled: true },
+			{ userId: 'fumigator-night', name: 'Noé Nocturno', companyBranchName: 'Matriz', disabled: false }
 		],
 		isLoading: false
 	})
@@ -79,6 +79,7 @@ describe('FumigatorsDayTimeline', () => {
 		);
 
 		expect(screen.getByText('Ana Ocupada')).toBeInTheDocument();
+		expect(screen.getAllByText('Matriz').length).toBeGreaterThan(0);
 		expect(screen.getByText('Ocupado cerca de esa hora')).toBeInTheDocument();
 		expect(screen.getByText('10:30')).toBeInTheDocument();
 		// The other fumigator's order is on another day, so they are free.

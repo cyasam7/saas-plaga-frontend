@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { Box, Checkbox, LinearProgress, Stack, Tooltip, Typography } from '@mui/material';
+import { StorefrontOutlined } from '@mui/icons-material';
 import { alpha, Theme } from '@mui/material/styles';
 import dayjs, { Dayjs } from 'dayjs';
 import {
@@ -20,6 +21,8 @@ interface FumigatorsDayTimelineProps {
 
 interface FumigatorTimelineRowProps {
 	fumigatorName: string;
+	/** Sin ella (fila "Sin asignar") no se muestra. */
+	companyBranchName?: string;
 	fumigatorOrders: IFumigatorsDayScheduleResponse['orders'];
 	timelineStartHour: number;
 	timelineEndHour: number;
@@ -39,7 +42,7 @@ const DEFAULT_TIMELINE_END_HOUR = 21;
 const ORDER_BLOCK_HOURS = 1;
 /** Ancho fijo por hora: la línea de tiempo se desplaza en horizontal en vez de comprimir las órdenes. */
 const HOUR_WIDTH_PX = 180;
-const ROW_HEIGHT_PX = 76;
+const ROW_HEIGHT_PX = 88;
 const NAME_COLUMN_WIDTH = 250;
 const CHECKBOX_COLUMN_WIDTH = 40;
 const HOUR_HEADER_HEIGHT_PX = 28;
@@ -86,6 +89,7 @@ function getStickyNameColumnSx(isSelected: boolean) {
 function FumigatorTimelineRow(props: FumigatorTimelineRowProps) {
 	const {
 		fumigatorName,
+		companyBranchName,
 		fumigatorOrders,
 		timelineStartHour,
 		timelineEndHour,
@@ -165,6 +169,23 @@ function FumigatorTimelineRow(props: FumigatorTimelineRowProps) {
 					>
 						{fumigatorName}
 					</Typography>
+					{companyBranchName ? (
+						<Stack
+							direction="row"
+							alignItems="center"
+							spacing={0.25}
+							sx={{ color: 'text.secondary', minWidth: 0 }}
+						>
+							<StorefrontOutlined sx={{ fontSize: 13, flexShrink: 0 }} />
+							<Typography
+								variant="caption"
+								noWrap
+								title={companyBranchName}
+							>
+								{companyBranchName}
+							</Typography>
+						</Stack>
+					) : null}
 					<Stack
 						direction="row"
 						alignItems="center"
@@ -449,6 +470,7 @@ function FumigatorsDayTimeline(props: FumigatorsDayTimelineProps) {
 						<FumigatorTimelineRow
 							key={fumigator.userId}
 							fumigatorName={fumigator.name}
+							companyBranchName={fumigator.companyBranchName}
 							fumigatorOrders={selectedDayOrders.filter((order) => order.assignedId === fumigator.userId)}
 							timelineStartHour={timelineStartHour}
 							timelineEndHour={timelineEndHour}
@@ -501,7 +523,7 @@ function FumigatorsDayTimeline(props: FumigatorsDayTimelineProps) {
 				component="p"
 				sx={{ mt: 1 }}
 			>
-				Marca al fumigador que hará la orden (opcional). La línea marca la hora elegida; cada orden se muestra como un
+				Marca al fumigador que hará la orden. La línea marca la hora elegida; cada orden se muestra como un
 				bloque de una hora.
 			</Typography>
 		</Box>

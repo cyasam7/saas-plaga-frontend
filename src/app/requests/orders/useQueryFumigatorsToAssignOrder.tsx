@@ -9,6 +9,7 @@ export type IFumigatorsToAssignOrderPayload = void;
 export type IFumigatorsToAssignOrderResponse = {
   userId: string;
   name: string;
+  companyBranchName: string;
   disabled: boolean;
 }[];
 

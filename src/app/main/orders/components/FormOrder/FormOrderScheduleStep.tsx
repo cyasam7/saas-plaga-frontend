@@ -128,18 +128,28 @@ function FormOrderScheduleStep(props: FormOrderScheduleStepProps) {
 			<FormSection
 				icon={<EventAvailable fontSize="small" />}
 				title="Disponibilidad de fumigadores"
-				description="Órdenes de cada fumigador el día elegido; marca a quién se le asigna."
+				description="Órdenes de cada fumigador el día elegido; marca a quién se le asigna (obligatorio)."
 			>
 				<Controller
 					control={formHandler.control}
 					name="fumigatorId"
-					render={({ field }) => (
-						<FumigatorsDayTimeline
-							selectedDate={selectedDate}
-							selectedFumigatorId={field.value}
-							onSelectedFumigatorIdChange={field.onChange}
-							disabled={disabled}
-						/>
+					render={({ field, fieldState }) => (
+						<>
+							<FumigatorsDayTimeline
+								selectedDate={selectedDate}
+								selectedFumigatorId={field.value}
+								onSelectedFumigatorIdChange={field.onChange}
+								disabled={disabled}
+							/>
+							{fieldState.error?.message ? (
+								<FormHelperText
+									error
+									sx={{ pl: 1.7 }}
+								>
+									{fieldState.error.message}
+								</FormHelperText>
+							) : null}
+						</>
 					)}
 				/>
 			</FormSection>

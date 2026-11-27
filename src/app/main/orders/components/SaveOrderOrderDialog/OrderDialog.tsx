@@ -66,21 +66,19 @@ function OrderDialog(props: OrderDialogProps) {
 				orderIdSaved = await createIndividualOrder(createOrderPayload);
 			}
 
-			// La creación no recibe fumigador: se asigna aparte, con el mismo endpoint que el diálogo de asignar.
-			const hasSelectedFumigator = Boolean(formValues.fumigatorId);
+			// La creación no recibe fumigador (el formulario lo exige): se asigna aparte, con el mismo endpoint que el
+			// diálogo de asignar.
 			let isAssignFailed = false;
-			if (hasSelectedFumigator) {
-				try {
-					await assignOrder({ orderId: orderIdSaved.id, userId: formValues.fumigatorId });
-				} catch (assignError) {
-					isAssignFailed = true;
-				}
+			try {
+				await assignOrder({ orderId: orderIdSaved.id, userId: formValues.fumigatorId });
+			} catch (assignError) {
+				isAssignFailed = true;
 			}
 
 			handleCancel();
 			displayToast({
 				message: isAssignFailed
-					? 'La orden se creó, pero no se pudo asignar al fumigador. Asígnala desde la lista.'
+					? 'La orden se creó, pero no se pudo asignar al fumigador. Elige de nuevo a quién asignarla.'
 					: 'Se ha guardado correctamente',
 				autoHideDuration: 4000,
 				variant: isAssignFailed ? 'warning' : 'success',
@@ -89,8 +87,8 @@ function OrderDialog(props: OrderDialogProps) {
 					vertical: 'top'
 				}
 			});
-			// Si ya se eligió fumigador, no hace falta abrir el diálogo de asignar.
-			await onSubmit?.(orderIdSaved.id, Boolean(shouldOpenDialogAssign) && !hasSelectedFumigator);
+			// Solo si la asignación falló se abre el diálogo de asignar, para reintentarla con la orden ya creada.
+			await onSubmit?.(orderIdSaved.id, Boolean(shouldOpenDialogAssign) && isAssignFailed);
 		} catch (error) {
 			displayToast({
 				anchorOrigin: {
