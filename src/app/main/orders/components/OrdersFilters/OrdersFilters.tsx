@@ -6,7 +6,7 @@ import { IClientsResponse } from 'src/app/requests/clients/useQueryClients';
 import CompanyBranchFilter from '../HeaderFilters/CompanyBranchFilter';
 import FumigatorFilter from '../HeaderFilters/FumigatorFilter';
 import { OrdersFilters as IOrdersFilters } from '../../hooks/useOrdersFilters';
-import { DATAGRID_STATUSES, statusLabel } from '../../utils';
+import { OPERATIONAL_STATUSES, statusLabel } from '../../utils';
 
 interface OrdersFiltersProps {
 	filters: IOrdersFilters;
@@ -44,7 +44,7 @@ function OrdersFilters({ filters, onFilterChange, onClearFilters, clients, isSta
 				sx={{ width: isStacked ? '100%' : 160 }}
 			>
 				<MenuItem value="">Todos</MenuItem>
-				{DATAGRID_STATUSES.map((status) => (
+				{OPERATIONAL_STATUSES.map((status) => (
 					<MenuItem key={status} value={status}>
 						{statusLabel[status]}
 					</MenuItem>

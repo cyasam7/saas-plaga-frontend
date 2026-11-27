@@ -1,4 +1,4 @@
-import { Button, IconButton, Stack, Typography } from '@mui/material';
+import { Autocomplete, Button, IconButton, Stack, TextField, Typography } from '@mui/material';
 import { ArrowBack, ChevronLeft, ChevronRight } from '@mui/icons-material';
 import { Link } from 'react-router-dom';
 import dayjs from 'dayjs';
@@ -8,12 +8,16 @@ import SimpleHeader from 'app/shared/components/SimpleHeader';
 import PageContentCard from 'app/shared/components/PageContentCard/PageContentCard';
 import { useQueryOrdersCalendar } from 'src/app/requests/orders/useQueryOrdersCalendar';
 
+import { EStatusOrder } from 'src/app/requests/orders/types';
+
 import FumigatorFilter from '../components/HeaderFilters/FumigatorFilter';
+import { OPERATIONAL_STATUSES, translateOrderStatus } from '../utils';
 import WeekCalendar from './components/WeekCalendar/WeekCalendar';
 import useOrdersCalendarFilters from './hooks/useOrdersCalendarFilters';
 
 function OrdersCalendar() {
-	const { weekStart, fumigatorId, query, setWeekStart, setFumigatorId } = useOrdersCalendarFilters();
+	const { weekStart, fumigatorId, statuses, query, setWeekStart, setFumigatorId, setStatuses } =
+		useOrdersCalendarFilters();
 	const { data: calendar = { orders: [] }, isLoading } = useQueryOrdersCalendar(query);
 
 	const weekEnd = weekStart.add(6, 'day');
@@ -82,10 +86,31 @@ function OrdersCalendar() {
 										Esta semana
 									</Button>
 								</Stack>
-								<FumigatorFilter
-									value={fumigatorId}
-									onChange={setFumigatorId}
-								/>
+								<Stack
+									direction={{ xs: 'column', sm: 'row' }}
+									spacing={2}
+								>
+									<Autocomplete
+										multiple
+										size="small"
+										options={OPERATIONAL_STATUSES}
+										value={statuses}
+										getOptionLabel={translateOrderStatus}
+										onChange={(_, selectedStatuses) => setStatuses(selectedStatuses as EStatusOrder[])}
+										renderInput={(params) => (
+											<TextField
+												{...params}
+												label="Estatus"
+												placeholder={statuses.length ? undefined : 'Todos'}
+											/>
+										)}
+										sx={{ minWidth: 240 }}
+									/>
+									<FumigatorFilter
+										value={fumigatorId}
+										onChange={setFumigatorId}
+									/>
+								</Stack>
 							</Stack>
 						}
 						sx={{ flex: 1, minHeight: 0 }}

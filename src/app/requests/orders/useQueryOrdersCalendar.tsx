@@ -9,6 +9,8 @@ export interface IOrdersCalendarPayload {
   /** Primer día de la semana, `YYYY-MM-DD`. */
   weekStart: string;
   fumigatorId?: string;
+  /** Solo aplican CREATED, ASSIGNED y PASSED; sin ninguno el API devuelve esos tres. */
+  status?: EStatusOrder[];
 }
 
 /** Espejo de `GetOrdersCalendarResponse` (api/.../orders/application/GetOrdersCalendar.ts). */
@@ -26,11 +28,20 @@ export interface IOrdersCalendarResponse {
   }[];
 }
 
-/** `GET /order/calendar`: órdenes no canceladas de una semana, ordenadas por fecha. */
+/** `GET /order/calendar`: órdenes creadas, asignadas o pasadas de una semana, ordenadas por fecha. */
 export const useQueryOrdersCalendar = (payload: IOrdersCalendarPayload, enabled?: boolean) => {
   return useQuery<IOrdersCalendarResponse>({
     queryKey: orderKeys.calendar(payload),
-    queryFn: () => AxiosFetcher<IOrdersCalendarResponse>({ url: '/order/calendar', method: 'GET', params: payload }),
+    queryFn: () => {
+      const { status, ...query } = payload;
+
+      return AxiosFetcher<IOrdersCalendarResponse>({
+        url: '/order/calendar',
+        method: 'GET',
+        // El API recibe los estatus como lista separada por coma.
+        params: { ...query, ...(status?.length ? { status: status.join(',') } : {}) }
+      });
+    },
     // Al cambiar de semana o fumigador se sigue mostrando la anterior hasta que llega la nueva.
     keepPreviousData: true,
     enabled
