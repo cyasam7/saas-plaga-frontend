@@ -32,6 +32,8 @@ export interface IGetOrderDetailResponse {
   clientPhone: string;
   clientType: EClientType;
   assigned: { id: string; name: string } | null;
+  /** Sucursal de la empresa donde se creó la orden. */
+  companyBranchName: string;
   servicesType: IOrderDetailCatalog[];
   applicationsType: IOrderDetailCatalog[];
   pests: IOrderDetailCatalog[];

@@ -107,6 +107,10 @@ function OrderDetailDialog(props: IOrderDetailDialogProps) {
 								label="Costo"
 								value={`$ ${formatCurrency(order.price)}`}
 							/>
+							<Field
+								label="Sucursal"
+								value={order.companyBranchName}
+							/>
 						</Box>
 
 						<Divider />

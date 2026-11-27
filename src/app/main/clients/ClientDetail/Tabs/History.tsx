@@ -44,7 +44,7 @@ function LoadingRows() {
     <>
       {[1, 2, 3].map((i) => (
         <TableRow key={i}>
-          {[1, 2, 3, 4, 5, 6].map((j) => (
+          {[1, 2, 3, 4, 5, 6, 7].map((j) => (
             <TableCell key={j}>
               <Skeleton variant="text" />
             </TableCell>
@@ -76,6 +76,7 @@ export const HistoryTab = ({ clientId }: HistoryTabProps) => {
               <TableCell>Folio</TableCell>
               <TableCell>Fecha</TableCell>
               <TableCell>Tipo</TableCell>
+              <TableCell>Sucursal</TableCell>
               <TableCell>Fumigador</TableCell>
               <TableCell>Estatus</TableCell>
               <TableCell align="right">Acciones</TableCell>
@@ -102,6 +103,9 @@ export const HistoryTab = ({ clientId }: HistoryTabProps) => {
                         Servicio
                       </Typography>
                     )}
+                  </TableCell>
+                  <TableCell>
+                    <Typography variant="body2">{order.companyBranchName}</Typography>
                   </TableCell>
                   <TableCell>
                     <Typography

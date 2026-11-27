@@ -27,6 +27,8 @@ export type IClientOrdersHistoryResponse = {
   clientAddress: string;
   clientPhone: string;
   assigned: { id: string; name: string } | null;
+  /** Sucursal de la empresa donde se creó la orden. */
+  companyBranchName: string;
   servicesType: IClientOrderHistoryCatalog[];
   applicationsType: IClientOrderHistoryCatalog[];
   pests: IClientOrderHistoryCatalog[];

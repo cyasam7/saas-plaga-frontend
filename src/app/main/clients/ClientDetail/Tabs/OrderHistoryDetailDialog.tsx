@@ -107,6 +107,7 @@ export function OrderHistoryDetailDialog({ open, order, onClose, onOpenOrder }: 
               <Field label="Fumigador" value={order.assigned?.name || "Sin asignar"} />
               <Field label="Fecha" value={dayjs(order.date).format(DATE_TIME_FORMAT)} />
               <Field label="Costo" value={`$ ${formatCurrency(order.price)}`} />
+              <Field label="Sucursal" value={order.companyBranchName} />
             </Box>
 
             <Divider />
