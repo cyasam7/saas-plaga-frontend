@@ -1,5 +1,6 @@
 import { Autocomplete, Button, IconButton, Stack, TextField, Typography } from '@mui/material';
 import { ArrowBack, ChevronLeft, ChevronRight } from '@mui/icons-material';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import dayjs from 'dayjs';
 
@@ -11,6 +12,7 @@ import { useQueryOrdersCalendar } from 'src/app/requests/orders/useQueryOrdersCa
 import { EStatusOrder } from 'src/app/requests/orders/types';
 
 import FumigatorFilter from '../components/HeaderFilters/FumigatorFilter';
+import OrderDetailDialog from '../components/OrderDetailDialog/OrderDetailDialog';
 import { OPERATIONAL_STATUSES, translateOrderStatus } from '../utils';
 import WeekCalendar from './components/WeekCalendar/WeekCalendar';
 import useOrdersCalendarFilters from './hooks/useOrdersCalendarFilters';
@@ -19,6 +21,8 @@ function OrdersCalendar() {
 	const { weekStart, fumigatorId, statuses, query, setWeekStart, setFumigatorId, setStatuses } =
 		useOrdersCalendarFilters();
 	const { data: calendar = { orders: [] }, isLoading } = useQueryOrdersCalendar(query);
+	// Cadena vacía = ningún detalle abierto.
+	const [selectedOrderId, setSelectedOrderId] = useState('');
 
 	const weekEnd = weekStart.add(6, 'day');
 	const weekLabel = `${weekStart.format('D MMM')} – ${weekEnd.format('D MMM YYYY')}`;
@@ -118,8 +122,14 @@ function OrdersCalendar() {
 						<WeekCalendar
 							weekStart={weekStart}
 							orders={calendar.orders}
+							onOrderClick={setSelectedOrderId}
 						/>
 					</PageContentCard>
+					<OrderDetailDialog
+						id={selectedOrderId}
+						open={Boolean(selectedOrderId)}
+						onClose={() => setSelectedOrderId('')}
+					/>
 				</div>
 			}
 		/>

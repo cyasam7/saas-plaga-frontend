@@ -13,7 +13,7 @@ import { IOrdersHistoryResponse } from 'src/app/requests/orders/useQueryOrdersHi
 
 import { columnsOrdersHistory } from './columns';
 import GenerateReportDialog from '../components/GenerateReportDialog/GenerateReportDialog';
-import OrderDetailDialog from './components/OrderDetailDialog/OrderDetailDialog';
+import OrderDetailDialog from '../components/OrderDetailDialog/OrderDetailDialog';
 import HistoryFilters from './components/HistoryFilters/HistoryFilters';
 import useOrdersHistory from './hooks/useOrdersHistory';
 import useOrdersHistoryFilters from './hooks/useOrdersHistoryFilters';
