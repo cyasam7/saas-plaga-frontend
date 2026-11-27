@@ -74,6 +74,20 @@ export const columnsOrders: GridColDef<IOrdersDatagridResponse['orders'][number]
 		)
 	},
 	{
+		// Solo la ven los administradores: `Orders.tsx` la oculta para un coordinador (solo ve su sucursal).
+		headerName: 'Sucursal',
+		field: 'companyBranchName',
+		sortable: false,
+		flex: 1,
+		minWidth: 140,
+		disableColumnMenu: true,
+		renderCell: ({ value }) => (
+			<Typography variant="body2" sx={{ wordBreak: 'break-word' }}>
+				{value}
+			</Typography>
+		)
+	},
+	{
 		headerName: 'Teléfono',
 		field: 'phone',
 		sortable: false,

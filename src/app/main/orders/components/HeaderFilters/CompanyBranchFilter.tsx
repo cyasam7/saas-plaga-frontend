@@ -2,6 +2,8 @@ import { MenuItem, TextField } from '@mui/material';
 import { useAuth } from 'src/app/core/auth/AuthRouteProvider';
 import { useQueryCompanyBranches } from 'src/app/requests/company-branches/useQueryCompanyBranches';
 
+import { ROLES_FILTERING_BY_COMPANY_BRANCH } from '../../utils';
+
 interface CompanyBranchFilterProps {
 	/** Cadena vacía = todas las sucursales. */
 	value: string;
@@ -10,8 +12,6 @@ interface CompanyBranchFilterProps {
 }
 
 const ALL_COMPANY_BRANCHES = '';
-/** Roles del template (`toTemplateRole`): 'admin' = Super Admin, 'staff' = Administrador. */
-const ROLES_FILTERING_BY_COMPANY_BRANCH = ['admin', 'staff'];
 
 /** Solo los administradores filtran por sucursal; un coordinador ya ve únicamente la suya (lo aplica el API). */
 export function CompanyBranchFilter({ value, onChange, fullWidth }: CompanyBranchFilterProps) {

@@ -23,12 +23,16 @@ import AssignOrderDialog from './components/AssignOrderDialog/AssignOrderDialog'
 import RescheduleOrderDialog from './components/RescheduleOrderDialog/RescheduleOrderDialog';
 import useOrdersFilters from './hooks/useOrdersFilters';
 import { MobileCard } from './components/MobileCard/MobileCard';
+import { ROLES_FILTERING_BY_COMPANY_BRANCH } from './utils';
+import { useAuth } from 'src/app/core/auth/AuthRouteProvider';
 import './styles/actionButtons.css';
 
 function Order() {
 	const { openDialog } = useGlobalDialog();
 	const theme = useTheme();
 	const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
+	// Un coordinador solo ve su sucursal: la columna no le aporta nada.
+	const canSeeCompanyBranch = ROLES_FILTERING_BY_COMPANY_BRANCH.includes(useAuth().user.role as string);
 	const [open, setOpen] = useState<boolean>(false);
 	const [openAssign, setOpenAssign] = useState<boolean>(false);
 	const [openReschedule, setOpenReschedule] = useState<boolean>(false);
@@ -295,6 +299,7 @@ function Order() {
 								loading={isLoading}
 								rows={orders}
 								columns={columns}
+								columnVisibilityModel={{ companyBranchName: canSeeCompanyBranch }}
 								rowSelection={false}
 								density="comfortable"
 								getRowHeight={() => 'auto'}

@@ -36,6 +36,8 @@ export interface IOrdersDatagridResponse {
     hasNextOrder: boolean;
     assignedId?: string;
     assignedName?: string;
+    /** Sucursal de la empresa que atiende la orden. */
+    companyBranchName: string;
     timezone: string;
   }[];
 }

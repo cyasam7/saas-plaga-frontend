@@ -35,6 +35,9 @@ export const statusToneColors: Record<StatusTone, { background: string; text: st
 	muted: { background: '#ffffff', text: '#7c8880', dot: '#c6ccc6', border: '#c6ccc6' }
 };
 
+/** Roles del template (`toTemplateRole`) que ven y filtran por sucursal: 'admin' = Super Admin, 'staff' = Administrador. */
+export const ROLES_FILTERING_BY_COMPANY_BRANCH = ['admin', 'staff'];
+
 /** Estatus que devuelven GET /order/datagrid y GET /order/calendar (OPERATIONAL_STATUSES del API). */
 export const OPERATIONAL_STATUSES = [EStatusOrder.CREATED, EStatusOrder.ASSIGNED, EStatusOrder.PASSED];
 
