@@ -16,7 +16,22 @@ import { DATE_FORMAT, DATE_TIME_FORMAT } from 'src/app/shared/constants/dateForm
 import { formatCurrency } from 'src/app/shared/constants/formatCurrency';
 import ChipOrder from '../ChipOrder/ChipOrder';
 import { IGetOrderDetailResponse, useQueryGetOrderDetail } from 'src/app/requests/orders/useQueryGetOrderDetail';
+import { EPaymentMethod } from 'src/app/requests/orders/types';
 import { IOrderDetailDialogProps } from './IOrderDetailDialog';
+
+const PAYMENT_METHOD_LABEL: Record<EPaymentMethod, string> = {
+	[EPaymentMethod.CASH]: 'Efectivo',
+	[EPaymentMethod.TRANSFER]: 'Transferencia',
+	[EPaymentMethod.CARD]: 'Tarjeta',
+	[EPaymentMethod.NOT_COLLECTED]: 'No se cobró'
+};
+
+/** "Efectivo · $ 1,200", "No se cobró", o `undefined` (el campo no se pinta) si no hay cobro registrado. */
+function formatOrderPayment(payment: IGetOrderDetailResponse['payment']): string | undefined {
+	if (!payment) return undefined;
+	if (payment.method === EPaymentMethod.NOT_COLLECTED) return PAYMENT_METHOD_LABEL[payment.method];
+	return `${PAYMENT_METHOD_LABEL[payment.method]} · $ ${formatCurrency(payment.amountCollected)}`;
+}
 
 function Field({ label, value }: { label: string; value?: React.ReactNode }) {
 	if (value === undefined || value === null || value === '') return null;
@@ -106,6 +121,10 @@ function OrderDetailDialog(props: IOrderDetailDialogProps) {
 							<Field
 								label="Costo"
 								value={`$ ${formatCurrency(order.price)}`}
+							/>
+							<Field
+								label="Cobro"
+								value={formatOrderPayment(order.payment)}
 							/>
 							<Field
 								label="Sucursal"

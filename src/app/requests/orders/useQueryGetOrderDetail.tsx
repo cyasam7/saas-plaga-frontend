@@ -2,7 +2,7 @@ import { useQuery } from 'react-query';
 
 import { AxiosFetcher } from 'src/app/shared/fetcher';
 import { EClientType } from 'src/app/requests/clients/types';
-import { EStatusOrder } from 'src/app/requests/orders/types';
+import { EPaymentMethod, EStatusOrder } from 'src/app/requests/orders/types';
 import { orderKeys } from 'src/app/requests/orders/keys';
 
 export interface IGetOrderDetailPayload {
@@ -60,6 +60,8 @@ export interface IGetOrderDetailResponse {
     date: string;
     status: EStatusOrder;
   } | null;
+  /** Cobro que registró el técnico al finalizar; `null` si aún no se finaliza o es anterior a este registro. */
+  payment: { method: EPaymentMethod; amountCollected: number } | null;
 }
 
 export const useQueryGetOrderDetail = (payload: IGetOrderDetailPayload, enabled?: boolean) => {

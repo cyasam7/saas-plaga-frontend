@@ -9,6 +9,14 @@ export enum EStatusOrder {
   CANCELLED = 'CANCELLED'
 }
 
+/** Cómo se cobró una orden (`EPaymentMethod` en `api/.../orders/domain/OrderEntity.ts`). */
+export enum EPaymentMethod {
+  CASH = 'CASH',
+  TRANSFER = 'TRANSFER',
+  CARD = 'CARD',
+  NOT_COLLECTED = 'NOT_COLLECTED'
+}
+
 /** Filtro de día de GET /order/datagrid (`EOrdersDayFilter` en `api/.../orders/domain/OrderEntity.ts`). */
 export enum EOrdersDayFilter {
   ALL = 'all',
