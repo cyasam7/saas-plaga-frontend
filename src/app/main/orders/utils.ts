@@ -1,4 +1,4 @@
-import { EStatusOrder } from 'src/app/requests/orders/types';
+import { EPaymentMethod, EStatusOrder } from 'src/app/requests/orders/types';
 
 // Mismas etiquetas que api/src/shared/utils/translateOrderStatus.ts (sin paquete compartido entre apps).
 export const statusLabel: Record<EStatusOrder, string> = {
@@ -61,3 +61,11 @@ export function downloadPdfFile(pdfBlob: Blob, fileName: string): void {
 	downloadLink.remove();
 	window.URL.revokeObjectURL(pdfUrl);
 }
+
+/** Etiqueta de cada método de cobro (detalle de la orden y cortes de caja). */
+export const PAYMENT_METHOD_LABEL: Record<EPaymentMethod, string> = {
+	[EPaymentMethod.CASH]: 'Efectivo',
+	[EPaymentMethod.TRANSFER]: 'Transferencia',
+	[EPaymentMethod.CARD]: 'Tarjeta',
+	[EPaymentMethod.NOT_COLLECTED]: 'No se cobró'
+};

@@ -1,0 +1,77 @@
+import React from 'react';
+import { Tab, Tabs } from '@mui/material';
+
+import PageLayout from 'app/core/page/PageLayout';
+import SimpleHeader from 'app/shared/components/SimpleHeader';
+import PageContentCard from 'app/shared/components/PageContentCard/PageContentCard';
+import useTabParam from 'src/app/shared/hooks/useTabParam';
+
+import CashClosingsFilters from './components/CashClosingsFilters';
+import CashClosingsTab from './components/CashClosingsTab';
+import PendingCashTab from './components/PendingCashTab';
+import CompanyBranchFilter from '../orders/components/HeaderFilters/CompanyBranchFilter';
+import useCashClosingsFilters from './hooks/useCashClosingsFilters';
+
+const CASH_CLOSING_TABS = ['closings', 'pending'] as const;
+
+/** Cortes de caja: los que enviaron los técnicos (para confirmarlos) y quién aún debe uno. */
+function CashClosings() {
+	const [activeTab, setActiveTab] = useTabParam(CASH_CLOSING_TABS);
+	const { filters, hasActiveFilters, setFilter, clearFilters } = useCashClosingsFilters();
+
+	function handleTabChange(_event: React.SyntheticEvent, tabIndex: number): void {
+		setActiveTab(CASH_CLOSING_TABS[tabIndex]);
+	}
+
+	return (
+		<PageLayout
+			scroll="content"
+			header={
+				<SimpleHeader
+					title="Cortes de caja"
+					subtitle="Revisa el efectivo que entregan los técnicos y confirma lo que recibiste"
+				/>
+			}
+			content={
+				<div className="p-16 sm:p-24 w-full flex flex-col flex-1 min-h-0 gap-16">
+					<Tabs
+						value={CASH_CLOSING_TABS.indexOf(activeTab)}
+						onChange={handleTabChange}
+						aria-label="Cortes de caja"
+					>
+						<Tab label="Cortes" />
+						<Tab label="Pendientes de corte" />
+					</Tabs>
+
+					{activeTab === 'closings' ? (
+						<PageContentCard
+							filters={
+								<CashClosingsFilters
+									filters={filters}
+									hasActiveFilters={hasActiveFilters}
+									onFilterChange={setFilter}
+									onClear={clearFilters}
+								/>
+							}
+						>
+							<CashClosingsTab filters={filters} />
+						</PageContentCard>
+					) : (
+						<PageContentCard
+							filters={
+								<CompanyBranchFilter
+									value={filters.companyBranchId}
+									onChange={(companyBranchId) => setFilter('companyBranchId', companyBranchId)}
+								/>
+							}
+						>
+							<PendingCashTab companyBranchId={filters.companyBranchId} />
+						</PageContentCard>
+					)}
+				</div>
+			}
+		/>
+	);
+}
+
+export default CashClosings;

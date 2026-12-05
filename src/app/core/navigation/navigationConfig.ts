@@ -6,6 +6,7 @@ import ContactsOutlinedIcon from '@mui/icons-material/ContactsOutlined';
 import AssignmentOutlinedIcon from '@mui/icons-material/AssignmentOutlined';
 import CalendarMonthOutlinedIcon from '@mui/icons-material/CalendarMonthOutlined';
 import HistoryOutlinedIcon from '@mui/icons-material/HistoryOutlined';
+import PointOfSaleOutlinedIcon from '@mui/icons-material/PointOfSaleOutlined';
 import StorefrontOutlinedIcon from '@mui/icons-material/StorefrontOutlined';
 import CategoryOutlinedIcon from '@mui/icons-material/CategoryOutlined';
 import DescriptionOutlinedIcon from '@mui/icons-material/DescriptionOutlined';
@@ -47,6 +48,14 @@ const navigationConfig: INavItem[] = [
 				auth: ['staff', 'coordinator'],
 				icon: HistoryOutlinedIcon,
 				url: '/orders/history'
+			},
+			{
+				id: 'cash-closing',
+				title: 'Cortes de caja',
+				type: 'item',
+				auth: ['staff', 'coordinator'],
+				icon: PointOfSaleOutlinedIcon,
+				url: '/cash-closing'
 			},
 			{
 				id: 'clients',

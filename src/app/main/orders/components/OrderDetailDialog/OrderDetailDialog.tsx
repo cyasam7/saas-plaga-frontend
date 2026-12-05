@@ -18,13 +18,7 @@ import ChipOrder from '../ChipOrder/ChipOrder';
 import { IGetOrderDetailResponse, useQueryGetOrderDetail } from 'src/app/requests/orders/useQueryGetOrderDetail';
 import { EPaymentMethod } from 'src/app/requests/orders/types';
 import { IOrderDetailDialogProps } from './IOrderDetailDialog';
-
-const PAYMENT_METHOD_LABEL: Record<EPaymentMethod, string> = {
-	[EPaymentMethod.CASH]: 'Efectivo',
-	[EPaymentMethod.TRANSFER]: 'Transferencia',
-	[EPaymentMethod.CARD]: 'Tarjeta',
-	[EPaymentMethod.NOT_COLLECTED]: 'No se cobró'
-};
+import { PAYMENT_METHOD_LABEL } from '../../utils';
 
 /** "Efectivo · $ 1,200", "No se cobró", o `undefined` (el campo no se pinta) si no hay cobro registrado. */
 function formatOrderPayment(payment: IGetOrderDetailResponse['payment']): string | undefined {
