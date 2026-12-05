@@ -108,7 +108,6 @@ export const cashClosingColumns: GridColDef<CashClosingRow>[] = [
 		...AMOUNT_COLUMN,
 		headerName: 'A entregar',
 		field: 'expectedCashAmount',
-		valueGetter: ({ row }) => row.collectedCashAmount - row.expensesAmount,
 		renderCell: ({ value }) => (
 			<Typography
 				variant="body2"
@@ -127,10 +126,8 @@ export const cashClosingColumns: GridColDef<CashClosingRow>[] = [
 	{
 		...AMOUNT_COLUMN,
 		headerName: 'Diferencia',
-		field: 'difference',
-		// Contra lo recibido si ya se confirmó; si no, contra lo que declaró el técnico.
-		valueGetter: ({ row }) =>
-			(row.receivedCashAmount ?? row.declaredCashAmount) - (row.collectedCashAmount - row.expensesAmount),
+		// Contra lo recibido si ya se confirmó; si no, contra lo que declaró el técnico (lo calcula el API).
+		field: 'differenceAmount',
 		renderCell: ({ value }) => {
 			const difference = value as number;
 			return (

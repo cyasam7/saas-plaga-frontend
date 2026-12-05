@@ -41,12 +41,9 @@ function CashClosingDetailDialog({ cashClosingId, openConfirmOnLoad = false, onC
 	const [openedOrderId, setOpenedOrderId] = useState('');
 
 	const isAwaitingConfirmation = cashClosing?.status === ECashClosingStatus.SUBMITTED;
-	// Lo que el técnico debía entregar: efectivo cobrado menos sus gastos de viaje.
-	const expectedCashAmount = cashClosing ? cashClosing.collectedCashAmount - cashClosing.expensesAmount : 0;
-	const declaredDifference = cashClosing ? cashClosing.declaredCashAmount - expectedCashAmount : 0;
-	const receivedDifference = cashClosing?.confirmation
-		? cashClosing.confirmation.receivedCashAmount - expectedCashAmount
-		: 0;
+	const expectedCashAmount = cashClosing?.expectedCashAmount ?? 0;
+	const declaredDifference = cashClosing?.declaredDifferenceAmount ?? 0;
+	const receivedDifference = cashClosing?.confirmation?.receivedDifferenceAmount ?? 0;
 
 	return (
 		<>
@@ -174,11 +171,16 @@ function CashClosingDetailDialog({ cashClosingId, openConfirmOnLoad = false, onC
 							)}
 
 							{cashClosing.travelExpenses.length > 0 && (
-								<TravelExpensesTable travelExpenses={cashClosing.travelExpenses} />
+								<TravelExpensesTable
+									travelExpenses={cashClosing.travelExpenses}
+									travelExpensesTotal={cashClosing.totals.travelExpenses}
+								/>
 							)}
 
 							<CashClosingOrdersTable
 								collectedOrders={cashClosing.collectedOrders}
+								collectedOrdersPrice={cashClosing.totals.collectedOrdersPrice}
+								collectedOrdersAmount={cashClosing.totals.collectedOrdersAmount}
 								cancelledOrders={cashClosing.cancelledOrders}
 								onOpenOrder={setOpenedOrderId}
 							/>

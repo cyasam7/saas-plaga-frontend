@@ -48,8 +48,7 @@ function ConfirmCashClosingDialog({ open, cashClosing, onClose, onConfirmed }: C
 		defaultValues: { receivedCashAmount: '', officeNotes: '' }
 	});
 
-	// Lo que el técnico debía entregar: efectivo cobrado menos sus gastos de viaje.
-	const expectedCashAmount = cashClosing.collectedCashAmount - cashClosing.expensesAmount;
+	const { expectedCashAmount } = cashClosing;
 
 	useEffect(() => {
 		// Se propone lo que el técnico dice que entrega: lo normal es que coincida y solo se confirma.
@@ -60,6 +59,7 @@ function ConfirmCashClosingDialog({ open, cashClosing, onClose, onConfirmed }: C
 
 	const receivedCashText = formHandler.watch('receivedCashAmount');
 	const hasReceivedCash = /^\d+$/.test(receivedCashText);
+	// Vista previa mientras se escribe; el API guarda y recalcula la diferencia al confirmar.
 	const differenceAgainstExpected = hasReceivedCash
 		? Number(receivedCashText) - expectedCashAmount
 		: 0;

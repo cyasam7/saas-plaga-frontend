@@ -18,13 +18,19 @@ export interface IGetCashClosingDetailResponse {
   fumigatorName: string;
   companyBranchName: string;
   collectedCashAmount: number;
-  /** Gastos de viaje: el efectivo a entregar es `collectedCashAmount - expensesAmount`. */
+  /** Gastos de viaje. */
   expensesAmount: number;
+  /** Lo que debía entregar: efectivo cobrado menos gastos. */
+  expectedCashAmount: number;
   declaredCashAmount: number;
+  /** Declarado menos esperado; negativo = faltante. */
+  declaredDifferenceAmount: number;
   notes: string | null;
   /** `null` mientras está por confirmar. */
   confirmation: {
     receivedCashAmount: number;
+    /** Recibido menos esperado; negativo = faltante. */
+    receivedDifferenceAmount: number;
     officeNotes: string | null;
     /** ISO. */
     confirmedAt: string;
@@ -35,6 +41,11 @@ export interface IGetCashClosingDetailResponse {
     transfer: number;
     card: number;
     notCollectedCount: number;
+    /** Suma del precio de las órdenes cobradas. */
+    collectedOrdersPrice: number;
+    /** Suma de lo cobrado en esas órdenes, por cualquier método. */
+    collectedOrdersAmount: number;
+    travelExpenses: number;
   };
   collectedOrders: {
     id: string;
@@ -47,6 +58,8 @@ export interface IGetCashClosingDetailResponse {
     price: number;
     paymentMethod: EPaymentMethod;
     amountCollected: number;
+    /** Cobrado menos precio (negativo = se cobró de menos); `0` si no se cobró. */
+    differenceAgainstPriceAmount: number;
   }[];
   cancelledOrders: {
     id: string;

@@ -2,7 +2,6 @@ import { Box, Link, Table, TableBody, TableCell, TableHead, TableRow, Typography
 import dayjs from 'dayjs';
 
 import { TIME_FORMAT } from 'src/app/shared/constants/dateFormat';
-import { EPaymentMethod } from 'src/app/requests/orders/types';
 import { IGetCashClosingDetailResponse } from 'src/app/requests/cash-closing/useQueryGetCashClosingDetail';
 
 import { PAYMENT_METHOD_LABEL } from '../../orders/utils';
@@ -10,6 +9,8 @@ import { formatCashAmount } from '../utils';
 
 export interface CashClosingOrdersTableProps {
 	collectedOrders: IGetCashClosingDetailResponse['collectedOrders'];
+	collectedOrdersPrice: number;
+	collectedOrdersAmount: number;
 	cancelledOrders: IGetCashClosingDetailResponse['cancelledOrders'];
 	onOpenOrder: (orderId: string) => void;
 }
@@ -20,9 +21,13 @@ const NUMBER_CELL_SX = { textAlign: 'right', fontVariantNumeric: 'tabular-nums',
  * Cada orden del corte en una fila: lo que costaba, cómo se cobró y cuánto. Los totales son la suma de
  * estas filas, así la oficina puede revisarlos línea por línea.
  */
-function CashClosingOrdersTable({ collectedOrders, cancelledOrders, onOpenOrder }: CashClosingOrdersTableProps) {
-	const totalPrice = collectedOrders.reduce((total, order) => total + order.price, 0);
-	const totalCollected = collectedOrders.reduce((total, order) => total + order.amountCollected, 0);
+function CashClosingOrdersTable({
+	collectedOrders,
+	collectedOrdersPrice,
+	collectedOrdersAmount,
+	cancelledOrders,
+	onOpenOrder
+}: CashClosingOrdersTableProps) {
 
 	return (
 		<Box sx={{ overflowX: 'auto', border: 1, borderColor: 'divider', borderRadius: 1 }}>
@@ -45,10 +50,7 @@ function CashClosingOrdersTable({ collectedOrders, cancelledOrders, onOpenOrder 
 				<TableBody>
 					{collectedOrders.map((collectedOrder) => {
 						// "No se cobró" ya explica que va en $0: no se marca como faltante.
-						const differenceAgainstPrice =
-							collectedOrder.paymentMethod === EPaymentMethod.NOT_COLLECTED
-								? 0
-								: collectedOrder.amountCollected - collectedOrder.price;
+						const differenceAgainstPrice = collectedOrder.differenceAgainstPriceAmount;
 
 						return (
 							<TableRow key={collectedOrder.id}>
@@ -96,9 +98,9 @@ function CashClosingOrdersTable({ collectedOrders, cancelledOrders, onOpenOrder 
 
 					<TableRow sx={{ '& td': { fontWeight: 700, borderBottomWidth: cancelledOrders.length ? 1 : 0 } }}>
 						<TableCell colSpan={4}>Total cobradas</TableCell>
-						<TableCell sx={NUMBER_CELL_SX}>{formatCashAmount(totalPrice)}</TableCell>
+						<TableCell sx={NUMBER_CELL_SX}>{formatCashAmount(collectedOrdersPrice)}</TableCell>
 						<TableCell />
-						<TableCell sx={NUMBER_CELL_SX}>{formatCashAmount(totalCollected)}</TableCell>
+						<TableCell sx={NUMBER_CELL_SX}>{formatCashAmount(collectedOrdersAmount)}</TableCell>
 						<TableCell />
 					</TableRow>
 

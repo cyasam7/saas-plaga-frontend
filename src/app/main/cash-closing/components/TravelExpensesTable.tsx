@@ -8,14 +8,13 @@ import { TRAVEL_EXPENSE_CATEGORY_LABEL, formatCashAmount } from '../utils';
 
 export interface TravelExpensesTableProps {
 	travelExpenses: IGetCashClosingDetailResponse['travelExpenses'];
+	travelExpensesTotal: number;
 }
 
 const NUMBER_CELL_SX = { textAlign: 'right', fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' } as const;
 
 /** Gastos de viaje del corte, cada uno con su ticket: se restan del efectivo a entregar. */
-function TravelExpensesTable({ travelExpenses }: TravelExpensesTableProps) {
-	const travelExpensesTotal = travelExpenses.reduce((total, travelExpense) => total + travelExpense.amount, 0);
-
+function TravelExpensesTable({ travelExpenses, travelExpensesTotal }: TravelExpensesTableProps) {
 	return (
 		<Box sx={{ overflowX: 'auto', border: 1, borderColor: 'divider', borderRadius: 1 }}>
 			<Table

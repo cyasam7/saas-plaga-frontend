@@ -30,12 +30,11 @@ export interface ICashClosingsDatagridResponse {
     collectedOrdersCount: number;
     cancelledOrdersCount: number;
     collectedCashAmount: number;
-    /** Gastos de viaje: el efectivo a entregar es `collectedCashAmount - expensesAmount`. */
     expensesAmount: number;
+    expectedCashAmount: number;
     declaredCashAmount: number;
-    /** `null` hasta que la oficina confirma. */
     receivedCashAmount: number | null;
-    /** Transferencia + tarjeta. */
+    differenceAmount: number;
     nonCashAmount: number;
   }[];
   meta: {
