@@ -17,10 +17,6 @@ export interface CashClosingOrdersTableProps {
 
 const NUMBER_CELL_SX = { textAlign: 'right', fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' } as const;
 
-/**
- * Cada orden del corte en una fila: lo que costaba, cómo se cobró y cuánto. Los totales son la suma de
- * estas filas, así la oficina puede revisarlos línea por línea.
- */
 function CashClosingOrdersTable({
 	collectedOrders,
 	collectedOrdersPrice,

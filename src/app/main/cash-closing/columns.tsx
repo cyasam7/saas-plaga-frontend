@@ -126,7 +126,6 @@ export const cashClosingColumns: GridColDef<CashClosingRow>[] = [
 	{
 		...AMOUNT_COLUMN,
 		headerName: 'Diferencia',
-		// Contra lo recibido si ya se confirmó; si no, contra lo que declaró el técnico (lo calcula el API).
 		field: 'differenceAmount',
 		renderCell: ({ value }) => {
 			const difference = value as number;

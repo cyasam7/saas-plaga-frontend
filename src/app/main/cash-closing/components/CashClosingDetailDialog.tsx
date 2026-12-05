@@ -28,12 +28,10 @@ import { formatCashAmount } from '../utils';
 export interface CashClosingDetailDialogProps {
 	/** Vacío = cerrado. */
 	cashClosingId: string;
-	/** Abre directo el diálogo de confirmación (botón "Confirmar" de la tabla). */
 	openConfirmOnLoad?: boolean;
 	onClose: () => void;
 }
 
-/** Detalle de un corte: el resumen, cada orden y, si está por confirmar, el botón para confirmarlo. */
 function CashClosingDetailDialog({ cashClosingId, openConfirmOnLoad = false, onClose }: CashClosingDetailDialogProps) {
 	const isOpen = Boolean(cashClosingId);
 	const { data: cashClosing, isLoading } = useQueryGetCashClosingDetail({ cashClosingId }, isOpen);

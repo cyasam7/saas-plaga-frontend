@@ -4,21 +4,18 @@ import { AxiosFetcher } from 'src/app/shared/fetcher';
 import { ECashClosingStatus } from 'src/app/requests/cash-closing/types';
 import { cashClosingKeys } from 'src/app/requests/cash-closing/keys';
 
-/** Espejo de `QueryCashClosingsDatagridDTO` sin la página (la maneja la paginación infinita). */
 export interface ICashClosingsDatagridPayload {
   take: number;
   /** ISO: enviados desde. */
   dateFrom?: string;
   /** ISO: enviados hasta (inclusivo). */
   dateTo?: string;
-  /** Usuario del fumigador. */
   fumigatorId?: string;
   /** El API lo ignora para un coordinador (solo ve su sucursal). */
   companyBranchId?: string;
   status?: ECashClosingStatus;
 }
 
-/** Espejo de `Paginated<ICashClosingDatagridRowResponse>` (api/.../cash-closing/application/GetCashClosingsDatagrid.ts). */
 export interface ICashClosingsDatagridResponse {
   data: {
     id: string;
@@ -47,7 +44,6 @@ export interface ICashClosingsDatagridResponse {
   };
 }
 
-/** `GET /office/cash-closing`: cortes de caja paginados (scroll infinito). */
 export const useQueryCashClosingsDatagrid = (payload: ICashClosingsDatagridPayload, enabled?: boolean) => {
   return useInfiniteQuery<ICashClosingsDatagridResponse>({
     queryKey: cashClosingKeys.datagrid(payload),

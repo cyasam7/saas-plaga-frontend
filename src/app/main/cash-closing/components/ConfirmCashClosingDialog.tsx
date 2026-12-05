@@ -26,7 +26,6 @@ export interface ConfirmCashClosingDialogProps {
 }
 
 interface IConfirmCashClosingForm {
-	/** Texto del input: vacío mientras no se escribe. */
 	receivedCashAmount: string;
 	officeNotes: string;
 }
