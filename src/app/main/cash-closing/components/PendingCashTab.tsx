@@ -74,9 +74,16 @@ function PendingCashTab({ companyBranchId }: PendingCashTabProps) {
 									: '—'}
 							</TableCell>
 							<TableCell sx={{ ...NUMBER_CELL_SX, fontWeight: 600 }}>
-								{fumigatorPendingCash.pendingCashAmount < 0
-									? `Le deben ${formatCashAmount(Math.abs(fumigatorPendingCash.pendingCashAmount))}`
-									: formatCashAmount(fumigatorPendingCash.pendingCashAmount)}
+								{formatCashAmount(Math.abs(fumigatorPendingCash.pendingCashAmount))}
+								{fumigatorPendingCash.pendingCashAmount < 0 && (
+									<Typography
+										variant="caption"
+										color="warning.dark"
+										display="block"
+									>
+										Le debemos
+									</Typography>
+								)}
 							</TableCell>
 							<TableCell>
 								{fumigatorPendingCash.lastFinishedAt

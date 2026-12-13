@@ -6,7 +6,7 @@ import { DATE_FORMAT, TIME_FORMAT } from 'src/app/shared/constants/dateFormat';
 import { ICashClosingsDatagridResponse } from 'src/app/requests/cash-closing/useQueryCashClosingsDatagrid';
 
 import CashClosingStatusChip from './components/CashClosingStatusChip';
-import { formatCashAmount } from './utils';
+import { formatCashAmount, formatCashDifference, getCashDifferenceColor } from './utils';
 
 type CashClosingRow = ICashClosingsDatagridResponse['data'][number];
 
@@ -19,7 +19,7 @@ const AMOUNT_COLUMN: Partial<GridColDef<CashClosingRow>> = {
 	headerAlign: 'right'
 };
 
-/** Columnas de la tabla de cortes; la de acciones se agrega en la pestaña. */
+/** Columnas de la tabla de cortes; la fila abre el detalle, donde se confirma. */
 export const cashClosingColumns: GridColDef<CashClosingRow>[] = [
 	{
 		headerName: 'Técnico',
@@ -87,25 +87,6 @@ export const cashClosingColumns: GridColDef<CashClosingRow>[] = [
 	},
 	{
 		...AMOUNT_COLUMN,
-		headerName: 'Cobrado',
-		field: 'collectedCashAmount',
-		renderCell: ({ value }) => <Typography variant="body2">{formatCashAmount(value as number)}</Typography>
-	},
-	{
-		...AMOUNT_COLUMN,
-		headerName: 'Gastos',
-		field: 'expensesAmount',
-		renderCell: ({ value }) => (
-			<Typography
-				variant="body2"
-				color={(value as number) > 0 ? 'error.main' : 'text.secondary'}
-			>
-				{(value as number) > 0 ? formatCashAmount(-(value as number)) : '—'}
-			</Typography>
-		)
-	},
-	{
-		...AMOUNT_COLUMN,
 		headerName: 'A entregar',
 		field: 'expectedCashAmount',
 		renderCell: ({ value }) => (
@@ -119,7 +100,7 @@ export const cashClosingColumns: GridColDef<CashClosingRow>[] = [
 	},
 	{
 		...AMOUNT_COLUMN,
-		headerName: 'Entregado',
+		headerName: 'Declarado',
 		field: 'declaredCashAmount',
 		renderCell: ({ value }) => <Typography variant="body2">{formatCashAmount(value as number)}</Typography>
 	},
@@ -127,29 +108,14 @@ export const cashClosingColumns: GridColDef<CashClosingRow>[] = [
 		...AMOUNT_COLUMN,
 		headerName: 'Diferencia',
 		field: 'differenceAmount',
-		renderCell: ({ value }) => {
-			const difference = value as number;
-			return (
-				<Typography
-					variant="body2"
-					fontWeight={difference === 0 ? 'normal' : 'bold'}
-					color={difference < 0 ? 'error.main' : difference > 0 ? 'warning.dark' : 'text.secondary'}
-				>
-					{difference === 0 ? 'Sin diferencia' : formatCashAmount(difference)}
-				</Typography>
-			);
-		}
-	},
-	{
-		...AMOUNT_COLUMN,
-		headerName: 'Transf. / tarjeta',
-		field: 'nonCashAmount',
+		minWidth: 140,
 		renderCell: ({ value }) => (
 			<Typography
 				variant="body2"
-				color="text.secondary"
+				fontWeight={value === 0 ? 'normal' : 'bold'}
+				color={getCashDifferenceColor(value as number)}
 			>
-				{formatCashAmount(value as number)}
+				{formatCashDifference(value as number)}
 			</Typography>
 		)
 	},

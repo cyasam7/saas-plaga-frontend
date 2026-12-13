@@ -34,6 +34,7 @@ export interface IGetCashClosingDetailResponse {
     cash: number;
     transfer: number;
     card: number;
+    nonCash: number;
     notCollectedCount: number;
     collectedOrdersPrice: number;
     collectedOrdersAmount: number;

@@ -18,3 +18,16 @@ export const TRAVEL_EXPENSE_CATEGORY_LABEL: Record<ETravelExpenseCategory, strin
 export function formatCashAmount(amount: number): string {
 	return amount < 0 ? `−$ ${formatCurrency(Math.abs(amount))}` : `$ ${formatCurrency(amount)}`;
 }
+
+/** Diferencia contra lo esperado en palabras: "Faltan $ 50.00", "Sobran $ 20.00" o "Sin diferencia". */
+export function formatCashDifference(differenceAmount: number): string {
+	if (differenceAmount === 0) return 'Sin diferencia';
+
+	return `${differenceAmount < 0 ? 'Faltan' : 'Sobran'} ${formatCashAmount(Math.abs(differenceAmount))}`;
+}
+
+export function getCashDifferenceColor(differenceAmount: number): string {
+	if (differenceAmount < 0) return 'error.main';
+
+	return differenceAmount > 0 ? 'warning.dark' : 'text.secondary';
+}

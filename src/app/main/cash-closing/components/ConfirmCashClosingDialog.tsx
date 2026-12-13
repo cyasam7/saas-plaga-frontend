@@ -16,7 +16,7 @@ import { IGetCashClosingDetailResponse } from 'src/app/requests/cash-closing/use
 import { useMutationConfirmCashClosing } from 'src/app/requests/cash-closing/useMutationConfirmCashClosing';
 
 import SummaryRow from './SummaryRow';
-import { formatCashAmount } from '../utils';
+import { formatCashAmount, formatCashDifference, getCashDifferenceColor } from '../utils';
 
 export interface ConfirmCashClosingDialogProps {
 	open: boolean;
@@ -50,11 +50,9 @@ function ConfirmCashClosingDialog({ open, cashClosing, onClose, onConfirmed }: C
 	const { expectedCashAmount } = cashClosing;
 
 	useEffect(() => {
-		// Se propone lo que el técnico dice que entrega: lo normal es que coincida y solo se confirma.
-		if (open) {
-			formHandler.reset({ receivedCashAmount: String(cashClosing.declaredCashAmount), officeNotes: '' });
-		}
-	}, [open, cashClosing.declaredCashAmount, formHandler]);
+		// Vacío a propósito: la oficina escribe lo que contó en vez de aceptar lo declarado con Enter.
+		if (open) formHandler.reset({ receivedCashAmount: '', officeNotes: '' });
+	}, [open, formHandler]);
 
 	const receivedCashText = formHandler.watch('receivedCashAmount');
 	const hasReceivedCash = /^\d+$/.test(receivedCashText);
@@ -122,7 +120,7 @@ function ConfirmCashClosingDialog({ open, cashClosing, onClose, onConfirmed }: C
 						/>
 						<SummaryRow
 							label="Transferencia / tarjeta"
-							value={formatCashAmount(cashClosing.totals.transfer + cashClosing.totals.card)}
+							value={formatCashAmount(cashClosing.totals.nonCash)}
 						/>
 					</Stack>
 				</FormSection>
@@ -130,7 +128,7 @@ function ConfirmCashClosingDialog({ open, cashClosing, onClose, onConfirmed }: C
 				<FormSection
 					icon={<AccountBalanceWalletOutlined />}
 					title="Recepción"
-					description="El efectivo que contaste al recibirlo."
+					description="Cuenta el efectivo y escribe lo que recibiste, aunque coincida con lo declarado."
 				>
 					<Stack spacing={2}>
 						<TextFieldForm
@@ -143,14 +141,14 @@ function ConfirmCashClosingDialog({ open, cashClosing, onClose, onConfirmed }: C
 							size="small"
 							fullWidth
 						/>
-						{hasReceivedCash && differenceAgainstExpected !== 0 && (
-							<Typography
-								variant="body2"
-								color={differenceAgainstExpected < 0 ? 'error.main' : 'warning.dark'}
-							>
-								Diferencia contra lo esperado: {formatCashAmount(differenceAgainstExpected)}
-							</Typography>
-						)}
+						<Typography
+							variant="body2"
+							color={hasReceivedCash ? getCashDifferenceColor(differenceAgainstExpected) : 'text.secondary'}
+						>
+							{hasReceivedCash
+								? `Contra lo esperado: ${formatCashDifference(differenceAgainstExpected)}`
+								: `El técnico declaró ${formatCashAmount(cashClosing.declaredCashAmount)}`}
+						</Typography>
 						<TextFieldForm
 							name="officeNotes"
 							control={formHandler.control}

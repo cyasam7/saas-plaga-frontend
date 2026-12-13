@@ -23,19 +23,18 @@ import ConfirmCashClosingDialog from './ConfirmCashClosingDialog';
 import SummaryRow from './SummaryRow';
 import TravelExpensesTable from './TravelExpensesTable';
 import OrderDetailDialog from '../../orders/components/OrderDetailDialog/OrderDetailDialog';
-import { formatCashAmount } from '../utils';
+import { formatCashAmount, formatCashDifference, getCashDifferenceColor } from '../utils';
 
 export interface CashClosingDetailDialogProps {
 	/** Vacío = cerrado. */
 	cashClosingId: string;
-	openConfirmOnLoad?: boolean;
 	onClose: () => void;
 }
 
-function CashClosingDetailDialog({ cashClosingId, openConfirmOnLoad = false, onClose }: CashClosingDetailDialogProps) {
+function CashClosingDetailDialog({ cashClosingId, onClose }: CashClosingDetailDialogProps) {
 	const isOpen = Boolean(cashClosingId);
 	const { data: cashClosing, isLoading } = useQueryGetCashClosingDetail({ cashClosingId }, isOpen);
-	const [isConfirmOpen, setIsConfirmOpen] = useState(openConfirmOnLoad);
+	const [isConfirmOpen, setIsConfirmOpen] = useState(false);
 	const [openedOrderId, setOpenedOrderId] = useState('');
 
 	const isAwaitingConfirmation = cashClosing?.status === ECashClosingStatus.SUBMITTED;
@@ -108,20 +107,26 @@ function CashClosingDetailDialog({ cashClosingId, openConfirmOnLoad = false, onC
 											value={formatCashAmount(Math.abs(expectedCashAmount))}
 										/>
 										<SummaryRow
-											label="Entregado por el técnico"
+											label="Declarado por el técnico"
 											value={formatCashAmount(cashClosing.declaredCashAmount)}
 										/>
 										<SummaryRow
 											label="Diferencia"
-											value={declaredDifference === 0 ? 'Sin diferencia' : formatCashAmount(declaredDifference)}
-											valueColor={declaredDifference < 0 ? 'error.main' : undefined}
+											value={formatCashDifference(declaredDifference)}
+											valueColor={getCashDifferenceColor(declaredDifference)}
 										/>
 										{cashClosing.confirmation && (
-											<SummaryRow
-												label="Recibido por la oficina"
-												value={formatCashAmount(cashClosing.confirmation.receivedCashAmount)}
-												valueColor={receivedDifference < 0 ? 'error.main' : undefined}
-											/>
+											<>
+												<SummaryRow
+													label="Recibido por la oficina"
+													value={formatCashAmount(cashClosing.confirmation.receivedCashAmount)}
+												/>
+												<SummaryRow
+													label="Diferencia al recibir"
+													value={formatCashDifference(receivedDifference)}
+													valueColor={getCashDifferenceColor(receivedDifference)}
+												/>
+											</>
 										)}
 									</Stack>
 								</Paper>

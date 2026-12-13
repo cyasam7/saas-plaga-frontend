@@ -5,6 +5,8 @@ import PageLayout from 'app/core/page/PageLayout';
 import SimpleHeader from 'app/shared/components/SimpleHeader';
 import PageContentCard from 'app/shared/components/PageContentCard/PageContentCard';
 import useTabParam from 'src/app/shared/hooks/useTabParam';
+import { ECashClosingStatus } from 'src/app/requests/cash-closing/types';
+import { useQueryCashClosingsDatagrid } from 'src/app/requests/cash-closing/useQueryCashClosingsDatagrid';
 
 import CashClosingsFilters from './components/CashClosingsFilters';
 import CashClosingsTab from './components/CashClosingsTab';
@@ -18,6 +20,13 @@ const CASH_CLOSING_TABS = ['closings', 'pending'] as const;
 function CashClosings() {
 	const [activeTab, setActiveTab] = useTabParam(CASH_CLOSING_TABS);
 	const { filters, hasActiveFilters, setFilter, clearFilters } = useCashClosingsFilters();
+	// Solo se usa el total: cuántos cortes esperan que la oficina los confirme.
+	const { data: awaitingConfirmationPage } = useQueryCashClosingsDatagrid({
+		take: 1,
+		status: ECashClosingStatus.SUBMITTED,
+		companyBranchId: filters.companyBranchId || undefined
+	});
+	const awaitingConfirmationCount = awaitingConfirmationPage?.pages[0]?.meta.itemCount ?? 0;
 
 	function handleTabChange(_event: React.SyntheticEvent, tabIndex: number): void {
 		setActiveTab(CASH_CLOSING_TABS[tabIndex]);
@@ -39,8 +48,10 @@ function CashClosings() {
 						onChange={handleTabChange}
 						aria-label="Cortes de caja"
 					>
-						<Tab label="Cortes" />
-						<Tab label="Pendientes de corte" />
+						<Tab
+							label={awaitingConfirmationCount > 0 ? `Cortes · ${awaitingConfirmationCount} por confirmar` : 'Cortes'}
+						/>
+						<Tab label="Técnicos sin corte" />
 					</Tabs>
 
 					{activeTab === 'closings' ? (
