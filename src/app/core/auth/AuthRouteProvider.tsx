@@ -29,6 +29,7 @@ type User = {
 		email?: string;
 		tenant?: string;
 		isTenantConfigured?: boolean;
+		companyBranchName?: string;
 	};
 };
 
@@ -65,7 +66,8 @@ function formatUserResponse(response: ISignInResponse | IGetCurrentUserResponse)
 			email: response.email,
 			tenant: response.tenant,
 			// Solo el sign-in lo envía; GET /auth/user no lo incluye.
-			isTenantConfigured: 'isTenantConfigured' in response ? response.isTenantConfigured : undefined
+			isTenantConfigured: 'isTenantConfigured' in response ? response.isTenantConfigured : undefined,
+			companyBranchName: response.companyBranch?.name
 		}
 	} as User;
 }

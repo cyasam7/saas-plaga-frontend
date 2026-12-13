@@ -1,6 +1,8 @@
 import Avatar from '@mui/material/Avatar';
 import { useAuth } from 'src/app/core/auth/AuthRouteProvider';
+import Chip from '@mui/material/Chip';
 import Typography from '@mui/material/Typography';
+import StorefrontOutlinedIcon from '@mui/icons-material/StorefrontOutlined';
 
 function UserNavbarHeader() {
 	const { user } = useAuth();
@@ -24,6 +26,16 @@ function UserNavbarHeader() {
 			>
 				{user.data.email}
 			</Typography>
+			{user.data.companyBranchName && (
+				<Chip
+					className="mt-8 max-w-full"
+					size="small"
+					variant="outlined"
+					icon={<StorefrontOutlinedIcon />}
+					label={user.data.companyBranchName}
+					title="Sucursal asignada"
+				/>
+			)}
 		</div>
 	);
 }

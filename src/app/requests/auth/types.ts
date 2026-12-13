@@ -26,6 +26,11 @@ export interface ISignInResponse {
   tenant: string;
   /** Solo aplica al admin del tenant; `null` para cualquier otro rol. */
   isTenantConfigured: boolean | null;
+  /** Sucursal del coordinador; `null` para los roles sin sucursal. */
+  companyBranch: {
+    id: string;
+    name: string;
+  } | null;
 }
 
 /** Cuerpo de `POST /auth/sign-up` (`CreateUserTenantDTO`). No devuelve cuerpo. */
@@ -49,6 +54,11 @@ export interface IGetCurrentUserResponse {
     code: string;
   };
   tenant?: string;
+  /** Sucursal del coordinador; `null` para los roles sin sucursal. */
+  companyBranch: {
+    id: string;
+    name: string;
+  } | null;
 }
 
 /** Cuerpo de error que devuelve el API (`HttpExceptionFilter`); lo lee el interceptor de `AuthRouteProvider`. */
