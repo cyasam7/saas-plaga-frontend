@@ -39,11 +39,34 @@ describe('filterNavigationByRole', () => {
 	it('shows the coordinator the clients and orders of the real sidebar, not users or settings', () => {
 		expect(getVisibleIds(filterNavigationByRole(navigationConfig, ['coordinator']))).toEqual([
 			'operations',
+			'orders',
 			'orders-panel',
 			'orders-calendar',
 			'orders-history',
+			'cash-closing',
 			'clients'
 		]);
+	});
+
+	it('drops collapses left without visible children', () => {
+		const navItemsWithCollapse: INavItem[] = [
+			{
+				id: 'company',
+				title: 'Empresa',
+				type: 'group',
+				children: [
+					{
+						id: 'team',
+						title: 'Usuarios',
+						type: 'collapse',
+						children: [{ id: 'users', title: 'Administradores', type: 'item', url: '/users', auth: ['staff'] }]
+					},
+					{ id: 'membership', title: 'Membresías', type: 'item', url: '/membership', auth: ['admin'] }
+				]
+			}
+		];
+
+		expect(getVisibleIds(filterNavigationByRole(navItemsWithCollapse, ['admin']))).toEqual(['company', 'membership']);
 	});
 
 	it('drops groups left without visible children', () => {
