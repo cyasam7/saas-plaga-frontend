@@ -34,7 +34,7 @@ export function ClientsApp() {
 				/>
 			}
 			content={
-				<div className="p-16 sm:p-24 w-full">
+				<div className="p-16 sm:p-24 w-full flex flex-col flex-1 min-h-full">
 					<ClientList
 						clients={clients}
 						onSaveClient={handleSaveClient}

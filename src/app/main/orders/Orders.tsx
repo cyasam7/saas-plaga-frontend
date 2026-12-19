@@ -9,7 +9,7 @@ import AssignmentIndIcon from '@mui/icons-material/AssignmentInd';
 import { Block, Delete, FilterList, ReceiptLong, EventRepeat } from '@mui/icons-material';
 import { useGlobalDialog } from 'app/shared/components/GlobalDialog/GlobalDialogContext';
 import { displayToast } from 'app/core/feedback/toast';
-import { columnsOrders } from './columns';
+import { buildOrdersColumns } from './columns';
 import { IOrdersDatagridResponse, useQueryOrdersDatagrid } from 'src/app/requests/orders/useQueryOrdersDatagrid';
 import { useMutationDeleteOrder } from 'src/app/requests/orders/useMutationDeleteOrder';
 import { useMutationCancelOrder } from 'src/app/requests/orders/useMutationCancelOrder';
@@ -25,6 +25,7 @@ import useOrdersFilters from './hooks/useOrdersFilters';
 import { MobileCard } from './components/MobileCard/MobileCard';
 import { ROLES_FILTERING_BY_COMPANY_BRANCH } from './utils';
 import { useAuth } from 'src/app/core/auth/AuthRouteProvider';
+import { formatCurrency } from 'src/app/shared/constants/formatCurrency';
 import './styles/actionButtons.css';
 
 function Order() {
@@ -43,7 +44,7 @@ function Order() {
 	// Los filtros viven en la URL y se resuelven en el backend: se mandan como query params.
 	const { filters, query, setFilter, clearFilters } = useOrdersFilters();
 
-	const { data = { orders: [] }, isLoading, refetch: refetchOrders } = useQueryOrdersDatagrid(query);
+	const { data = { orders: [], totalPrice: 0 }, isLoading, refetch: refetchOrders } = useQueryOrdersDatagrid(query);
 	// El conteo de las pestañas va aparte: no depende de los filtros, así que no se recarga al filtrar.
 	const { data: stats = { total: 0, today: 0, tomorrow: 0, pending: 0, passed: 0 }, refetch: refetchStats } =
 		useQueryOrdersDatagridStats();
@@ -75,13 +76,17 @@ function Order() {
 	const { data: clients = [] } = useQueryClients({});
 
 	const columns: GridColDef<IOrdersDatagridResponse['orders'][number]>[] = [
-		...columnsOrders,
+		...buildOrdersColumns({
+			onAssignOrder: (orderIdToAssign) => {
+				setOrderId(orderIdToAssign);
+				setOpenAssign(true);
+			}
+		}),
 		{
-			headerName: 'Acciones',
+			headerName: '',
 			field: 'actions',
 			sortable: false,
-			flex: 0.8,
-			minWidth: 190,
+			width: 56,
 			align: 'center',
 			type: 'actions',
 			disableColumnMenu: true,
@@ -180,7 +185,7 @@ function Order() {
 				/>
 			}
 			content={
-				<div className="p-16 sm:p-24 w-full flex flex-col flex-1 min-h-0">
+				<div className="p-16 sm:p-24 w-full flex flex-col flex-1 min-h-full">
 					<OrderDialog
 						open={open}
 						onCancel={() => {
@@ -218,12 +223,32 @@ function Order() {
 						filters={isMobile ? undefined : renderFilters()}
 						footer={
 							orders.length > 0 && (
-								<Typography
-									variant="caption"
-									color="text.secondary"
+								<Stack
+									direction="row"
+									justifyContent="space-between"
+									alignItems="center"
 								>
-									Mostrando {orders.length} de {stats.total} órdenes
-								</Typography>
+									<Typography
+										variant="caption"
+										color="text.secondary"
+									>
+										Total filtrado:{' '}
+										<Typography
+											component="span"
+											variant="caption"
+											fontWeight="bold"
+											color="text.primary"
+										>
+											${formatCurrency(data.totalPrice)}
+										</Typography>
+									</Typography>
+									<Typography
+										variant="caption"
+										color="text.secondary"
+									>
+										Mostrando {orders.length} de {stats.total}
+									</Typography>
+								</Stack>
 							)
 						}
 						sx={{ flex: 1, minHeight: 0 }}

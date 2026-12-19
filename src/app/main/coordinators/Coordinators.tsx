@@ -213,7 +213,7 @@ function Coordinators() {
 				/>
 			}
 			content={
-				<div className="p-16 sm:p-24 w-full flex flex-col flex-1 min-h-0">
+				<div className="p-16 sm:p-24 w-full flex flex-col flex-1 min-h-full">
 					<CoordinatorDialog
 						open={isCoordinatorDialogOpen}
 						coordinatorId={editingCoordinatorId}

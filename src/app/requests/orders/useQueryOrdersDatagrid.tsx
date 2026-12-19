@@ -40,6 +40,8 @@ export interface IOrdersDatagridResponse {
     companyBranchName: string;
     timezone: string;
   }[];
+  /** Suma de `price` de las órdenes listadas (respeta todos los filtros). */
+  totalPrice: number;
 }
 
 /** `GET /order/datagrid`: órdenes operativas (creadas, asignadas, no visitadas). El resumen es `useQueryOrdersDatagridStats`. */

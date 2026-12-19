@@ -30,7 +30,8 @@ function PageContentCard({ filters, footer, children, sx = [] }: PageContentCard
 		>
 			{filters && <Box sx={{ pb: 2, mb: 1, borderBottom: 1, borderColor: 'divider' }}>{filters}</Box>}
 			{children}
-			{footer && <Box sx={{ pt: 1.5, mt: 1, borderTop: 1, borderColor: 'divider' }}>{footer}</Box>}
+			{/* `mt: auto` keeps the footer at the bottom when the card is taller than its list. */}
+			{footer && <Box sx={{ pt: 1.5, mt: 'auto', borderTop: 1, borderColor: 'divider' }}>{footer}</Box>}
 		</Paper>
 	);
 }

@@ -42,7 +42,7 @@ function CashClosings() {
 				/>
 			}
 			content={
-				<div className="p-16 sm:p-24 w-full flex flex-col flex-1 min-h-0 gap-16">
+				<div className="p-16 sm:p-24 w-full flex flex-col flex-1 min-h-full gap-16">
 					<Tabs
 						value={CASH_CLOSING_TABS.indexOf(activeTab)}
 						onChange={handleTabChange}
@@ -64,6 +64,7 @@ function CashClosings() {
 									onClear={clearFilters}
 								/>
 							}
+							sx={{ flex: 1 }}
 						>
 							<CashClosingsTab filters={filters} />
 						</PageContentCard>
@@ -75,6 +76,7 @@ function CashClosings() {
 									onChange={(companyBranchId) => setFilter('companyBranchId', companyBranchId)}
 								/>
 							}
+							sx={{ flex: 1 }}
 						>
 							<PendingCashTab companyBranchId={filters.companyBranchId} />
 						</PageContentCard>

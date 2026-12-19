@@ -108,6 +108,7 @@ export function ClientList({ clients, onSaveClient, onDeleteClient }: ClientList
 
   return (
     <PageContentCard
+      sx={{ flex: 1 }}
       filters={
         !showEmptyState && (
           <Box
