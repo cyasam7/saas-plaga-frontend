@@ -40,7 +40,7 @@ function CashClosingOrdersTable({
 						<TableCell sx={NUMBER_CELL_SX}>Precio</TableCell>
 						<TableCell>Método</TableCell>
 						<TableCell sx={NUMBER_CELL_SX}>Cobrado</TableCell>
-						<TableCell sx={NUMBER_CELL_SX}>Vs. precio</TableCell>
+						<TableCell sx={NUMBER_CELL_SX}>Diferencia vs. precio</TableCell>
 					</TableRow>
 				</TableHead>
 				<TableBody>

@@ -7,23 +7,25 @@ import {
 	DialogActions,
 	DialogContent,
 	DialogTitle,
+	IconButton,
 	Paper,
 	Stack,
 	Typography
 } from '@mui/material';
+import { Close, ErrorOutline } from '@mui/icons-material';
 import dayjs from 'dayjs';
 
+import EmptyState from 'app/shared/components/EmptyState/EmptyState';
 import { DATE_TIME_FORMAT } from 'src/app/shared/constants/dateFormat';
 import { ECashClosingStatus } from 'src/app/requests/cash-closing/types';
 import { useQueryGetCashClosingDetail } from 'src/app/requests/cash-closing/useQueryGetCashClosingDetail';
 
 import CashClosingOrdersTable from './CashClosingOrdersTable';
 import CashClosingStatusChip from './CashClosingStatusChip';
+import CashClosingSummary from './CashClosingSummary';
 import ConfirmCashClosingDialog from './ConfirmCashClosingDialog';
-import SummaryRow from './SummaryRow';
 import TravelExpensesTable from './TravelExpensesTable';
 import OrderDetailDialog from '../../orders/components/OrderDetailDialog/OrderDetailDialog';
-import { formatCashAmount, formatCashDifference, getCashDifferenceColor } from '../utils';
 
 export interface CashClosingDetailDialogProps {
 	/** Vacío = cerrado. */
@@ -33,14 +35,12 @@ export interface CashClosingDetailDialogProps {
 
 function CashClosingDetailDialog({ cashClosingId, onClose }: CashClosingDetailDialogProps) {
 	const isOpen = Boolean(cashClosingId);
-	const { data: cashClosing, isLoading } = useQueryGetCashClosingDetail({ cashClosingId }, isOpen);
+	const { data: cashClosing, isLoading, isError, refetch } = useQueryGetCashClosingDetail({ cashClosingId }, isOpen);
 	const [isConfirmOpen, setIsConfirmOpen] = useState(false);
 	const [openedOrderId, setOpenedOrderId] = useState('');
 
 	const isAwaitingConfirmation = cashClosing?.status === ECashClosingStatus.SUBMITTED;
-	const expectedCashAmount = cashClosing?.expectedCashAmount ?? 0;
-	const declaredDifference = cashClosing?.declaredDifferenceAmount ?? 0;
-	const receivedDifference = cashClosing?.confirmation?.receivedDifferenceAmount ?? 0;
+	const ordersCount = (cashClosing?.collectedOrders.length ?? 0) + (cashClosing?.cancelledOrders.length ?? 0);
 
 	return (
 		<>
@@ -53,14 +53,15 @@ function CashClosingDetailDialog({ cashClosingId, onClose }: CashClosingDetailDi
 				<DialogTitle sx={{ pb: 1 }}>
 					<Stack
 						direction="row"
-						alignItems="center"
+						alignItems="flex-start"
 						justifyContent="space-between"
-						spacing={1}
+						spacing={2}
 					>
-						<Box>
+						<Box sx={{ minWidth: 0 }}>
 							<Typography
 								variant="h6"
-								sx={{ fontWeight: 600 }}
+								component="span"
+								sx={{ display: 'block', fontWeight: 600 }}
 							>
 								{cashClosing ? `Corte de ${cashClosing.fumigatorName}` : 'Corte de caja'}
 							</Typography>
@@ -74,123 +75,103 @@ function CashClosingDetailDialog({ cashClosingId, onClose }: CashClosingDetailDi
 								</Typography>
 							)}
 						</Box>
-						{cashClosing && <CashClosingStatusChip status={cashClosing.status} />}
+						<Stack
+							direction="row"
+							alignItems="center"
+							spacing={1}
+						>
+							{cashClosing && <CashClosingStatusChip status={cashClosing.status} />}
+							<IconButton
+								aria-label="Cerrar"
+								onClick={onClose}
+								sx={{ mt: -0.5, mr: -0.5 }}
+							>
+								<Close />
+							</IconButton>
+						</Stack>
 					</Stack>
 				</DialogTitle>
 
 				<DialogContent dividers>
-					{isLoading || !cashClosing ? (
+					{isError ? (
+						<EmptyState
+							icon={ErrorOutline}
+							title="No se pudo cargar el corte"
+							description="Revisa tu conexión e inténtalo de nuevo."
+							action={
+								<Button
+									variant="outlined"
+									onClick={() => refetch()}
+								>
+									Reintentar
+								</Button>
+							}
+						/>
+					) : isLoading || !cashClosing ? (
 						<Box sx={{ display: 'flex', justifyContent: 'center', py: 6 }}>
 							<CircularProgress size={28} />
 						</Box>
 					) : (
-						<Stack spacing={2.5}>
-							<Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr' }, gap: 2 }}>
-								<Paper
-									variant="outlined"
-									sx={{ p: 2 }}
-								>
-									<Stack spacing={0.75}>
-										<SummaryRow
-											label="Efectivo cobrado"
-											value={formatCashAmount(cashClosing.collectedCashAmount)}
-										/>
-										{cashClosing.expensesAmount > 0 && (
-											<SummaryRow
-												label="Gastos de viaje"
-												value={formatCashAmount(-cashClosing.expensesAmount)}
-												valueColor="error.main"
-											/>
-										)}
-										<SummaryRow
-											label={expectedCashAmount < 0 ? 'La oficina le debe' : 'Efectivo a entregar'}
-											value={formatCashAmount(Math.abs(expectedCashAmount))}
-										/>
-										<SummaryRow
-											label="Declarado por el técnico"
-											value={formatCashAmount(cashClosing.declaredCashAmount)}
-										/>
-										<SummaryRow
-											label="Diferencia"
-											value={formatCashDifference(declaredDifference)}
-											valueColor={getCashDifferenceColor(declaredDifference)}
-										/>
-										{cashClosing.confirmation && (
-											<>
-												<SummaryRow
-													label="Recibido por la oficina"
-													value={formatCashAmount(cashClosing.confirmation.receivedCashAmount)}
-												/>
-												<SummaryRow
-													label="Diferencia al recibir"
-													value={formatCashDifference(receivedDifference)}
-													valueColor={getCashDifferenceColor(receivedDifference)}
-												/>
-											</>
-										)}
-									</Stack>
-								</Paper>
-								<Paper
-									variant="outlined"
-									sx={{ p: 2 }}
-								>
-									<Stack spacing={0.75}>
-										<SummaryRow
-											label="Transferencia"
-											value={formatCashAmount(cashClosing.totals.transfer)}
-										/>
-										<SummaryRow
-											label="Tarjeta"
-											value={formatCashAmount(cashClosing.totals.card)}
-										/>
-										<SummaryRow
-											label="No se cobró"
-											value={`${cashClosing.totals.notCollectedCount} ${cashClosing.totals.notCollectedCount === 1 ? 'orden' : 'órdenes'}`}
-										/>
-									</Stack>
-								</Paper>
-							</Box>
+						<Stack spacing={3}>
+							<CashClosingSummary cashClosing={cashClosing} />
 
-							{(cashClosing.notes || cashClosing.confirmation) && (
-								<Stack spacing={0.5}>
-									{cashClosing.notes && (
-										<Typography variant="body2">
-											<b>Nota del técnico:</b> {cashClosing.notes}
-										</Typography>
-									)}
-									{cashClosing.confirmation && (
+							{cashClosing.notes && (
+								<Typography variant="body2">
+									<b>Nota del técnico:</b> {cashClosing.notes}
+								</Typography>
+							)}
+
+							<Stack spacing={1}>
+								<Typography variant="subtitle2">Órdenes ({ordersCount})</Typography>
+								<CashClosingOrdersTable
+									collectedOrders={cashClosing.collectedOrders}
+									collectedOrdersPrice={cashClosing.totals.collectedOrdersPrice}
+									collectedOrdersAmount={cashClosing.totals.collectedOrdersAmount}
+									cancelledOrders={cashClosing.cancelledOrders}
+									onOpenOrder={setOpenedOrderId}
+								/>
+							</Stack>
+
+							{cashClosing.travelExpenses.length > 0 && (
+								<Stack spacing={1}>
+									<Typography variant="subtitle2">Gastos de viaje ({cashClosing.travelExpenses.length})</Typography>
+									<TravelExpensesTable
+										travelExpenses={cashClosing.travelExpenses}
+										travelExpensesTotal={cashClosing.totals.travelExpenses}
+									/>
+								</Stack>
+							)}
+
+							{cashClosing.confirmation && (
+								<Stack spacing={1}>
+									<Typography variant="subtitle2">Confirmación</Typography>
+									<Paper
+										variant="outlined"
+										sx={{ p: 2 }}
+									>
 										<Typography
 											variant="body2"
 											color="text.secondary"
 										>
-											Confirmado el {dayjs(cashClosing.confirmation.confirmedAt).format(DATE_TIME_FORMAT)}
+											{dayjs(cashClosing.confirmation.confirmedAt).format(DATE_TIME_FORMAT)}
 											{cashClosing.confirmation.confirmedByName
-												? ` por ${cashClosing.confirmation.confirmedByName}`
+												? ` · ${cashClosing.confirmation.confirmedByName}`
 												: ''}
-											{cashClosing.confirmation.officeNotes ? ` · ${cashClosing.confirmation.officeNotes}` : ''}
 										</Typography>
-									)}
+										{cashClosing.confirmation.officeNotes && (
+											<Typography
+												variant="body2"
+												sx={{ mt: 1, whiteSpace: 'pre-line' }}
+											>
+												{cashClosing.confirmation.officeNotes}
+											</Typography>
+										)}
+									</Paper>
 								</Stack>
 							)}
-
-							{cashClosing.travelExpenses.length > 0 && (
-								<TravelExpensesTable
-									travelExpenses={cashClosing.travelExpenses}
-									travelExpensesTotal={cashClosing.totals.travelExpenses}
-								/>
-							)}
-
-							<CashClosingOrdersTable
-								collectedOrders={cashClosing.collectedOrders}
-								collectedOrdersPrice={cashClosing.totals.collectedOrdersPrice}
-								collectedOrdersAmount={cashClosing.totals.collectedOrdersAmount}
-								cancelledOrders={cashClosing.cancelledOrders}
-								onOpenOrder={setOpenedOrderId}
-							/>
 						</Stack>
 					)}
 				</DialogContent>
-
 				<DialogActions sx={{ px: 3, py: 2 }}>
 					<Button
 						color="inherit"

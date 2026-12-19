@@ -39,6 +39,7 @@ function TravelExpensesTable({ travelExpenses, travelExpensesTotal }: TravelExpe
 								{travelExpense.receiptUrl ? (
 									<Link
 										href={travelExpense.receiptUrl}
+										aria-label={`Ver ticket de ${TRAVEL_EXPENSE_CATEGORY_LABEL[travelExpense.category]}, ${dayjs(travelExpense.spentAt).format(TIME_FORMAT)}`}
 										target="_blank"
 										rel="noopener noreferrer"
 									>
