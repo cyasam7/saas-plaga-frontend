@@ -26,6 +26,8 @@ export type IClientOrdersHistoryResponse = {
   clientName: string;
   clientAddress: string;
   clientPhone: string;
+  /** `81 2345 6789`: listo para mostrar. */
+  clientPhoneFormatted: string;
   assigned: { id: string; name: string } | null;
   /** Sucursal de la empresa donde se creó la orden. */
   companyBranchName: string;

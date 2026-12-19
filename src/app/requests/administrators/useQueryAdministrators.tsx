@@ -14,6 +14,8 @@ export type IAdministratorsResponse = {
   name: string;
   email: string;
   phone: string;
+  /** `81 2345 6789`: listo para mostrar. */
+  phoneFormatted: string;
   isActive: boolean;
 }[];
 

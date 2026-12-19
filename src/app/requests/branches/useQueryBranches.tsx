@@ -16,6 +16,8 @@ export type IBranchesResponse = {
   address: string;
   contactPerson: string;
   contactPhone: string;
+  /** `81 2345 6789`: listo para mostrar. */
+  contactPhoneFormatted: string;
   notes: string;
   tenantId: string;
   areas: {

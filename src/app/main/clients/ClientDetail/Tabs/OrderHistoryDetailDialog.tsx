@@ -121,7 +121,7 @@ export function OrderHistoryDetailDialog({ open, order, onClose, onOpenOrder }: 
                 {order.clientAddress}
               </Typography>
               <Typography variant="body2" color="text.secondary">
-                Tel. {order.clientPhone}
+                Tel. {order.clientPhoneFormatted}
               </Typography>
             </Stack>
 

@@ -24,6 +24,8 @@ export interface IClient {
   type: ClientType;
   email?: string;
   phone?: string;
+  /** `81 2345 6789`: listo para mostrar. */
+  phoneFormatted?: string;
   address?: string;
   legalName?: string;
   taxpayerType?: TaxpayerType;

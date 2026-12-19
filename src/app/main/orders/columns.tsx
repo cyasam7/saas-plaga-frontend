@@ -71,10 +71,10 @@ export function buildOrdersColumns({
 			flex: 0.9,
 			minWidth: 130,
 			disableColumnMenu: true,
-			valueGetter: ({ row }) => row.client.phone,
-			renderCell: ({ value }) => (
-				<Link href={`tel:${value}`} variant="body2" color="primary" underline="hover">
-					{value}
+			valueGetter: ({ row }) => row.client.phoneFormatted,
+			renderCell: ({ row }) => (
+				<Link href={`tel:${row.client.phone}`} variant="body2" color="primary" underline="hover">
+					{row.client.phoneFormatted}
 				</Link>
 			)
 		},

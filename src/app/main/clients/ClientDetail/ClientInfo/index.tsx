@@ -273,7 +273,7 @@ export function ClientInfo({ client, loading, onSave }: ClientInfoProps) {
               accent={accent}
               action={canEdit && <EditButton accent={accent} label="Editar información de contacto" onClick={() => setEditingSection("contact")} />}
             >
-              <InfoItem accent={accent} icon={<Phone fontSize="small" />} primary={client.phone} secondary="Teléfono" />
+              <InfoItem accent={accent} icon={<Phone fontSize="small" />} primary={client.phoneFormatted} secondary="Teléfono" />
               <InfoItem accent={accent} icon={<Email fontSize="small" />} primary={client.email} secondary="Correo electrónico" />
               <InfoItem accent={accent} icon={<Person fontSize="small" />} primary={client.ownerName || "No especificado"} secondary="Dueño de la propiedad" />
               <InfoItem

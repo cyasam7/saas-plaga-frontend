@@ -26,6 +26,8 @@ export interface IOrdersDatagridResponse {
     client: {
       name: string;
       phone: string;
+      /** `81 2345 6789`: listo para mostrar. */
+      phoneFormatted: string;
       address: string;
     };
     status: EStatusOrder;

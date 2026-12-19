@@ -98,7 +98,7 @@ export function BranchCard({ branch, onMenuClick }: BranchCardProps) {
               <ListItemIcon sx={{ minWidth: 32 }}>
                 <Phone fontSize="small" color="primary" />
               </ListItemIcon>
-              <ListItemText primary={branch.contactPhone} primaryTypographyProps={{ variant: "body2", sx: { fontWeight: 500 } }} />
+              <ListItemText primary={branch.contactPhoneFormatted} primaryTypographyProps={{ variant: "body2", sx: { fontWeight: 500 } }} />
             </ListItem>
           )}
         </List>

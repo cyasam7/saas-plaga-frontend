@@ -123,13 +123,13 @@ function Fumigators() {
 			flex: 1,
 			minWidth: 130,
 			disableColumnMenu: true,
-			renderCell: ({ value }) => (
+			renderCell: ({ row }) => (
 				<Typography
 					variant="body2"
 					color="text.secondary"
 					sx={{ fontVariantNumeric: 'tabular-nums' }}
 				>
-					{value}
+					{row.phoneFormatted}
 				</Typography>
 			)
 		},

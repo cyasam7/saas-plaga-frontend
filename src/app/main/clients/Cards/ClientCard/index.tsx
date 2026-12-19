@@ -160,7 +160,7 @@ export const ClientCard: React.FC<ClientCardProps> = ({ client, onMenuOpen }) =>
           {(client.email || client.phone || client.address) && <Divider sx={{ my: 1 }} />}
 
           <InfoRow color={accent} icon={<Email fontSize="small" color={accent} />} primary={client.email} />
-          <InfoRow color={accent} icon={<Phone fontSize="small" color={accent} />} primary={client.phone} />
+          <InfoRow color={accent} icon={<Phone fontSize="small" color={accent} />} primary={client.phoneFormatted} />
           <InfoRow color={accent} icon={<LocationOn fontSize="small" color={accent} />} primary={client.address} />
         </List>
       </CardContent>

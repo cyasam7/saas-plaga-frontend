@@ -53,7 +53,7 @@ export function MobileCard({
 							<strong>Fecha:</strong> {dayjs(order.date).format('DD/MM/YYYY HH:mm')}
 						</Typography>
 						<Typography variant="body2">
-							<strong>Teléfono:</strong> {order.client.phone}
+							<strong>Teléfono:</strong> {order.client.phoneFormatted}
 						</Typography>
 						<Typography variant="body2">
 							<strong>Asignado a:</strong> {order.assignedName || 'No asignado'}

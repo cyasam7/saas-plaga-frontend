@@ -146,7 +146,7 @@ function OrderDetailDialog(props: IOrderDetailDialogProps) {
 								variant="body2"
 								color="text.secondary"
 							>
-								Tel. {order.clientPhone}
+								Tel. {order.clientPhoneFormatted}
 							</Typography>
 						</Stack>
 
