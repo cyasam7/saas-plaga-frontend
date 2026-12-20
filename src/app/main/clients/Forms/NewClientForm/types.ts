@@ -70,9 +70,3 @@ export const formSchema = baseClientObject
 // El formulario edita exactamente lo que recibe POST /clients (sin `id`, que va aparte).
 export type FormClientValues = Omit<ISaveClientPayload, "id">
 
-export interface NewClientFormProps {
-  open: boolean
-  onClose: () => void
-  onSubmit?: (data: FormClientValues) => Promise<void> | void
-  defaultValues?: Partial<FormClientValues>
-}

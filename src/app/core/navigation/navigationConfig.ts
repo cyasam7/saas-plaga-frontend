@@ -1,18 +1,10 @@
 import CardMembershipOutlinedIcon from '@mui/icons-material/CardMembershipOutlined';
-import AdminPanelSettingsOutlinedIcon from '@mui/icons-material/AdminPanelSettingsOutlined';
-import PestControlOutlinedIcon from '@mui/icons-material/PestControlOutlined';
-import SupervisorAccountOutlinedIcon from '@mui/icons-material/SupervisorAccountOutlined';
 import GroupOutlinedIcon from '@mui/icons-material/GroupOutlined';
 import ContactsOutlinedIcon from '@mui/icons-material/ContactsOutlined';
 import AssignmentOutlinedIcon from '@mui/icons-material/AssignmentOutlined';
-import ListAltOutlinedIcon from '@mui/icons-material/ListAltOutlined';
-import CalendarMonthOutlinedIcon from '@mui/icons-material/CalendarMonthOutlined';
-import HistoryOutlinedIcon from '@mui/icons-material/HistoryOutlined';
 import PointOfSaleOutlinedIcon from '@mui/icons-material/PointOfSaleOutlined';
 import StorefrontOutlinedIcon from '@mui/icons-material/StorefrontOutlined';
 import SettingsOutlinedIcon from '@mui/icons-material/SettingsOutlined';
-import CategoryOutlinedIcon from '@mui/icons-material/CategoryOutlined';
-import DescriptionOutlinedIcon from '@mui/icons-material/DescriptionOutlined';
 import { INavItem } from './types';
 
 /**
@@ -38,7 +30,6 @@ const navigationConfig: INavItem[] = [
 						title: 'Panel de órdenes',
 						type: 'item',
 						auth: ['staff', 'coordinator'],
-						icon: ListAltOutlinedIcon,
 						url: '/orders',
 						// Sin `end`, también se marcaría activo en /orders/calendar y /orders/history.
 						end: true
@@ -48,7 +39,6 @@ const navigationConfig: INavItem[] = [
 						title: 'Calendario',
 						type: 'item',
 						auth: ['staff', 'coordinator'],
-						icon: CalendarMonthOutlinedIcon,
 						url: '/orders/calendar'
 					},
 					{
@@ -56,7 +46,6 @@ const navigationConfig: INavItem[] = [
 						title: 'Historial',
 						type: 'item',
 						auth: ['staff', 'coordinator'],
-						icon: HistoryOutlinedIcon,
 						url: '/orders/history'
 					}
 				]
@@ -72,10 +61,25 @@ const navigationConfig: INavItem[] = [
 			{
 				id: 'clients',
 				title: 'Clientes',
-				type: 'item',
-				auth: ['staff', 'coordinator'],
+				type: 'collapse',
 				icon: ContactsOutlinedIcon,
-				url: '/clients'
+				auth: ['staff', 'coordinator'],
+				children: [
+					{
+						id: 'clients-business',
+						title: 'Empresas',
+						type: 'item',
+						auth: ['staff', 'coordinator'],
+						url: '/clients/business'
+					},
+					{
+						id: 'clients-individual',
+						title: 'Residenciales',
+						type: 'item',
+						auth: ['staff', 'coordinator'],
+						url: '/clients/individual'
+					}
+				]
 			}
 		]
 	},
@@ -96,7 +100,6 @@ const navigationConfig: INavItem[] = [
 						id: 'fumigators',
 						title: 'Fumigadores',
 						type: 'item',
-						icon: PestControlOutlinedIcon,
 						auth: ['staff'],
 						url: '/fumigators'
 					},
@@ -104,7 +107,6 @@ const navigationConfig: INavItem[] = [
 						id: 'coordinators',
 						title: 'Coordinadores',
 						type: 'item',
-						icon: SupervisorAccountOutlinedIcon,
 						auth: ['staff'],
 						url: '/coordinators'
 					},
@@ -112,7 +114,6 @@ const navigationConfig: INavItem[] = [
 						id: 'users',
 						title: 'Administradores',
 						type: 'item',
-						icon: AdminPanelSettingsOutlinedIcon,
 						auth: ['staff'],
 						url: '/users'
 					}
@@ -138,7 +139,6 @@ const navigationConfig: INavItem[] = [
 						title: 'Catálogos de servicio',
 						type: 'item',
 						auth: ['staff'],
-						icon: CategoryOutlinedIcon,
 						url: '/catalogs'
 					},
 					{
@@ -146,7 +146,6 @@ const navigationConfig: INavItem[] = [
 						title: 'Diseño de reportes',
 						type: 'item',
 						auth: ['staff'],
-						icon: DescriptionOutlinedIcon,
 						url: '/configuration/reports'
 					}
 				]

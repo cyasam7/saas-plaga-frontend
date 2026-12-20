@@ -44,7 +44,9 @@ describe('filterNavigationByRole', () => {
 			'orders-calendar',
 			'orders-history',
 			'cash-closing',
-			'clients'
+			'clients',
+			'clients-business',
+			'clients-individual'
 		]);
 	});
 
