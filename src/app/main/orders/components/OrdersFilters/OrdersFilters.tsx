@@ -38,6 +38,7 @@ function OrdersFilters({ filters, onFilterChange, onClearFilters, clients, isSta
 			<TextField
 				select
 				size="small"
+				variant="filled"
 				label="Estatus"
 				value={filters.status}
 				onChange={(event) => onFilterChange('status', event.target.value as EStatusOrder | '')}
@@ -67,7 +68,7 @@ function OrdersFilters({ filters, onFilterChange, onClearFilters, clients, isSta
 				getOptionLabel={(client) => client.name}
 				isOptionEqualToValue={(option, selected) => option.id === selected.id}
 				onChange={(_, client) => onFilterChange('clientId', client?.id ?? '')}
-				renderInput={(params) => <TextField {...params} label="Cliente" />}
+				renderInput={(params) => <TextField variant="filled" {...params} label="Cliente" />}
 				sx={{ width: isStacked ? '100%' : 220 }}
 			/>
 			<Button

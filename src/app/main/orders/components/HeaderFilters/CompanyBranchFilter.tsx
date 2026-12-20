@@ -25,6 +25,7 @@ export function CompanyBranchFilter({ value, onChange, fullWidth }: CompanyBranc
 			select
 			size="small"
 			label="Sucursal"
+			variant="filled"
 			value={value}
 			disabled={isLoading}
 			onChange={(event) => onChange(event.target.value)}

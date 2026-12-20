@@ -30,6 +30,8 @@ function SearchField({ placeholder, ariaLabel, onChange, value, sx }: SearchFiel
 				)
 			}}
 			sx={sx}
+			variant="filled"
+			hiddenLabel
 		/>
 	);
 }

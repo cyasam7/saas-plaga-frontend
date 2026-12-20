@@ -23,6 +23,7 @@ export function FumigatorFilter({ value, onChange, fullWidth }: FumigatorFilterP
 			onChange={(e) => onChange(e.target.value)}
 			sx={{ minWidth: 200 }}
 			fullWidth={fullWidth}
+			variant="filled"
 		>
 			<MenuItem value={ALL_FUMIGATORS}>Todos</MenuItem>
 			{fumigators.map((fumigator) => (
