@@ -81,12 +81,21 @@ function CollapsibleNavigationItem(props: CollapsibleNavigationItemProps) {
 	const ItemIcon = navItem.icon;
 	const { pathname } = useLocation();
 	const hasActiveChild = navItem.children?.some((childNavItem) => pathname.startsWith(childNavItem.url ?? '')) ?? false;
-	const [isOpen, setIsOpen] = useState(hasActiveChild);
+	const openStateStorageKey = `navigation-collapse-open:${navItem.id}`;
+	const [isOpen, setIsOpen] = useState(
+		() => hasActiveChild || localStorage.getItem(openStateStorageKey) === 'true'
+	);
+
+	function handleToggleOpen() {
+		const willBeOpen = !isOpen;
+		setIsOpen(willBeOpen);
+		localStorage.setItem(openStateStorageKey, String(willBeOpen));
+	}
 
 	return (
 		<>
 			<ListItemButton
-				onClick={() => setIsOpen((wasOpen) => !wasOpen)}
+				onClick={handleToggleOpen}
 				aria-expanded={isOpen}
 				sx={{
 					minHeight: 44,
