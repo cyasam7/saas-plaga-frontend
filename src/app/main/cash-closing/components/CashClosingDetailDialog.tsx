@@ -8,7 +8,6 @@ import {
 	DialogContent,
 	DialogTitle,
 	IconButton,
-	Paper,
 	Stack,
 	Typography
 } from '@mui/material';
@@ -48,7 +47,7 @@ function CashClosingDetailDialog({ cashClosingId, onClose }: CashClosingDetailDi
 				open={isOpen}
 				onClose={onClose}
 				fullWidth
-				maxWidth="md"
+				maxWidth="lg"
 			>
 				<DialogTitle sx={{ pb: 1 }}>
 					<Stack
@@ -115,12 +114,6 @@ function CashClosingDetailDialog({ cashClosingId, onClose }: CashClosingDetailDi
 						<Stack spacing={3}>
 							<CashClosingSummary cashClosing={cashClosing} />
 
-							{cashClosing.notes && (
-								<Typography variant="body2">
-									<b>Nota del técnico:</b> {cashClosing.notes}
-								</Typography>
-							)}
-
 							<Stack spacing={1}>
 								<Typography variant="subtitle2">Órdenes ({ordersCount})</Typography>
 								<CashClosingOrdersTable
@@ -139,34 +132,6 @@ function CashClosingDetailDialog({ cashClosingId, onClose }: CashClosingDetailDi
 										travelExpenses={cashClosing.travelExpenses}
 										travelExpensesTotal={cashClosing.totals.travelExpenses}
 									/>
-								</Stack>
-							)}
-
-							{cashClosing.confirmation && (
-								<Stack spacing={1}>
-									<Typography variant="subtitle2">Confirmación</Typography>
-									<Paper
-										variant="outlined"
-										sx={{ p: 2 }}
-									>
-										<Typography
-											variant="body2"
-											color="text.secondary"
-										>
-											{dayjs(cashClosing.confirmation.confirmedAt).format(DATE_TIME_FORMAT)}
-											{cashClosing.confirmation.confirmedByName
-												? ` · ${cashClosing.confirmation.confirmedByName}`
-												: ''}
-										</Typography>
-										{cashClosing.confirmation.officeNotes && (
-											<Typography
-												variant="body2"
-												sx={{ mt: 1, whiteSpace: 'pre-line' }}
-											>
-												{cashClosing.confirmation.officeNotes}
-											</Typography>
-										)}
-									</Paper>
 								</Stack>
 							)}
 						</Stack>
