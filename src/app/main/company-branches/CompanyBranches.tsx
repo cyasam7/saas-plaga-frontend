@@ -1,16 +1,12 @@
 import { useState } from 'react';
-import { Button, Chip, Stack, Typography } from '@mui/material';
-import { Add, Delete, Edit, StoreOutlined } from '@mui/icons-material';
-import { DataGrid, GridActionsCellItem, GridColDef } from '@mui/x-data-grid';
+import { Button } from '@mui/material';
+import { Add } from '@mui/icons-material';
 
 import PageLayout from 'app/core/page/PageLayout';
 import SimpleHeader from 'app/shared/components/SimpleHeader';
-import PageContentCard from 'app/shared/components/PageContentCard/PageContentCard';
-import EmptyState from 'app/shared/components/EmptyState/EmptyState';
 import SearchField from 'app/shared/components/SearchField/SearchField';
 import { useGlobalDialog } from 'app/shared/components/GlobalDialog/GlobalDialogContext';
 import { displayToast } from 'app/core/feedback/toast';
-import { LIST_DATA_GRID_SX } from 'src/app/shared/constants/dataGrid';
 import useDebounce from 'src/app/shared/hooks/useDebounce';
 import useFilterParams from 'src/app/shared/hooks/useFilterParams';
 import useQueryInvalidator from 'src/app/shared/hooks/useQueryInvalidator';
@@ -22,6 +18,7 @@ import {
 import { useMutationDeleteCompanyBranch } from 'src/app/requests/company-branches/useMutationDeleteCompanyBranch';
 
 import CompanyBranchDialog from './components/CompanyBranchDialog/CompanyBranchDialog';
+import CompanyBranchesTable from './components/CompanyBranchesTable/CompanyBranchesTable';
 
 const COMPANY_BRANCH_FILTER_KEYS = ['search'] as const;
 const SEARCH_DEBOUNCE_MS = 400;
@@ -66,87 +63,6 @@ function CompanyBranches() {
 		});
 	}
 
-	const columns: GridColDef<ICompanyBranchesResponse[number]>[] = [
-		{
-			field: 'name',
-			headerName: 'Nombre',
-			flex: 1,
-			minWidth: 180,
-			disableColumnMenu: true,
-			renderCell: ({ row: companyBranch }) => (
-				<Stack
-					direction="row"
-					alignItems="center"
-					spacing={1}
-					sx={{ minWidth: 0, height: '100%' }}
-				>
-					<Typography
-						variant="body2"
-						noWrap
-					>
-						{companyBranch.name}
-					</Typography>
-					{companyBranch.isMain && (
-						<Chip
-							label="Matriz"
-							size="small"
-							color="primary"
-							variant="outlined"
-						/>
-					)}
-				</Stack>
-			)
-		},
-		{
-			field: 'address',
-			headerName: 'Dirección',
-			flex: 2,
-			minWidth: 240,
-			disableColumnMenu: true,
-			renderCell: ({ row: companyBranch }) =>
-				companyBranch.address || (
-					<Typography
-						variant="body2"
-						color="text.secondary"
-						sx={{ lineHeight: 'inherit' }}
-					>
-						Sin dirección
-					</Typography>
-				)
-		},
-		{
-			field: 'actions',
-			headerName: 'Acciones',
-			type: 'actions',
-			width: 110,
-			getActions: ({ row: companyBranch }) => {
-				const editAction = (
-					<GridActionsCellItem
-						key="edit"
-						label="Editar"
-						icon={<Edit />}
-						onClick={() => handleOpenCompanyBranchDialog(companyBranch.id)}
-					/>
-				);
-
-				// La matriz no se puede eliminar (el API responde 409).
-				if (companyBranch.isMain) return [editAction];
-
-				return [
-					editAction,
-					<GridActionsCellItem
-						key="delete"
-						label="Eliminar"
-						icon={<Delete />}
-						onClick={() => handleDeleteCompanyBranch(companyBranch)}
-					/>
-				];
-			}
-		}
-	];
-
-	const isEmpty = !isLoading && companyBranches.length === 0;
-
 	return (
 		<PageLayout
 			scroll="content"
@@ -169,57 +85,28 @@ function CompanyBranches() {
 				/>
 			}
 			content={
-				<div className="p-16 sm:p-24 w-full flex flex-col flex-1 min-h-full">
+				<div className="p-16 sm:p-24 w-full flex flex-col flex-1 h-full">
 					<CompanyBranchDialog
 						open={isCompanyBranchDialogOpen}
 						companyBranchId={editingCompanyBranchId}
 						onClose={handleCloseCompanyBranchDialog}
 					/>
-					<PageContentCard
+					<CompanyBranchesTable
 						filters={
 							<SearchField
 								placeholder="Buscar por nombre o dirección"
 								ariaLabel="Buscar sucursales"
 								value={filters.search}
 								onChange={(nextSearch) => setFilters({ search: nextSearch })}
-								sx={{ width: { xs: '100%', sm: 300 } }}
+								sx={{ width: { xs: '100%', sm: 300 }, mb: 2 }}
 							/>
 						}
-						footer={
-							companyBranches.length > 0 && (
-								<Typography
-									variant="caption"
-									color="text.secondary"
-								>
-									{companyBranches.length} {companyBranches.length === 1 ? 'sucursal' : 'sucursales'}
-								</Typography>
-							)
-						}
-						sx={{ flex: 1, minHeight: 0 }}
-					>
-						{isEmpty ? (
-							<EmptyState
-								icon={StoreOutlined}
-								title="Sin sucursales"
-								description={
-									search
-										? 'No hay sucursales que coincidan con la búsqueda.'
-										: 'Aún no hay sucursales. Crea la primera con "Nueva sucursal".'
-								}
-							/>
-						) : (
-							<DataGrid
-								autoHeight
-								hideFooter
-								rows={companyBranches}
-								loading={isLoading}
-								columns={columns}
-								density="comfortable"
-								disableRowSelectionOnClick
-								sx={LIST_DATA_GRID_SX}
-							/>
-						)}
-					</PageContentCard>
+						companyBranches={companyBranches}
+						isLoading={isLoading}
+						hasSearch={Boolean(search)}
+						onEditCompanyBranch={handleOpenCompanyBranchDialog}
+						onDeleteCompanyBranch={handleDeleteCompanyBranch}
+					/>
 				</div>
 			}
 		/>

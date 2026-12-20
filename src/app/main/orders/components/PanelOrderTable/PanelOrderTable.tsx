@@ -4,7 +4,7 @@ import { Box, Typography } from '@mui/material';
 import AssignmentIndIcon from '@mui/icons-material/AssignmentInd';
 import { Block, Delete, EventRepeat, ReceiptLong } from '@mui/icons-material';
 import EmptyState from 'app/shared/components/EmptyState/EmptyState';
-import { LIST_DATA_GRID_SX } from 'src/app/shared/constants/dataGrid';
+import { BORDERED_LIST_DATA_GRID_SX, LIST_DATA_GRID_SX } from 'src/app/shared/constants/dataGrid';
 import { formatCurrency } from 'src/app/shared/constants/formatCurrency';
 import { useAuth } from 'src/app/core/auth/AuthRouteProvider';
 import { IOrdersDatagridResponse } from 'src/app/requests/orders/useQueryOrdersDatagrid';
@@ -161,12 +161,7 @@ function PanelOrderTable({
 				slotProps={{ footer: { totalPrice, shownCount: orders.length, totalCount } }}
 				sx={{
 					...LIST_DATA_GRID_SX,
-					flex: 1,
-					minHeight: 400,
-					border: 1,
-					borderColor: 'divider',
-					borderRadius: 2,
-					backgroundColor: 'background.paper',
+					...BORDERED_LIST_DATA_GRID_SX,
 					'& [data-field="client"]': { pl: 2.5 },
 					'& [data-field="actions"]': { pr: 2 }
 				}}
