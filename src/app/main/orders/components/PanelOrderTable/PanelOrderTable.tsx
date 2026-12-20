@@ -166,7 +166,9 @@ function PanelOrderTable({
 					border: 1,
 					borderColor: 'divider',
 					borderRadius: 2,
-					backgroundColor: 'background.paper'
+					backgroundColor: 'background.paper',
+					'& [data-field="client"]': { pl: 2.5 },
+					'& [data-field="actions"]': { pr: 2 }
 				}}
 			/>
 		</>

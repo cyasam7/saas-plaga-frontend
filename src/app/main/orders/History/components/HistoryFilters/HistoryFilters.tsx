@@ -53,7 +53,7 @@ function HistoryFilters({
 				label="Desde"
 				value={filters.dateFrom ? dayjs(filters.dateFrom) : null}
 				onChange={handleDateChange('dateFrom')}
-				slotProps={{ textField: { size: 'small' }, field: { clearable: true } }}
+				slotProps={{ textField: { size: 'small', variant: 'filled' }, field: { clearable: true } }}
 			/>
 
 			<DatePicker
@@ -61,7 +61,7 @@ function HistoryFilters({
 				value={filters.dateTo ? dayjs(filters.dateTo) : null}
 				minDate={filters.dateFrom ? dayjs(filters.dateFrom) : undefined}
 				onChange={handleDateChange('dateTo')}
-				slotProps={{ textField: { size: 'small' }, field: { clearable: true } }}
+				slotProps={{ textField: { size: 'small', variant: 'filled' }, field: { clearable: true } }}
 			/>
 
 			<Autocomplete
@@ -75,6 +75,7 @@ function HistoryFilters({
 					<TextField
 						{...params}
 						label="Estatus"
+						variant="filled"
 					/>
 				)}
 				sx={{ minWidth: 240 }}
@@ -87,6 +88,7 @@ function HistoryFilters({
 				value={filters.clientType ?? ''}
 				onChange={(e) => onFilterChange('clientType', (e.target.value || null) as EClientType | null)}
 				sx={{ minWidth: 160 }}
+				variant="filled"
 			>
 				<MenuItem value="">Todos</MenuItem>
 				{clientTypeOptions.map((option) => (
