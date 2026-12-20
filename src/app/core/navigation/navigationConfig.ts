@@ -90,14 +90,14 @@ const navigationConfig: INavItem[] = [
 		id: 'dashboards',
 		title: 'Métricas',
 		type: 'group',
-		auth: ['staff'],
+		auth: ['staff', 'coordinator'],
 		children: [
 			{
 				id: 'dashboards-sales',
 				title: 'Ventas',
 				type: 'item',
 				icon: TrendingUpOutlinedIcon,
-				auth: ['staff'],
+				auth: ['staff', 'coordinator'],
 				url: '/dashboards/sales'
 			},
 			{

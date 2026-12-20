@@ -36,7 +36,7 @@ describe('filterNavigationByRole', () => {
 		]);
 	});
 
-	it('shows the coordinator the clients and orders of the real sidebar, not users or settings', () => {
+	it('shows the coordinator the clients, orders and sales metrics of the real sidebar, not users or settings', () => {
 		expect(getVisibleIds(filterNavigationByRole(navigationConfig, ['coordinator']))).toEqual([
 			'operations',
 			'orders',
@@ -46,7 +46,9 @@ describe('filterNavigationByRole', () => {
 			'cash-closing',
 			'clients',
 			'clients-business',
-			'clients-individual'
+			'clients-individual',
+			'dashboards',
+			'dashboards-sales'
 		]);
 	});
 

@@ -17,6 +17,16 @@ export enum EPaymentMethod {
   NOT_COLLECTED = 'NOT_COLLECTED'
 }
 
+/** Motivo por el que se canceló una orden (`ECancelReason` en `api/.../orders/domain/OrderEntity.ts`). */
+export enum ECancelReason {
+  CLIENT_CANCELLED = 'CLIENT_CANCELLED',
+  CLIENT_ABSENT = 'CLIENT_ABSENT',
+  CLIENT_RESCHEDULED = 'CLIENT_RESCHEDULED',
+  ADDRESS_NOT_FOUND = 'ADDRESS_NOT_FOUND',
+  ACCESS_DENIED = 'ACCESS_DENIED',
+  OTHER = 'OTHER'
+}
+
 /** Filtro de día de GET /order/datagrid (`EOrdersDayFilter` en `api/.../orders/domain/OrderEntity.ts`). */
 export enum EOrdersDayFilter {
   ALL = 'all',
