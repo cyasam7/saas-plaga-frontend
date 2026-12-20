@@ -56,6 +56,7 @@ function UserMenu() {
 						color="text.secondary"
 					>
 						{ROLE_LABEL_BY_TEMPLATE_ROLE[user.role?.toString() ?? ''] ?? user.role?.toString()}
+						{user.data.companyBranchName && ` · ${user.data.companyBranchName}`}
 					</Typography>
 				</div>
 

@@ -9,7 +9,6 @@ import Navigation from 'app/core/navigation/Navigation';
 import { navbarTheme } from 'app/core/theme/theme';
 import { useLayout } from './LayoutContext';
 import NavbarToggleButton from './NavbarToggleButton';
-import UserNavbarHeader from './UserNavbarHeader';
 
 const NAVBAR_WIDTH = 280;
 
@@ -38,7 +37,6 @@ function NavbarContent(props: NavbarContentProps) {
 			</div>
 
 			<div className="flex min-h-0 flex-1 flex-col overflow-y-auto overflow-x-hidden overscroll-contain">
-				<UserNavbarHeader />
 				<Navigation onItemClick={onItemClick} />
 			</div>
 		</Box>
