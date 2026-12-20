@@ -1,4 +1,4 @@
-import { Autocomplete, Button, IconButton, Stack, TextField, Typography } from '@mui/material';
+import { Autocomplete, Button, IconButton, Stack, TextField, Typography, Paper } from '@mui/material';
 import { ArrowBack, ChevronLeft, ChevronRight } from '@mui/icons-material';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -6,7 +6,7 @@ import dayjs from 'dayjs';
 
 import PageLayout from 'app/core/page/PageLayout';
 import SimpleHeader from 'app/shared/components/SimpleHeader';
-import PageContentCard from 'app/shared/components/PageContentCard/PageContentCard';
+import { BORDERED_PANEL_SX } from 'src/app/shared/constants/borderedPanel';
 import { useQueryOrdersCalendar } from 'src/app/requests/orders/useQueryOrdersCalendar';
 
 import { EStatusOrder } from 'src/app/requests/orders/types';
@@ -64,78 +64,78 @@ function OrdersCalendar() {
 				/>
 			}
 			content={
-				<div className="p-16 sm:p-24 w-full flex flex-col flex-1 min-h-0">
-					<PageContentCard
-						filters={
-							<Stack
-								direction={{ xs: 'column', sm: 'row' }}
-								alignItems={{ xs: 'stretch', sm: 'center' }}
-								justifyContent="space-between"
-								spacing={2}
+				<div className="p-16 sm:p-24 w-full flex flex-col flex-1 h-full">
+					<Stack
+						direction={{ xs: 'column', sm: 'row' }}
+						alignItems={{ xs: 'stretch', sm: 'center' }}
+						justifyContent="space-between"
+						spacing={2}
+						sx={{ mb: 2 }}
+					>
+						<Stack
+							direction="row"
+							alignItems="center"
+							spacing={1}
+						>
+							<IconButton
+								aria-label="Semana anterior"
+								onClick={() => setWeekStart(weekStart.subtract(1, 'week'))}
 							>
-								<Stack
-									direction="row"
-									alignItems="center"
-									spacing={1}
-								>
-									<IconButton
-										aria-label="Semana anterior"
-										onClick={() => setWeekStart(weekStart.subtract(1, 'week'))}
-									>
-										<ChevronLeft />
-									</IconButton>
-									<Typography
-										fontWeight={600}
-										sx={{ minWidth: 170, textAlign: 'center' }}
-									>
-										{weekLabel}
-									</Typography>
-									<IconButton
-										aria-label="Semana siguiente"
-										onClick={() => setWeekStart(weekStart.add(1, 'week'))}
-									>
-										<ChevronRight />
-									</IconButton>
-									<Button
-										size="small"
-										disabled={isCurrentWeek}
-										onClick={() => setWeekStart(dayjs().startOf('week'))}
-									>
-										Esta semana
-									</Button>
-								</Stack>
-								<Stack
-									direction={{ xs: 'column', sm: 'row' }}
-									spacing={2}
-								>
-									<Autocomplete
-										multiple
-										size="small"
-										options={OPERATIONAL_STATUSES}
-										value={statuses}
-										getOptionLabel={translateOrderStatus}
-										onChange={(_, selectedStatuses) => setStatuses(selectedStatuses as EStatusOrder[])}
-										renderInput={(params) => (
-											<TextField
-												{...params}
-												label="Estatus"
-												placeholder={statuses.length ? undefined : 'Todos'}
-											/>
-										)}
-										sx={{ minWidth: 240 }}
+								<ChevronLeft />
+							</IconButton>
+							<Typography
+								fontWeight={600}
+								sx={{ minWidth: 170, textAlign: 'center' }}
+							>
+								{weekLabel}
+							</Typography>
+							<IconButton
+								aria-label="Semana siguiente"
+								onClick={() => setWeekStart(weekStart.add(1, 'week'))}
+							>
+								<ChevronRight />
+							</IconButton>
+							<Button
+								size="small"
+								disabled={isCurrentWeek}
+								onClick={() => setWeekStart(dayjs().startOf('week'))}
+							>
+								Esta semana
+							</Button>
+						</Stack>
+						<Stack
+							direction={{ xs: 'column', sm: 'row' }}
+							spacing={2}
+						>
+							<Autocomplete
+								multiple
+								size="small"
+								options={OPERATIONAL_STATUSES}
+								value={statuses}
+								getOptionLabel={translateOrderStatus}
+								onChange={(_, selectedStatuses) => setStatuses(selectedStatuses as EStatusOrder[])}
+								renderInput={(params) => (
+									<TextField
+										{...params}
+										label="Estatus"
+										placeholder={statuses.length ? undefined : 'Todos'}
 									/>
-									<FumigatorFilter
-										value={fumigatorId}
-										onChange={setFumigatorId}
-									/>
-									<CompanyBranchFilter
-										value={companyBranchId}
-										onChange={setCompanyBranchId}
-									/>
-								</Stack>
-							</Stack>
-						}
-						sx={{ flex: 1, minHeight: 0 }}
+								)}
+								sx={{ minWidth: 240 }}
+							/>
+							<FumigatorFilter
+								value={fumigatorId}
+								onChange={setFumigatorId}
+							/>
+							<CompanyBranchFilter
+								value={companyBranchId}
+								onChange={setCompanyBranchId}
+							/>
+						</Stack>
+					</Stack>
+					<Paper
+						elevation={0}
+						sx={{ ...BORDERED_PANEL_SX, minHeight: 0, display: 'flex', flexDirection: 'column', p: { xs: 2, sm: 3 } }}
 					>
 						<WeekCalendar
 							weekStart={weekStart}
@@ -143,7 +143,7 @@ function OrdersCalendar() {
 							onOrderClick={setSelectedOrderId}
 							showCompanyBranch={canSeeCompanyBranch}
 						/>
-					</PageContentCard>
+					</Paper>
 					<OrderDetailDialog
 						id={selectedOrderId}
 						open={Boolean(selectedOrderId)}

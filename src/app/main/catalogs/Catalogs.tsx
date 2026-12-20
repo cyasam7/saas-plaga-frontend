@@ -1,7 +1,8 @@
 import React from 'react';
 import Tabs from '@mui/material/Tabs';
 import Tab from '@mui/material/Tab';
-import PageContentCard from 'app/shared/components/PageContentCard/PageContentCard';
+import Paper from '@mui/material/Paper';
+import { BORDERED_PANEL_SX } from 'src/app/shared/constants/borderedPanel';
 import PageLayout from 'app/core/page/PageLayout';
 
 import TabPanel from './components/TabPanel';
@@ -25,6 +26,7 @@ export default function CatalogsV2() {
 
 	return (
 		<PageLayout
+			scroll="content"
 			header={
 				<SimpleHeader
 					title="Catálogos"
@@ -32,23 +34,23 @@ export default function CatalogsV2() {
 				/>
 			}
 			content={
-				<div className="p-16 sm:p-24 w-full">
-					<PageContentCard
-						filters={
-							<Tabs
-								value={tabValue}
-								onChange={handleTabChange}
-								variant="scrollable"
-								scrollButtons={false}
-								aria-label="catálogos tabs"
-							>
-								<Tab label="Tipos de Servicio" />
-								<Tab label="Tipos de Aplicación" />
-								<Tab label="Productos y Dosis" />
-								<Tab label="Tipos de Plagas" />
-							</Tabs>
-						}
-						sx={{ height: 'calc(100vh - 240px)', overflowY: 'auto' }}
+				<div className="p-16 sm:p-24 w-full flex flex-col flex-1 h-full">
+					<Tabs
+						value={tabValue}
+						onChange={handleTabChange}
+						variant="scrollable"
+						scrollButtons={false}
+						aria-label="catálogos tabs"
+						sx={{ mb: 2 }}
+					>
+						<Tab label="Tipos de Servicio" />
+						<Tab label="Tipos de Aplicación" />
+						<Tab label="Productos y Dosis" />
+						<Tab label="Tipos de Plagas" />
+					</Tabs>
+					<Paper
+						elevation={0}
+						sx={{ ...BORDERED_PANEL_SX, minHeight: 0, overflowY: 'auto', p: { xs: 2, sm: 3 } }}
 					>
 						<TabPanel value={tabValue} index={0}>
 							<ServiceTypes />
@@ -62,7 +64,7 @@ export default function CatalogsV2() {
 						<TabPanel value={tabValue} index={3}>
 							<PestTypes />
 						</TabPanel>
-					</PageContentCard>
+					</Paper>
 				</div>
 			}
 		/>

@@ -14,6 +14,7 @@ import {
   DialogContent,
   DialogActions,
   Typography,
+  Paper,
 } from '@mui/material';
 import { Search, Edit, Delete, Add, People } from '@mui/icons-material';
 import { ClientType } from 'src/app/requests/clients/types';
@@ -23,7 +24,7 @@ import { NewClientForm } from '../../Forms/NewClientForm';
 import { FormClientValues } from '../../Forms/NewClientForm/types';
 import { clientToFormValues } from '../../Forms/NewClientForm/mapper';
 import { ClientCard } from '../../Cards/ClientCard';
-import PageContentCard from 'app/shared/components/PageContentCard/PageContentCard';
+import { BORDERED_PANEL_SX } from 'src/app/shared/constants/borderedPanel';
 import EmptyState from 'app/shared/components/EmptyState/EmptyState';
 import SearchField from 'app/shared/components/SearchField/SearchField';
 import useTabParam from 'src/app/shared/hooks/useTabParam';
@@ -107,109 +108,113 @@ export function ClientList({ clients, onSaveClient, onDeleteClient }: ClientList
   const showNoResults = clients.length > 0 && filteredClients.length === 0;
 
   return (
-    <PageContentCard
-      sx={{ flex: 1 }}
-      filters={
-        !showEmptyState && (
-          <Box
-            sx={{
-              display: 'flex',
-              flexDirection: { xs: 'column', sm: 'row' },
-              gap: 1.5,
-              alignItems: { xs: 'stretch', sm: 'center' },
-              justifyContent: 'space-between'
-            }}
-          >
-            <Box sx={{ display: 'flex', gap: 1.5, flexDirection: { xs: 'column', sm: 'row' }, flex: 1 }}>
-              <SearchField
-                placeholder="Buscar por nombre, correo o teléfono"
-                ariaLabel="Buscar clientes"
-                value={searchTerm}
-                onChange={(nextSearchTerm) => setFilters({ search: nextSearchTerm })}
-                sx={{ width: { xs: '100%', sm: 300 } }}
-              />
-              <Tabs
-                value={activeTab}
-                onChange={handleTabChange}
-                sx={{
-                  minHeight: '40px',
-                  '.MuiTab-root': { minHeight: '40px' }
-                }}
-              >
-                <Tab
-                  label="Todos"
-                  value="all"
-                />
-                <Tab
-                  label="Empresas (B2B)"
-                  value="business"
-                />
-                <Tab
-                  label="Residencial"
-                  value="individual"
-                />
-              </Tabs>
-            </Box>
-            <Button
-              variant="contained"
-              color="primary"
-              startIcon={<Add />}
-              onClick={() => setShowSaveClientForm(true)}
-              sx={{ fontWeight: 600 }}
+    <>
+      {!showEmptyState && (
+        <Box
+          sx={{
+            display: 'flex',
+            flexDirection: { xs: 'column', sm: 'row' },
+            gap: 1.5,
+            alignItems: { xs: 'stretch', sm: 'center' },
+            justifyContent: 'space-between',
+            mb: 2
+          }}
+        >
+          <Box sx={{ display: 'flex', gap: 1.5, flexDirection: { xs: 'column', sm: 'row' }, flex: 1 }}>
+            <SearchField
+              placeholder="Buscar por nombre, correo o teléfono"
+              ariaLabel="Buscar clientes"
+              value={searchTerm}
+              onChange={(nextSearchTerm) => setFilters({ search: nextSearchTerm })}
+              sx={{ width: { xs: '100%', sm: 300 } }}
+            />
+            <Tabs
+              value={activeTab}
+              onChange={handleTabChange}
+              sx={{
+                minHeight: '40px',
+                '.MuiTab-root': { minHeight: '40px' }
+              }}
             >
-              Nuevo cliente
-            </Button>
+              <Tab
+                label="Todos"
+                value="all"
+              />
+              <Tab
+                label="Empresas (B2B)"
+                value="business"
+              />
+              <Tab
+                label="Residencial"
+                value="individual"
+              />
+            </Tabs>
           </Box>
-        )
-      }
-      footer={
-        !showEmptyState && (
+          <Button
+            variant="contained"
+            color="primary"
+            startIcon={<Add />}
+            onClick={() => setShowSaveClientForm(true)}
+            sx={{ fontWeight: 600 }}
+          >
+            Nuevo cliente
+          </Button>
+        </Box>
+      )}
+
+      {showEmptyState || showNoResults ? (
+        <Paper
+          elevation={0}
+          sx={{ ...BORDERED_PANEL_SX, display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+        >
+          {showEmptyState ? (
+            <EmptyState
+              icon={People}
+              title="No hay clientes"
+              description="Comienza agregando tu primer cliente."
+              action={
+                <Button
+                  variant="contained"
+                  color="primary"
+                  startIcon={<Add />}
+                  onClick={() => setShowSaveClientForm(true)}
+                  sx={{ fontWeight: 600 }}
+                >
+                  Nuevo cliente
+                </Button>
+              }
+            />
+          ) : (
+            <EmptyState
+              icon={Search}
+              title="No se encontraron resultados"
+              description="Intenta con otros términos de búsqueda o filtros."
+            />
+          )}
+        </Paper>
+      ) : (
+        <>
+          <Grid container spacing={3}>
+            {filteredClients.map((client) => (
+              <Grid
+                item
+                xs={12}
+                md={6}
+                lg={4}
+                key={client.id}
+              >
+                <ClientCard client={client} onMenuOpen={handleMenuOpen} />
+              </Grid>
+            ))}
+          </Grid>
           <Typography
             variant="caption"
             color="text.secondary"
+            sx={{ mt: 2 }}
           >
             Mostrando {filteredClients.length} de {clients.length} clientes
           </Typography>
-        )
-      }
-    >
-      {showEmptyState ? (
-        <EmptyState
-          icon={People}
-          title="No hay clientes"
-          description="Comienza agregando tu primer cliente."
-          action={
-            <Button
-              variant="contained"
-              color="primary"
-              startIcon={<Add />}
-              onClick={() => setShowSaveClientForm(true)}
-              sx={{ fontWeight: 600 }}
-            >
-              Nuevo cliente
-            </Button>
-          }
-        />
-      ) : showNoResults ? (
-        <EmptyState
-          icon={Search}
-          title="No se encontraron resultados"
-          description="Intenta con otros términos de búsqueda o filtros."
-        />
-      ) : (
-        <Grid container spacing={3} sx={{ pt: 1 }}>
-          {filteredClients.map((client) => (
-            <Grid
-              item
-              xs={12}
-              md={6}
-              lg={4}
-              key={client.id}
-            >
-              <ClientCard client={client} onMenuOpen={handleMenuOpen} />
-            </Grid>
-          ))}
-        </Grid>
+        </>
       )}
 
       <Menu
@@ -252,6 +257,6 @@ export function ClientList({ clients, onSaveClient, onDeleteClient }: ClientList
           </Button>
         </DialogActions>
       </Dialog>
-    </PageContentCard>
+    </>
   );
 } 

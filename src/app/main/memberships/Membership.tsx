@@ -1,9 +1,9 @@
-import { DataGrid, GridActionsCellItem, GridColDef } from '@mui/x-data-grid';
+import { DataGrid, GridActionsCellItem, GridColDef, GridOverlay } from '@mui/x-data-grid';
 import { Button } from '@mui/material';
-import PageContentCard from 'app/shared/components/PageContentCard/PageContentCard';
-import { LIST_DATA_GRID_SX } from 'src/app/shared/constants/dataGrid';
+import EmptyState from 'app/shared/components/EmptyState/EmptyState';
+import { BORDERED_LIST_DATA_GRID_SX, LIST_DATA_GRID_SX } from 'src/app/shared/constants/dataGrid';
 import PageLayout from 'app/core/page/PageLayout';
-import { Add } from '@mui/icons-material';
+import { Add, CardMembership } from '@mui/icons-material';
 import SimpleHeader from 'app/shared/components/SimpleHeader';
 import { useQueryMembershipsDatagrid } from 'src/app/requests/memberships/useQueryMembershipsDatagrid';
 import { useMutationChangeMembershipIsActive } from 'src/app/requests/memberships/useMutationChangeMembershipIsActive';
@@ -12,6 +12,18 @@ import dayjs from 'dayjs';
 import { DATE_FORMAT } from 'src/app/shared/constants/dateFormat';
 import DialogMembership from './components/DialogMembership/DialogMembership';
 import { useState } from 'react';
+
+function MembershipsNoRowsOverlay() {
+	return (
+		<GridOverlay>
+			<EmptyState
+				icon={CardMembership}
+				title="Sin membresías"
+				description='Aún no hay membresías. Crea la primera con "Nueva membresía".'
+			/>
+		</GridOverlay>
+	);
+}
 
 function Order() {
 	const {
@@ -70,6 +82,7 @@ function Order() {
 
 	return (
 		<PageLayout
+			scroll="content"
 			header={
 				<SimpleHeader
 					title="Membresías"
@@ -89,28 +102,27 @@ function Order() {
 				/>
 			}
 			content={
-				<div className="p-16 sm:p-24 w-full">
+				<div className="p-16 sm:p-24 w-full flex flex-col flex-1 h-full">
 					<DialogMembership
 						onSubmit={() => refetch()}
 						open={openCreateMembershipDialog}
 						onClose={() => setOpenCreateMembershipDialog(false)}
 					/>
-					<PageContentCard sx={{ height: 'calc(100vh - 240px)' }}>
-						<DataGrid
-							hideFooterPagination
-							loading={isLoading}
-							rows={data}
-							columns={columns}
-							initialState={{
-								pagination: {
-									paginationModel: { pageSize: 10 }
-								}
-							}}
-							pageSizeOptions={[5, 10, 25]}
-							getRowHeight={() => 'auto'}
-							sx={{ ...LIST_DATA_GRID_SX, flex: 1, minHeight: 0 }}
-						/>
-					</PageContentCard>
+					<DataGrid
+						hideFooterPagination
+						loading={isLoading}
+						rows={data}
+						columns={columns}
+						initialState={{
+							pagination: {
+								paginationModel: { pageSize: 10 }
+							}
+						}}
+						pageSizeOptions={[5, 10, 25]}
+						getRowHeight={() => 'auto'}
+						slots={{ noRowsOverlay: MembershipsNoRowsOverlay }}
+						sx={{ ...LIST_DATA_GRID_SX, ...BORDERED_LIST_DATA_GRID_SX }}
+					/>
 				</div>
 			}
 		/>

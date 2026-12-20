@@ -14,6 +14,7 @@ import { TaskAlt } from '@mui/icons-material';
 import dayjs from 'dayjs';
 
 import EmptyState from 'app/shared/components/EmptyState/EmptyState';
+import { BORDERED_PANEL_SX } from 'src/app/shared/constants/borderedPanel';
 import { DATE_TIME_FORMAT } from 'src/app/shared/constants/dateFormat';
 import { useQueryPendingCashByFumigator } from 'src/app/requests/cash-closing/useQueryPendingCashByFumigator';
 
@@ -27,16 +28,6 @@ export interface PendingCashTabProps {
 
 const NUMBER_CELL_SX = { textAlign: 'right', fontVariantNumeric: 'tabular-nums' } as const;
 
-// Same frame as the list grids: the table is the page's card.
-const BORDERED_PANEL_SX = {
-  flex: 1,
-  border: 1,
-  borderColor: 'divider',
-  borderRadius: 2,
-  backgroundColor: 'background.paper',
-  overflow: 'hidden'
-} as const;
-
 /** Técnicos con órdenes cobradas que aún no entregan en un corte: a quién pedirle el corte. */
 function PendingCashTab({ filters, companyBranchId }: PendingCashTabProps) {
   const { data: pendingCashByFumigator = [], isLoading } = useQueryPendingCashByFumigator({
@@ -48,7 +39,7 @@ function PendingCashTab({ filters, companyBranchId }: PendingCashTabProps) {
       {filters}
       <Paper
         elevation={0}
-        sx={BORDERED_PANEL_SX}
+        sx={{ ...BORDERED_PANEL_SX, overflow: 'hidden' }}
       >
         {isLoading && (
           <Box sx={{ display: 'flex', justifyContent: 'center', py: 6 }}>

@@ -3,6 +3,7 @@ import { Box, CircularProgress, Paper, Typography } from '@mui/material';
 import { FileDownload, ReceiptLong, Visibility } from '@mui/icons-material';
 import { DataGrid, GridActionsCellItem, GridColDef, GridFooterContainer, gridClasses } from '@mui/x-data-grid';
 import EmptyState from 'app/shared/components/EmptyState/EmptyState';
+import { BORDERED_PANEL_SX } from 'src/app/shared/constants/borderedPanel';
 import { LIST_DATA_GRID_SX } from 'src/app/shared/constants/dataGrid';
 import { useAuth } from 'src/app/core/auth/AuthRouteProvider';
 import { EStatusOrder } from 'src/app/requests/orders/types';
@@ -21,14 +22,6 @@ declare module '@mui/x-data-grid' {
 }
 
 const CAN_GENERATE_REPORT_STATUSES = [EStatusOrder.DONE, EStatusOrder.FINISHED];
-
-const BORDERED_PANEL_SX = {
-	flex: 1,
-	border: 1,
-	borderColor: 'divider',
-	borderRadius: 2,
-	backgroundColor: 'background.paper'
-} as const;
 
 interface OrdersHistoryTableProps {
 	/** Filter bar shown above the grid. */

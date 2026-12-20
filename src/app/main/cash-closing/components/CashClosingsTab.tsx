@@ -4,6 +4,7 @@ import { PointOfSaleOutlined } from '@mui/icons-material';
 import { DataGrid, GridFooterContainer, gridClasses } from '@mui/x-data-grid';
 
 import EmptyState from 'app/shared/components/EmptyState/EmptyState';
+import { BORDERED_PANEL_SX } from 'src/app/shared/constants/borderedPanel';
 import { useAuth } from 'src/app/core/auth/AuthRouteProvider';
 import { LIST_DATA_GRID_SX } from 'src/app/shared/constants/dataGrid';
 
@@ -23,15 +24,6 @@ declare module '@mui/x-data-grid' {
 		isOwnCompanyBranchOnly: boolean;
 	}
 }
-
-// Grows with the page (`autoHeight`) instead of filling it: the next page loads when the footer scrolls into view.
-const BORDERED_PANEL_SX = {
-	flex: 1,
-	border: 1,
-	borderColor: 'divider',
-	borderRadius: 2,
-	backgroundColor: 'background.paper'
-} as const;
 
 export interface CashClosingsTabProps {
 	/** Filter bar shown above the grid. */
@@ -103,6 +95,7 @@ function CashClosingsTab({ filters, queryFilters }: CashClosingsTabProps) {
 				</Paper>
 			) : (
 				<DataGrid
+					// Grows with the page instead of filling it: the next page loads when the footer scrolls into view.
 					autoHeight
 					disableRowSelectionOnClick
 					onRowClick={({ row }) => setSelectedCashClosingId(row.id)}
