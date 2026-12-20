@@ -31,7 +31,7 @@ function CashClosingsFilters({ filters, hasActiveFilters, onFilterChange, onClea
 				onChange={(value: Dayjs | null) =>
 					onFilterChange('dateFrom', value?.isValid() ? value.startOf('day').toISOString() : null)
 				}
-				slotProps={{ textField: { size: 'small' }, field: { clearable: true } }}
+				slotProps={{ textField: { size: 'small', variant: 'filled' }, field: { clearable: true } }}
 			/>
 
 			<DatePicker
@@ -42,13 +42,14 @@ function CashClosingsFilters({ filters, hasActiveFilters, onFilterChange, onClea
 				onChange={(value: Dayjs | null) =>
 					onFilterChange('dateTo', value?.isValid() ? value.endOf('day').toISOString() : null)
 				}
-				slotProps={{ textField: { size: 'small' }, field: { clearable: true } }}
+				slotProps={{ textField: { size: 'small', variant: 'filled' }, field: { clearable: true } }}
 			/>
 
 			<TextField
 				select
 				label="Estado"
 				size="small"
+				variant="filled"
 				value={filters.status ?? ''}
 				onChange={(event) => onFilterChange('status', (event.target.value || null) as ECashClosingStatus | null)}
 				sx={{ minWidth: 170 }}

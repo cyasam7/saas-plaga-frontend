@@ -3,7 +3,6 @@ import { Tab, Tabs } from '@mui/material';
 
 import PageLayout from 'app/core/page/PageLayout';
 import SimpleHeader from 'app/shared/components/SimpleHeader';
-import PageContentCard from 'app/shared/components/PageContentCard/PageContentCard';
 import useTabParam from 'src/app/shared/hooks/useTabParam';
 import { ECashClosingStatus } from 'src/app/requests/cash-closing/types';
 import { useQueryCashClosingsDatagrid } from 'src/app/requests/cash-closing/useQueryCashClosingsDatagrid';
@@ -55,7 +54,7 @@ function CashClosings() {
 					</Tabs>
 
 					{activeTab === 'closings' ? (
-						<PageContentCard
+						<CashClosingsTab
 							filters={
 								<CashClosingsFilters
 									filters={filters}
@@ -64,22 +63,18 @@ function CashClosings() {
 									onClear={clearFilters}
 								/>
 							}
-							sx={{ flex: 1 }}
-						>
-							<CashClosingsTab filters={filters} />
-						</PageContentCard>
+							queryFilters={filters}
+						/>
 					) : (
-						<PageContentCard
+						<PendingCashTab
 							filters={
 								<CompanyBranchFilter
 									value={filters.companyBranchId}
 									onChange={(companyBranchId) => setFilter('companyBranchId', companyBranchId)}
 								/>
 							}
-							sx={{ flex: 1 }}
-						>
-							<PendingCashTab companyBranchId={filters.companyBranchId} />
-						</PageContentCard>
+							companyBranchId={filters.companyBranchId}
+						/>
 					)}
 				</div>
 			}
