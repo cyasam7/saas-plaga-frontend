@@ -8,6 +8,7 @@ import SignOutConfig from 'src/app/main/sign-out/SignOutConfig';
 import Error404Page from 'src/app/main/404/Error404Page';
 import OrdersConfig from 'src/app/main/orders/OrdersConfig';
 import CashClosingConfig from 'src/app/main/cash-closing/CashClosingConfig';
+import DashboardsConfig from 'src/app/main/dashboards/DashboardsConfig';
 import CatalogsConfig from 'src/app/main/catalogs/CatalogsConfig';
 import ClientsAppConfig from 'src/app/main/clients/ClientsAppConfig';
 import AppConfigurationsConfig from 'src/app/main/app-config/AppConfig-Config';
@@ -31,6 +32,7 @@ const routeConfigs: IRouteConfig[] = [
 	SignUpConfig,
 	OrdersConfig,
 	CashClosingConfig,
+	DashboardsConfig,
 	CatalogsConfig,
 	ClientsAppConfig,
 	AppConfigurationsConfig,

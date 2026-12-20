@@ -5,11 +5,14 @@ import AssignmentOutlinedIcon from '@mui/icons-material/AssignmentOutlined';
 import PointOfSaleOutlinedIcon from '@mui/icons-material/PointOfSaleOutlined';
 import StorefrontOutlinedIcon from '@mui/icons-material/StorefrontOutlined';
 import SettingsOutlinedIcon from '@mui/icons-material/SettingsOutlined';
+import TrendingUpOutlinedIcon from '@mui/icons-material/TrendingUpOutlined';
+import EngineeringOutlinedIcon from '@mui/icons-material/EngineeringOutlined';
+import BugReportOutlinedIcon from '@mui/icons-material/BugReportOutlined';
 import { INavItem } from './types';
 
 /**
  * Menú lateral agrupado por para qué se usa cada módulo:
- * Operación (el día a día) → Empresa (quién trabaja y cómo está configurada) → Plataforma (solo Super Admin).
+ * Operación (el día a día) → Métricas (cómo va el negocio) → Empresa (quién trabaja y cómo está configurada) → Plataforma (solo Super Admin).
  */
 const navigationConfig: INavItem[] = [
 	{
@@ -80,6 +83,38 @@ const navigationConfig: INavItem[] = [
 						url: '/clients/individual'
 					}
 				]
+			}
+		]
+	},
+	{
+		id: 'dashboards',
+		title: 'Métricas',
+		type: 'group',
+		auth: ['staff'],
+		children: [
+			{
+				id: 'dashboards-sales',
+				title: 'Ventas',
+				type: 'item',
+				icon: TrendingUpOutlinedIcon,
+				auth: ['staff'],
+				url: '/dashboards/sales'
+			},
+			{
+				id: 'dashboards-fumigators',
+				title: 'Desempeño de fumigadores',
+				type: 'item',
+				icon: EngineeringOutlinedIcon,
+				auth: ['staff'],
+				url: '/dashboards/fumigators'
+			},
+			{
+				id: 'dashboards-products-and-pests',
+				title: 'Productos y plagas',
+				type: 'item',
+				icon: BugReportOutlinedIcon,
+				auth: ['staff'],
+				url: '/dashboards/products-and-pests'
 			}
 		]
 	},
